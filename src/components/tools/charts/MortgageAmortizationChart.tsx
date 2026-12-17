@@ -71,9 +71,9 @@ export function MortgageAmortizationChart({
     return points;
   }, [annualRate, loanAmount, years]);
 
-  const width = 560;
-  const height = 210;
-  const pad = { top: 16, right: 16, bottom: 28, left: 56 };
+  const width = 420;
+  const height = 200;
+  const pad = { top: 14, right: 12, bottom: 28, left: 52 };
   const innerW = width - pad.left - pad.right;
   const innerH = height - pad.top - pad.bottom;
 
@@ -180,7 +180,7 @@ export function MortgageAmortizationChart({
                 x={-8}
                 dy="0.32em"
                 textAnchor="end"
-                className="fill-ink-tertiary font-sans text-[10px] tabular-nums"
+                className="fill-ink-tertiary font-sans text-[12px] tabular-nums"
               >
                 {formatCompact(tick, currency)}
               </text>
@@ -191,9 +191,9 @@ export function MortgageAmortizationChart({
             <text
               key={tick}
               x={xScale(tick)}
-              y={innerH + 18}
+              y={innerH + 20}
               textAnchor={tick === 0 ? "start" : tick === years ? "end" : "middle"}
-              className="fill-ink-tertiary font-sans text-[10px] tabular-nums"
+              className="fill-ink-tertiary font-sans text-[12px] tabular-nums"
             >
               Año {tick}
             </text>

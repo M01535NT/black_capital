@@ -52,13 +52,13 @@ export function SectionShell({
         "relative scroll-mt-24",
         surface === "band" ? "bg-surface-subtle" : "bg-background",
         borderTop && "border-t border-border",
-        spacing === "default" ? "py-20 lg:py-32" : "py-16 lg:py-24",
+        spacing === "default" ? "py-12 sm:py-16 lg:py-28" : "py-10 sm:py-14 lg:py-20",
         className,
       )}
     >
       <div
         className={cn(
-          "mx-auto px-6 sm:px-10 lg:px-16",
+          "mx-auto px-4 sm:px-8 lg:px-16",
           wide ? "max-w-[96rem]" : "max-w-[84rem]",
           containerClassName,
         )}
@@ -66,7 +66,7 @@ export function SectionShell({
         {(title || description || action) && (
           <BlurFade
             className={cn(
-              "mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mb-16",
+              "mb-8 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between sm:gap-6 lg:mb-16",
               headerClassName,
             )}
           >

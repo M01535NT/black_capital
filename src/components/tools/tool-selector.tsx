@@ -44,8 +44,8 @@ function MortgageTool() {
           Estima tu mensualidad con el precio, enganche, plazo y tasa de tu escenario.
         </p>
       </header>
-      <div className="space-y-6 pt-6">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_8rem]">
+      <div className="space-y-5 pt-5 sm:space-y-6 sm:pt-6">
+        <div className="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-3 sm:grid-cols-[1fr_8rem] sm:gap-4">
           <label className="block space-y-2">
             <span className="block text-xs font-medium text-muted-foreground">Precio del inmueble</span>
             <input
@@ -63,7 +63,7 @@ function MortgageTool() {
             <select
               value={currency}
               onChange={(event) => setCurrency(event.target.value)}
-              className="h-11 w-full rounded-xl border border-border bg-background px-3.5 text-base text-foreground transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
+              className="h-11 w-full rounded-xl border border-border bg-background px-3 text-base text-foreground transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
             >
               <option value="MXN">MXN</option>
               <option value="USD">USD</option>
@@ -94,7 +94,7 @@ export function ToolSelector() {
       <aside className="rounded-t-3xl border-b border-border bg-card/60 lg:rounded-l-3xl lg:rounded-tr-none lg:border-b-0 lg:border-r">
         <nav
           aria-label="Elegir calculadora"
-          className="grid grid-cols-2 gap-1.5 p-3 lg:sticky lg:top-24 lg:grid-cols-1 lg:p-4"
+          className="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar p-3 lg:sticky lg:top-24 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:p-4"
         >
           {calculators.map((calculator) => {
             const isActive = selected.id === calculator.id;
@@ -104,10 +104,10 @@ export function ToolSelector() {
                 href={`?calculadora=${calculator.id}`}
                 scroll={false}
                 aria-current={isActive ? "page" : undefined}
-                className={`group min-w-0 rounded-2xl border p-3.5 transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary lg:p-4 ${
+                className={`group inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 py-2 transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary lg:block lg:w-full lg:whitespace-normal lg:rounded-2xl lg:p-4 ${
                   isActive
-                    ? "border-border-strong bg-surface text-foreground"
-                    : "border-transparent bg-transparent text-muted-foreground hover:bg-card hover:text-foreground"
+                    ? "border-foreground bg-foreground text-on-primary lg:border-border-strong lg:bg-surface lg:text-foreground"
+                    : "border-border bg-surface text-muted-foreground hover:border-border-strong hover:text-foreground lg:border-transparent lg:bg-transparent lg:hover:bg-card"
                 }`}
               >
                 <span className="block text-sm font-medium">{calculator.title}</span>
@@ -123,7 +123,7 @@ export function ToolSelector() {
         </nav>
       </aside>
       <div className="min-w-0">
-        <div className="p-5 sm:p-7 lg:p-8">
+        <div className="p-4 sm:p-7 lg:p-8">
           <div hidden={selected.id !== "hipoteca"}>
             <MortgageTool />
           </div>
@@ -137,7 +137,7 @@ export function ToolSelector() {
             <IsaiCalculator embedded />
           </div>
         </div>
-        <footer className="flex flex-col items-start justify-between gap-4 rounded-b-3xl border-t border-border bg-card/60 px-5 py-5 sm:flex-row sm:items-center sm:px-8 lg:rounded-bl-none">
+        <footer className="flex flex-col items-start justify-between gap-4 rounded-b-3xl border-t border-border bg-card/60 px-4 py-4 sm:flex-row sm:items-center sm:px-8 sm:py-5 lg:rounded-bl-none">
           <p className="text-xs leading-relaxed text-muted-foreground">
             Resultados orientativos. Confirma cifras finales con asesoría fiscal, legal e inmobiliaria.
           </p>

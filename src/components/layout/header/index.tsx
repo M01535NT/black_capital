@@ -98,7 +98,7 @@ export function Header() {
         role="banner"
       >
         <div
-          className={`${brandFont.className} relative mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-4 px-5 sm:px-8 lg:h-[4.5rem] lg:px-10`}
+          className={`${brandFont.className} relative mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-4 px-4 sm:px-8 lg:h-[4.5rem] lg:px-10`}
         >
           <Logo href="/" variant="mark" size="md" tone="gold" className="shrink-0" />
 

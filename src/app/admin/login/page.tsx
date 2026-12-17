@@ -116,7 +116,7 @@ function LoginForm() {
             onClick={() => setShowPassword((current) => !current)}
             disabled={loading || !password}
             aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
+            className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -136,14 +136,14 @@ function LoginForm() {
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-1 text-xs text-muted-foreground">
         <Link
           href="/admin/reset-password"
-          className="inline-flex min-h-10 items-center transition-colors hover:text-primary"
+          className="inline-flex min-h-11 items-center transition-colors hover:text-primary"
         >
           Olvidé mi contraseña
         </Link>
         {hasAdmin === false && (
           <Link
             href="/admin/setup"
-            className="inline-flex min-h-10 items-center text-primary hover:underline underline-offset-4"
+            className="inline-flex min-h-11 items-center text-primary hover:underline underline-offset-4"
           >
             Crear primer admin
           </Link>
@@ -155,11 +155,11 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-background p-4">
+    <main className="flex min-h-dvh items-center justify-center bg-background p-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo href="/" variant="mark" size="md" tone="gold" />
-          <p className="mt-3 text-sm text-muted-foreground">Panel de administración</p>
+          <h1 className="mt-3 text-sm font-medium text-muted-foreground">Panel de administración</h1>
         </div>
 
         <Suspense
@@ -172,6 +172,6 @@ export default function AdminLoginPage() {
           <LoginForm />
         </Suspense>
       </div>
-    </div>
+    </main>
   );
 }

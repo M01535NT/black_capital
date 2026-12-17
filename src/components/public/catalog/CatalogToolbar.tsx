@@ -33,8 +33,8 @@ export function CatalogToolbar({
   const searchRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="sticky top-16 z-30 border-b border-border bg-background/90 backdrop-blur-xl lg:top-[72px]">
-      <div className="mx-auto flex max-w-[84rem] flex-col gap-3 px-6 py-3.5 sm:px-10 lg:flex-row lg:items-center lg:px-16">
+    <div className="border-b border-border bg-background/90 backdrop-blur-xl lg:sticky lg:top-[72px] lg:z-30">
+      <div className="mx-auto flex max-w-[84rem] flex-col gap-2.5 px-4 py-3 sm:px-8 lg:flex-row lg:items-center lg:gap-3 lg:px-16 lg:py-3.5">
         {/* Buscar */}
         <div className="relative flex-1">
           <label htmlFor="catalog-search" className="sr-only">
@@ -48,7 +48,7 @@ export function CatalogToolbar({
             id="catalog-search"
             ref={searchRef}
             type="text"
-            placeholder="Buscar por título, tipo o ubicación..."
+            placeholder="Buscar por zona, tipo o título..."
             value={filters.q}
             onChange={(e) => onSearch(e.target.value)}
             className="h-11 w-full rounded-full border border-border bg-card pl-10 pr-10 text-sm text-foreground transition-[border-color,box-shadow] duration-150 ease-out placeholder:text-ink-tertiary focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
@@ -71,11 +71,8 @@ export function CatalogToolbar({
         {/* Controles */}
         <div className="flex items-center gap-2 lg:justify-end">
           <span className="shrink-0 whitespace-nowrap px-1 text-xs font-medium text-muted-foreground">
-            <span className="tabular-nums text-foreground">{resultCount}</span>
-            <span className="hidden sm:inline">
-              {" "}
-              {resultCount === 1 ? "resultado" : "resultados"}
-            </span>
+            <span className="tabular-nums text-foreground">{resultCount}</span>{" "}
+            {resultCount === 1 ? "propiedad" : "propiedades"}
           </span>
 
           {/* Orden */}

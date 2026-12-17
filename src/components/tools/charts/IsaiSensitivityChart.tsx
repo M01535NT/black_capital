@@ -37,9 +37,9 @@ export function IsaiSensitivityChart({
     }));
   }, [value]);
 
-  const width = 520;
-  const height = 160;
-  const pad = { top: 14, right: 16, bottom: 26, left: 54 };
+  const width = 420;
+  const height = 175;
+  const pad = { top: 14, right: 12, bottom: 30, left: 52 };
   const innerW = width - pad.left - pad.right;
   const innerH = height - pad.top - pad.bottom;
 
@@ -81,7 +81,7 @@ export function IsaiSensitivityChart({
           {yScale.ticks(3).map((tick) => (
             <g key={tick} transform={`translate(0,${yScale(tick)})`}>
               <line x1={0} x2={innerW} stroke="var(--color-border)" strokeDasharray="2 3" />
-              <text x={-8} dy="0.32em" textAnchor="end" className="fill-ink-tertiary font-sans text-[10px] tabular-nums">
+              <text x={-10} dy="0.32em" textAnchor="end" className="fill-ink-tertiary font-sans text-[12px] tabular-nums">
                 {formatCompactMxn(tick)}
               </text>
             </g>
@@ -90,9 +90,9 @@ export function IsaiSensitivityChart({
             <text
               key={pt.rate}
               x={xScale(pt.rate)}
-              y={innerH + 17}
-              textAnchor="middle"
-              className="fill-ink-tertiary font-sans text-[10px] tabular-nums"
+              y={innerH + 22}
+              textAnchor={pt.rate === 1.5 ? "start" : pt.rate === 4.5 ? "end" : "middle"}
+              className="fill-ink-tertiary font-sans text-[12px] tabular-nums"
             >
               {pt.rate.toFixed(1)}%
             </text>

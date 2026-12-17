@@ -119,10 +119,10 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
   const [selectedId, setSelectedId] = useState<string>("zona-rio");
   const svgRef = useRef<SVGSVGElement>(null);
 
-  const width = 620;
-  const height = 340;
-  const xScale = createLinearScale([0, 100], [42, width - 42]);
-  const yScale = createLinearScale([0, 100], [38, height - 34]);
+  const width = 480;
+  const height = 285;
+  const xScale = createLinearScale([0, 100], [28, width - 28]);
+  const yScale = createLinearScale([0, 100], [34, height - 26]);
 
   const byId = new Map(
     CORRIDORS.map((c) => [c.id, { ...c, sx: xScale(c.x), sy: yScale(c.y) }] as const),
@@ -176,10 +176,10 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
     >
       <div
         data-d3-chart="baja-corridors-map"
-        className="grid gap-8 rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
+        className="grid min-w-0 gap-6 overflow-hidden rounded-3xl border border-border bg-surface-subtle p-4 sm:gap-8 sm:p-7 lg:grid-cols-12 lg:items-center lg:p-8"
       >
         {/* Mapa esquemático interactivo */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${width} ${height}`}
@@ -193,15 +193,15 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                 <line
                   x1={xScale(pct)}
                   x2={xScale(pct)}
-                  y1={16}
-                  y2={height - 16}
+                  y1={12}
+                  y2={height - 12}
                   stroke="var(--color-border)"
                   strokeOpacity={0.75}
                   strokeDasharray="2 4"
                 />
                 <line
-                  x1={16}
-                  x2={width - 16}
+                  x1={12}
+                  x2={width - 12}
                   y1={yScale(pct)}
                   y2={yScale(pct)}
                   stroke="var(--color-border)"
@@ -220,10 +220,10 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
               strokeDasharray="4 4"
             />
             <text
-              x={xScale(6)}
-              y={yScale(56)}
-              className="fill-ink-tertiary font-sans text-[9px] font-medium uppercase tracking-[0.14em]"
-              transform={`rotate(-78, ${xScale(6)}, ${yScale(56)})`}
+              x={xScale(5)}
+              y={yScale(58)}
+              className="fill-ink-tertiary font-sans text-[10px] font-medium uppercase tracking-[0.14em]"
+              transform={`rotate(-78, ${xScale(5)}, ${yScale(58)})`}
             >
               Pacífico
             </text>
@@ -242,7 +242,7 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                   fill="none"
                   stroke={isHighlighted ? "var(--color-primary)" : "var(--color-border-hover)"}
                   strokeOpacity={isHighlighted ? 0.9 : 0.65}
-                  strokeWidth={isHighlighted ? 2 : 1.25}
+                  strokeWidth={isHighlighted ? 2.25 : 1.35}
                   className="transition-[stroke,stroke-opacity] duration-200"
                 />
               );
@@ -257,26 +257,34 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
 
               const labelX =
                 corridor.id === "playas"
-                  ? -10
+                  ? -12
                   : corridor.id === "zona-rio"
                     ? 0
                     : corridor.id === "otay"
-                      ? 4
-                      : 11;
+                      ? 6
+                      : corridor.id === "tecate"
+                        ? 0
+                        : 12;
               const labelY =
-                corridor.id === "zona-rio"
-                  ? -14
-                  : corridor.id === "otay"
+                corridor.id === "playas"
+                  ? 20
+                  : corridor.id === "zona-rio"
                     ? -16
-                    : corridor.id === "chapultepec"
-                      ? 16
-                      : 4;
+                    : corridor.id === "otay"
+                      ? -16
+                      : corridor.id === "chapultepec"
+                        ? 18
+                        : corridor.id === "tecate"
+                          ? 20
+                          : 5;
               const labelAnchor =
                 corridor.id === "playas"
-                  ? "end"
+                  ? "start"
                   : corridor.id === "zona-rio" || corridor.id === "otay"
                     ? "middle"
-                    : "start";
+                    : corridor.id === "tecate"
+                      ? "end"
+                      : "start";
 
               return (
                 <g
@@ -297,7 +305,7 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                     />
                   )}
                   <circle
-                    r={isActive ? 6.5 : 4.5}
+                    r={isActive ? 7 : 5}
                     fill={isActive ? "var(--color-primary)" : "var(--color-surface)"}
                     stroke={isActive ? "var(--color-background)" : "var(--color-ink-tertiary)"}
                     strokeWidth={1.75}
@@ -309,8 +317,8 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                     textAnchor={labelAnchor}
                     className={
                       isActive
-                        ? "fill-foreground text-[11px] font-medium"
-                        : "fill-muted-foreground text-[10.5px] font-normal"
+                        ? "fill-foreground text-[13px] font-medium"
+                        : "fill-muted-foreground text-[12px] font-normal"
                     }
                   >
                     {corridor.name}
@@ -323,8 +331,12 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
         </div>
 
         {/* Selector accesible por teclado + ficha del corredor */}
-        <div className="flex flex-col justify-between gap-6 border-t border-border pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <div role="tablist" aria-label="Seleccionar corredor" className="flex flex-wrap gap-2">
+        <div className="flex min-w-0 flex-col justify-between gap-5 border-t border-border pt-5 sm:gap-6 sm:pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <div
+            role="tablist"
+            aria-label="Seleccionar corredor"
+            className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto no-scrollbar px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+          >
             {CORRIDORS.map((corridor) => {
               const isActive = corridor.id === selectedId;
               return (
@@ -334,7 +346,7 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedId(corridor.id)}
-                  className={`inline-flex min-h-10 items-center rounded-full border px-3.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     isActive
                       ? "border-foreground bg-foreground text-on-primary"
                       : "border-border-strong bg-surface text-muted-foreground hover:border-border-hover hover:text-foreground"
@@ -346,9 +358,9 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
             })}
           </div>
 
-          <div role="tabpanel" aria-live="polite" className="space-y-3">
+          <div role="tabpanel" aria-live="polite" className="space-y-2.5 sm:space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-2xl font-medium tracking-[-0.02em] text-foreground">
+              <h3 className="text-xl font-medium tracking-[-0.02em] text-foreground sm:text-2xl">
                 {active.name}
               </h3>
               <span className="text-xs font-medium text-primary">{active.focus}</span>

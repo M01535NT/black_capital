@@ -14,14 +14,18 @@ export function QuickFilters({
   return (
     <div
       aria-label="Filtros rápidos"
-      className="mb-6 flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+      className="mb-5 flex flex-col gap-2.5 border-b border-border pb-4 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-5"
     >
-      <div role="group" aria-label="Segmento" className="flex flex-wrap items-center gap-2">
+      <div
+        role="group"
+        aria-label="Segmento"
+        className="-mx-4 flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+      >
         <button
           type="button"
           onClick={() => onUpdate({ uso: null })}
           aria-pressed={!filters.uso}
-          className={cn(pillBase, !filters.uso ? pillActive : pillInactive)}
+          className={cn(pillBase, "shrink-0 whitespace-nowrap", !filters.uso ? pillActive : pillInactive)}
         >
           Todos
         </button>
@@ -33,7 +37,7 @@ export function QuickFilters({
               type="button"
               onClick={() => onUpdate({ uso: active ? null : value })}
               aria-pressed={active}
-              className={cn(pillBase, active ? pillActive : pillInactive)}
+              className={cn(pillBase, "shrink-0 whitespace-nowrap", active ? pillActive : pillInactive)}
             >
               {value}
             </button>
@@ -41,12 +45,16 @@ export function QuickFilters({
         })}
       </div>
 
-      <div role="group" aria-label="Operación" className="flex flex-wrap items-center gap-2">
+      <div
+        role="group"
+        aria-label="Operación"
+        className="-mx-4 flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+      >
         <button
           type="button"
           onClick={() => onUpdate({ tipo: null })}
           aria-pressed={!filters.tipo}
-          className={cn(pillBase, !filters.tipo ? pillActive : pillInactive)}
+          className={cn(pillBase, "shrink-0 whitespace-nowrap", !filters.tipo ? pillActive : pillInactive)}
         >
           Todas
         </button>
@@ -58,7 +66,7 @@ export function QuickFilters({
               type="button"
               onClick={() => onUpdate({ tipo: active ? null : value })}
               aria-pressed={active}
-              className={cn(pillBase, active ? pillActive : pillInactive)}
+              className={cn(pillBase, "shrink-0 whitespace-nowrap", active ? pillActive : pillInactive)}
             >
               {value}
             </button>

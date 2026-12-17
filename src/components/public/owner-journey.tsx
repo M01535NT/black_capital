@@ -83,10 +83,10 @@ export function OwnerJourney() {
   }, []);
 
   return (
-    <div className="relative w-full flex-1 overflow-x-clip bg-background pb-24 pt-24 sm:pt-28 lg:pt-36">
-      <div className="mx-auto grid max-w-[84rem] items-start gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-16">
+    <div className="relative w-full flex-1 overflow-x-clip bg-background pb-14 pt-20 sm:pb-24 sm:pt-28 lg:pt-36">
+      <div className="mx-auto grid max-w-[84rem] items-start gap-8 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-16">
         {/* Columna izquierda: propuesta + pasos secuenciales con riel GSAP vertical + alcance */}
-        <div className="space-y-12 lg:col-span-6">
+        <div className="space-y-8 sm:space-y-12 lg:col-span-6">
           <BlurFade inView={false} duration={0.32}>
             <h1 className="text-page-title text-foreground">
               Vende o renta tu inmueble{" "}
@@ -97,7 +97,7 @@ export function OwnerJourney() {
             </p>
 
             <div
-              className="mt-7 flex flex-wrap gap-2.5"
+              className="mt-6 flex flex-wrap gap-2.5 sm:mt-7"
               role="group"
               aria-label="Qué quieres hacer con tu inmueble"
             >
@@ -120,6 +120,15 @@ export function OwnerJourney() {
                   </button>
                 );
               })}
+            </div>
+
+            <div className="mt-5 lg:hidden">
+              <a
+                href="#solicitud"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-primary-hover active:scale-[0.97]"
+              >
+                Solicitar orientación
+              </a>
             </div>
           </BlurFade>
 

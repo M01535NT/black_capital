@@ -108,8 +108,8 @@ export function PropertyCard({
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <div className="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
           <p className="property-price-type text-primary">
             {property.isPlaceholder
               ? "Precio bajo consulta"
@@ -158,14 +158,14 @@ export function PropertyCard({
           title={property.title}
           href={href}
           variant="icon"
-          className="h-10 w-10 border-border-strong bg-background/85 backdrop-blur-md"
+          className="h-11 w-11 border-border-strong bg-background/85 backdrop-blur-md"
         />
         <ShareButton
           href={href}
           title={property.title}
           description={property.address || undefined}
           variant="icon"
-          className="h-10 w-10 border-border-strong bg-background/85 text-foreground backdrop-blur-md hover:bg-surface"
+          className="h-11 w-11 border-border-strong bg-background/85 text-foreground backdrop-blur-md hover:bg-surface"
         />
       </div>
     </article>

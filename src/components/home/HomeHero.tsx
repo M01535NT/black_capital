@@ -70,7 +70,7 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
     <section
       ref={heroRef}
       data-section="cinematic-hero"
-      className="relative isolate flex min-h-[42rem] flex-col overflow-hidden bg-background lg:min-h-[92dvh]"
+      className="relative isolate flex min-h-[34rem] flex-col overflow-hidden bg-background sm:min-h-[42rem] lg:min-h-[92dvh]"
     >
       <CinematicImage
         src={imageUrl || "/home-hero-bg.webp"}
@@ -97,7 +97,7 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
 
       <div
         ref={contentRef}
-        className="mx-auto flex w-full max-w-[68rem] flex-1 flex-col items-center justify-center px-5 pb-12 pt-28 text-center sm:px-10 sm:pb-16 sm:pt-32"
+        className="mx-auto flex w-full max-w-[68rem] flex-1 flex-col items-center justify-center px-4 pb-8 pt-24 text-center sm:px-10 sm:pb-16 sm:pt-32"
       >
         <h1
           aria-label="Tu propiedad, vendida como debe ser."
@@ -128,22 +128,22 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
           inView={false}
           delay={0.28}
           duration={0.38}
-          className="mt-6 flex flex-col items-center sm:mt-8"
+          className="mt-5 flex w-full flex-col items-center sm:mt-8"
         >
           <p className="max-w-lg text-body-lg text-ink-body">
             Valuación comercial, revisión documental y trato directo en Baja California.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
+          <div className="mt-6 flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <ShimmerButton
               href="/propietarios?service=opinion-de-valor#solicitud"
               variant="gold"
-              className="min-h-[50px] px-7"
+              className="min-h-[48px] w-full justify-center px-6 sm:min-h-[50px] sm:w-auto sm:px-7"
             >
               Solicitar valoración
             </ShimmerButton>
             <Link
               href="/inventario"
-              className="group inline-flex min-h-[50px] items-center gap-2.5 whitespace-nowrap rounded-full border border-border-strong bg-surface-subtle/85 px-6 text-[15px] font-medium text-foreground backdrop-blur-md transition-[border-color,background-color,transform] duration-180 ease-out hover:border-border-hover hover:bg-surface active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-border-strong bg-surface-subtle/85 px-6 text-[15px] font-medium text-foreground backdrop-blur-md transition-[border-color,background-color,transform] duration-180 ease-out hover:border-border-hover hover:bg-surface active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-h-[50px] sm:w-auto"
             >
               Explorar inventario
               <ArrowRight
@@ -157,40 +157,40 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
 
       {/* Accesos rápidos al catálogo + Marquee continuo obligatorio de corredores */}
       <div className="border-t border-border bg-background/92 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-[96rem] flex-wrap items-center justify-between gap-2 px-5 py-2 sm:px-8 lg:px-10">
+        <div className="mx-auto flex w-full max-w-[96rem] items-center justify-between gap-2 overflow-x-auto no-scrollbar px-4 py-2 sm:flex-wrap sm:overflow-visible sm:px-8 lg:px-10">
           <nav
             aria-label="Tipos de propiedad"
-            className="flex flex-wrap items-center gap-1 text-sm font-medium text-muted-foreground"
+            className="flex shrink-0 flex-nowrap items-center gap-1.5 text-xs font-medium text-muted-foreground sm:gap-1 sm:text-sm"
           >
             <Link
               href="/inventario?uso=Residencial"
-              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
+              className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border/80 bg-card/70 px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground sm:border-transparent sm:bg-transparent"
             >
               Residencial
             </Link>
             <Link
               href="/inventario?uso=Comercial"
-              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
+              className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border/80 bg-card/70 px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground sm:border-transparent sm:bg-transparent"
             >
               Comercial
             </Link>
             <Link
               href="/inventario?uso=Industrial"
-              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
+              className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border/80 bg-card/70 px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground sm:border-transparent sm:bg-transparent"
             >
               Industrial
             </Link>
           </nav>
-          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-muted-foreground">
+          <div className="flex shrink-0 flex-nowrap items-center gap-1.5 text-xs font-medium text-muted-foreground sm:gap-1 sm:text-sm">
             <Link
               href="/inventario?tipo=Venta"
-              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
+              className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border/80 bg-card/70 px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground sm:border-transparent sm:bg-transparent"
             >
               En venta
             </Link>
             <Link
               href="/inventario?tipo=Renta"
-              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
+              className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border/80 bg-card/70 px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground sm:border-transparent sm:bg-transparent"
             >
               En renta
             </Link>

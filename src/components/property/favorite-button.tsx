@@ -55,7 +55,7 @@ export function FavoriteButton({
       type="button"
       onClick={handleClick}
       className={cn(
-        "flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/80 backdrop-blur-md transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-border-strong hover:bg-surface active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        "flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/80 backdrop-blur-md transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-border-strong hover:bg-surface active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
         active ? "text-error" : "text-foreground",
         !hydrated && "opacity-0",
         className,

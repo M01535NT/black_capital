@@ -44,10 +44,10 @@ export async function Footer() {
       aria-label="Pie de página"
       className={`${brandFont.className} relative mt-auto w-full border-t border-border bg-background`}
     >
-      <div className="mx-auto max-w-[84rem] px-6 pb-10 pt-16 sm:px-10 sm:pt-20 lg:px-16">
-        <div className="mb-14 grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-12">
+      <div className="mx-auto max-w-[84rem] px-4 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-16 lg:px-16">
+        <div className="mb-8 grid grid-cols-1 gap-8 sm:mb-12 md:grid-cols-12 lg:gap-12">
           {/* Columna 1: Marca y redes */}
-          <div className="space-y-5 md:col-span-5">
+          <div className="space-y-4 md:col-span-5">
             <Logo href="/" variant="full" size="md" tone="gold" />
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               Representación inmobiliaria en Tijuana, Rosarito, Ensenada y Tecate. Residencial, comercial e industrial.
@@ -89,14 +89,14 @@ export async function Footer() {
           </div>
 
           {/* Columna 2: Explorar */}
-          <div className="space-y-4 md:col-span-3">
+          <div className="space-y-2.5 md:col-span-3">
             <h4 className="text-sm font-medium text-foreground">Explorar</h4>
-            <ul className="space-y-0.5">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 md:grid-cols-1">
               {exploreLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.name}
                   </Link>
@@ -106,18 +106,18 @@ export async function Footer() {
           </div>
 
           {/* Columna 3: Contacto */}
-          <div className="space-y-4 md:col-span-4">
+          <div className="space-y-2.5 md:col-span-4">
             <h4 className="text-sm font-medium text-foreground">Contacto</h4>
-            <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
+            <ul className="space-y-1 text-sm leading-relaxed text-muted-foreground">
               <li>
                 <a
                   href={mapsHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex min-h-10 items-start gap-2.5 py-1 transition-colors hover:text-foreground"
+                  className="group inline-flex min-h-11 items-center gap-2.5 py-1 transition-colors hover:text-foreground"
                 >
                   <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-ink-tertiary transition-colors group-hover:text-primary"
+                    className="h-4 w-4 shrink-0 text-ink-tertiary transition-colors group-hover:text-primary"
                     aria-hidden="true"
                   />
                   <span className="group-hover:underline underline-offset-4">{CONTACT_CONFIG.address}</span>
@@ -126,7 +126,7 @@ export async function Footer() {
               <li>
                 <a
                   href={`tel:+${phoneRaw}`}
-                  className="group inline-flex min-h-10 items-center gap-2.5 transition-colors hover:text-foreground"
+                  className="group inline-flex min-h-11 items-center gap-2.5 transition-colors hover:text-foreground"
                 >
                   <Phone
                     className="h-4 w-4 shrink-0 text-ink-tertiary transition-colors group-hover:text-primary"
@@ -140,7 +140,7 @@ export async function Footer() {
               <li>
                 <a
                   href={`mailto:${CONTACT_CONFIG.email}`}
-                  className="group inline-flex min-h-10 items-center gap-2.5 break-all transition-colors hover:text-foreground"
+                  className="group inline-flex min-h-11 items-center gap-2.5 break-all transition-colors hover:text-foreground"
                 >
                   <Mail
                     className="h-4 w-4 shrink-0 text-ink-tertiary transition-colors group-hover:text-primary"
@@ -161,25 +161,25 @@ export async function Footer() {
         </div>
 
         {/* Compliance */}
-        <p className="mb-6 max-w-3xl text-xs leading-relaxed text-ink-tertiary">
+        <p className="mb-5 max-w-3xl text-xs leading-relaxed text-ink-tertiary">
           Cumplimiento LFPIORPI Art. 27 y disposiciones COFECE aplicables. Black Capital opera como intermediario inmobiliario; no presta servicios de asesoría financiera ni de inversión. Toda la información publicada está sujeta a disponibilidad y confirmación.
         </p>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-2 border-t border-border pt-5 sm:flex-row sm:items-center sm:gap-4">
           <p className="text-xs text-ink-tertiary">
             © {new Date().getFullYear()} Black Capital. Todos los derechos reservados.
           </p>
           <div className="flex flex-wrap items-center gap-5 text-xs text-muted-foreground">
             <Link
               href="/legal/aviso-privacidad"
-              className="inline-flex min-h-10 items-center transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
             >
               Aviso de Privacidad
             </Link>
             <Link
               href="/legal/terminos-condiciones"
-              className="inline-flex min-h-10 items-center transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
             >
               Términos de Uso
             </Link>

@@ -183,7 +183,7 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
             event.preventDefault();
             filterButtonRef.current?.focus();
           }}
-          className="w-[88%] border-l border-border bg-background sm:max-w-md"
+          className="border-l border-border bg-background data-[vaul-drawer-direction=right]:w-full data-[vaul-drawer-direction=right]:max-w-none data-[vaul-drawer-direction=right]:sm:max-w-md"
         >
           <FilterPanel
             filters={filters}

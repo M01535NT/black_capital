@@ -116,6 +116,7 @@ export function FilterPanel({
             value={filters.uso}
             onChange={(v) => onUpdate({ uso: v })}
             allLabel="Todos"
+            columns={2}
           />
         </Section>
 

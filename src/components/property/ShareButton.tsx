@@ -84,7 +84,7 @@ export function ShareButton({
       onClick={handleShare}
       className={cn(
         baseClasses,
-        "h-10 w-10 border border-border bg-card text-foreground hover:border-border-strong hover:bg-surface",
+        "h-11 w-11 border border-border bg-card text-foreground hover:border-border-strong hover:bg-surface",
         className,
       )}
       aria-label="Compartir propiedad"

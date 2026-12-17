@@ -304,18 +304,18 @@ export function ContactLeadForm({
           />
         </label>
       )}
-      <label className="flex min-h-10 cursor-pointer items-start gap-3 py-1 text-xs leading-relaxed text-muted-foreground">
+      <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5 text-xs leading-relaxed text-muted-foreground">
         <input
           name="privacy_accepted"
           type="checkbox"
           required
-          className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+          className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
         />
         <span>
           Acepto el{" "}
           <Link
             href="/legal/aviso-privacidad"
-            className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary"
+            className="inline-block py-1 font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary"
           >
             aviso de privacidad
           </Link>{" "}
