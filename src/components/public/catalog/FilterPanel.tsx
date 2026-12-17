@@ -74,7 +74,7 @@ function PillGroup({
 }
 
 const numberInput =
-  "h-11 w-full border border-[#2B3139] bg-background/70 px-4 text-body-sm text-white outline-none transition-colors duration-200 ease-out placeholder:text-white/35 focus:border-[var(--color-accent)]";
+  "h-11 w-full rounded-lg border border-[#2B3139] bg-[#1E2329] px-4 text-body-sm text-white outline-none transition-colors duration-200 ease-out placeholder:text-white/35 focus:border-[var(--color-accent)]";
 
 export function FilterPanel({
   filters,
@@ -94,13 +94,13 @@ export function FilterPanel({
           type="button"
           onClick={onClose}
           aria-label="Cerrar filtros"
-          className="flex h-9 w-9 items-center justify-center border border-[#2B3139] text-white/65 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2B3139] bg-[#1E2329] text-white/65 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
         >
           <X className="size-4" />
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5">
+      <div className="flex-1 overflow-y-auto px-5 py-4">
         <Section label="Operación">
           <PillGroup
             options={BUSINESS_TYPES.map(toOpt)}
@@ -132,7 +132,14 @@ export function FilterPanel({
         )}
 
         <Section label="Zona">
-          <input type="text" aria-label="Zona" placeholder="Colonia o zona" value={filters.zona} onChange={e => onUpdate({ zona: e.target.value })} className={numberInput} />
+          <input
+            type="text"
+            aria-label="Zona"
+            placeholder="Colonia o zona"
+            value={filters.zona}
+            onChange={(e) => onUpdate({ zona: e.target.value })}
+            className={numberInput}
+          />
         </Section>
 
         <Section label="Estatus">
@@ -155,28 +162,40 @@ export function FilterPanel({
         </Section>
 
         <Section label={filters.moneda ? `Precio en ${filters.moneda}` : "Precio"}>
-          {!filters.moneda && <p className="mb-3 text-body-sm text-white/60">Selecciona una moneda para filtrar por precio.</p>}
+          {!filters.moneda && (
+            <p className="mb-3 text-body-sm text-white/60">
+              Si escribes un monto sin elegir divisa, se aplicará MXN por defecto.
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-2">
             <input
               type="number"
               min="0"
               inputMode="numeric"
-              disabled={!filters.moneda}
               placeholder="Mínimo"
               aria-label="Precio mínimo"
               value={filters.precioMin}
-              onChange={(e) => onUpdate({ precioMin: e.target.value })}
+              onChange={(e) =>
+                onUpdate({
+                  precioMin: e.target.value,
+                  ...(e.target.value && !filters.moneda ? { moneda: "MXN" } : {}),
+                })
+              }
               className={numberInput}
             />
             <input
               type="number"
               min="0"
               inputMode="numeric"
-              disabled={!filters.moneda}
               placeholder="Máximo"
               aria-label="Precio máximo"
               value={filters.precioMax}
-              onChange={(e) => onUpdate({ precioMax: e.target.value })}
+              onChange={(e) =>
+                onUpdate({
+                  precioMax: e.target.value,
+                  ...(e.target.value && !filters.moneda ? { moneda: "MXN" } : {}),
+                })
+              }
               className={numberInput}
             />
           </div>

@@ -42,19 +42,24 @@ test.describe("Alternativa Black: herramientas y nosotros", () => {
     });
   }
 
-  for (const section of ["equipo", "historia", "valores"]) {
-    test(`legacy nosotros/${section} redirects into the consolidated page`, async ({ page }) => {
-      await page.goto(`/nosotros/${section}`);
-      await expect(page).toHaveURL(new RegExp(`/nosotros#${section}$`));
-      // Next's streamed redirect briefly retains a hidden outgoing tree. Retry
-      // the complete destination contract; a persistent duplicate still fails.
-      await expect(async () => {
-        await expect(page.locator(`#${section}`)).toHaveCount(1);
-        await expect(page.locator(`#${section}`)).toBeVisible();
-        await expect(page.getByRole("heading", { name: "Moisés Núñez" })).toBeVisible();
-        await expect(page.getByRole("heading", { name: "Omar Medina Yañez" })).toBeVisible();
-        await expect(page.locator("#historia")).toContainText("2018");
-      }).toPass({ timeout: 15000 });
+  for (const route of ["/nosotros", "/nosotros/historia", "/nosotros/valores"]) {
+    test(`legacy ${route} redirects into Home #nosotros`, async ({ page }) => {
+      await page.goto(route);
+      await expect(page).toHaveURL(/\/#nosotros$/);
+      const section = page.locator("#nosotros");
+      await expect(section).toBeVisible();
+      await expect(section.getByRole("heading", { name: "Personas, antes que propiedades." })).toBeVisible();
+      await expect(section).toContainText("Moisés Núñez");
+      await expect(section).toContainText("Omar Medina Yañez");
     });
   }
+
+  test("legacy /nosotros/equipo redirects into Contacto #equipo", async ({ page }) => {
+    await page.goto("/nosotros/equipo");
+    await expect(page).toHaveURL(/\/contacto#equipo$/);
+    const equipo = page.locator("#equipo");
+    await expect(equipo).toBeVisible();
+    await expect(equipo.getByRole("heading", { name: "Moisés Núñez" })).toBeVisible();
+    await expect(equipo.getByRole("heading", { name: "Omar Medina Yañez" })).toBeVisible();
+  });
 });

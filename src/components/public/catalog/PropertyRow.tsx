@@ -29,7 +29,7 @@ export function PropertyRow({ property }: { property: PropertyCardData }) {
   const imageAlt = hasCover ? `Fotografía de ${property.title}` : fallback.alt;
 
   return (
-    <article className="group relative flex flex-col border border-[#2B3139] bg-[#1E2329] transition-[border-color] duration-200 ease-out hover:border-[var(--color-accent)]/45 sm:flex-row">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-[#2B3139] bg-[#1E2329] transition-[border-color] duration-200 ease-out hover:border-[var(--color-accent)]/45 sm:flex-row">
       <Link
         href={href}
         aria-label={`Ver detalles de ${property.title}`}
@@ -43,7 +43,7 @@ export function PropertyRow({ property }: { property: PropertyCardData }) {
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/55 to-transparent" />
-        <span className="absolute left-3 top-3 border border-[var(--color-accent)]/25 bg-black/45 px-2.5 py-1 property-tag-type gold-ink backdrop-blur-md">
+        <span className="absolute left-3 top-3 rounded-md border border-[var(--color-accent)]/25 bg-black/55 px-2.5 py-1 property-tag-type gold-ink backdrop-blur-md">
           {property.business_type}
         </span>
       </Link>

@@ -21,13 +21,14 @@ test.afterAll(async () => {
 });
 
 test("saved contact, segment copy and cover reach a new public visitor", async ({ page }) => {
-  const response = await admin.post("/api/settings", { data: { contactEmail: "isolated-team@example.test", contactPhone: "+52 000 000 0000", contactAddress: "Dirección sintética", luxuryHeroTitle: "<b>Residencias de prueba</b>", heroImageUrl: "/brand-luxury.webp" } });
+  const response = await admin.post("/api/settings", { data: { contactEmail: "isolated-team@example.test", contactPhone: "+52 000 000 0000", contactAddress: "<b>Dirección sintética</b>", heroImageUrl: "/brand-luxury.webp" } });
   expect(response.status()).toBe(200);
   await page.goto("/contacto", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("link", { name: "isolated-team@example.test", exact: true }).first()).toBeVisible();
+  await expect(page.getByText("<b>Dirección sintética</b>", { exact: true })).toBeVisible();
+  await expect(page.locator("main b")).toHaveCount(0);
   await page.goto("/black-luxury", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("main h1")).toHaveText("<b>Residencias de prueba</b>");
-  await expect(page.locator("main h1 b")).toHaveCount(0);
+  await expect(page).toHaveURL(/\/inventario\?uso=Residencial$/);
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("[data-section=cinematic-hero] img")).toHaveAttribute("src", /brand-luxury/);
 });

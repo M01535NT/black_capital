@@ -1,64 +1,184 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 import { getSiteSettings } from "@/lib/site-settings";
 import { contactFromSettings } from "@/lib/site-settings-schema";
 import { ContactLeadForm } from "@/components/public/contact-lead-form";
-import { CinematicImage } from "@/components/visual/CinematicImage";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contacto" },
   title: "Contacto",
-  description: "Contacta a Black Capital para comprar, vender, rentar o saber cuánto puede valer una propiedad en Tijuana.",
+  description:
+    "Contacta a Black Capital para comprar, vender, rentar o saber cuánto puede valer una propiedad en Tijuana.",
   openGraph: {
     title: "Contacto | Black Capital",
-    description: "Consulta directa para propietarios, compradores, arrendatarios e inversionistas en Tijuana.",
-    type: "website", locale: "es_MX", siteName: "Black Capital",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Black Capital - Inmobiliaria en Tijuana" }],
+    description:
+      "Consulta directa para propietarios, compradores, arrendatarios e inversionistas en Tijuana.",
+    type: "website",
+    locale: "es_MX",
+    siteName: "Black Capital",
+    images: [
+      { url: "/opengraph-image", width: 1200, height: 630, alt: "Black Capital - Inmobiliaria en Tijuana" },
+    ],
   },
 };
 
-export default async function ContactoPage() {
-  const CONTACT_CONFIG = contactFromSettings(await getSiteSettings());
-const contactChannels = [
-  { icon: Phone, title: "WhatsApp", lines: [CONTACT_CONFIG.phone], href: `https://wa.me/${CONTACT_CONFIG.phoneRaw}?text=${encodeURIComponent(CONTACT_CONFIG.whatsAppTemplate)}`, label: "Escribir por WhatsApp" },
-  { icon: Mail, title: "Correo", lines: [CONTACT_CONFIG.email], href: `mailto:${CONTACT_CONFIG.email}`, label: "Enviar correo" },
-  { icon: MapPin, title: "Ubicación", lines: CONTACT_CONFIG.addressLines },
-  { icon: Clock, title: "Horario", lines: CONTACT_CONFIG.hours },
+const TEAM = [
+  {
+    name: "Moisés Núñez",
+    role: "Director General",
+    description: "Define precio, estrategia y seguimiento con propietarios e inversionistas.",
+  },
+  {
+    name: "Omar Medina Yañez",
+    role: "Asesor Senior",
+    description: "Especialista en residencial y fraccionamientos privados en Tijuana y Rosarito.",
+  },
 ];
 
+export default async function ContactoPage() {
+  const CONTACT_CONFIG = contactFromSettings(await getSiteSettings());
+  const whatsappHref = `https://wa.me/${CONTACT_CONFIG.phoneRaw}?text=${encodeURIComponent(
+    CONTACT_CONFIG.whatsAppTemplate,
+  )}`;
 
   return (
-    <div className="w-full flex-1 bg-background pt-24 sm:pt-32">
-      <div className="mx-auto grid max-w-[90rem] items-start gap-10 px-6 pb-20 sm:px-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-16 lg:px-16 lg:pb-28">
-        <header className="min-w-0 lg:col-span-5">
-          <CinematicImage src="/line-residencial.webp" alt="Arquitectura residencial con vistas al atardecer" priority sizes="(min-width: 1024px) 42vw, 100vw" className="h-[360px] rounded-[1.25rem] sm:h-[480px] lg:h-[720px]">
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <p className="mb-4 property-tag-type text-[var(--color-accent)]">Contacto directo · Tijuana</p>
-              <h1 className="text-display-1 leading-hero tracking-tight text-white text-balance">Hola.</h1>
-              <p className="mt-5 max-w-sm text-body-fluid leading-relaxed text-white/75">Tu próximo paso empieza aquí.</p>
-            </div>
-          </CinematicImage>
-        </header>
-        <section id="solicitud" aria-labelledby="solicitud-title" className="min-w-0 scroll-mt-28 lg:col-span-7 lg:pt-7">
-          <p className="mb-4 property-tag-type text-[var(--color-accent)]">Comprar · Vender · Rentar</p>
-          <h2 id="solicitud-title" className="mb-4 text-display-2 leading-display tracking-headline text-white">Cuéntanos qué necesitas.</h2>
-          <p className="mb-8 max-w-md text-body-sm leading-relaxed text-white/55">Usaremos tus datos para responder tu consulta. El teléfono es opcional.</p>
-          <Suspense fallback={<p className="text-body text-white/60">Cargando formulario…</p>}><ContactLeadForm /></Suspense>
-        </section>
-        <aside id="canales" aria-label="Canales de atención" className="min-w-0 pt-4 lg:col-span-12">
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-3"><h2 className="text-display-3 text-white">También estamos aquí.</h2><p className="property-tag-type text-white/40">Elige cómo conversar</p></div>
-          <div className="grid gap-x-9 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {contactChannels.map(({ icon: Icon, title, lines, ...channel }) => (
-              <div key={title} className="min-w-0 border-t border-[#2B3139] pt-5">
-                <h3 className="mb-3 flex items-center gap-3 text-body-lg text-white"><Icon className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />{title}</h3>
-                {lines.map((line) => <p key={line} className="break-words text-body-sm leading-relaxed text-white/60">{line}</p>)}
-                {"href" in channel && <a href={channel.href} {...(channel.href?.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-2 inline-flex min-h-11 items-center text-body-sm text-[var(--color-accent)] underline underline-offset-4">{channel.label}</a>}
-              </div>
-            ))}
+    <div className="w-full flex-1 bg-background pb-20 pt-24 sm:pt-28 lg:pt-32">
+      <div className="mx-auto grid max-w-[90rem] items-start gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-16">
+        {/* Columna izquierda: canales directos + equipo */}
+        <div className="min-w-0 space-y-6 lg:col-span-5">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
+              Contacto directo · Tijuana
+            </p>
+            <h1 className="text-display-1 text-[#EAECEF]">Hablemos de tu próximo paso.</h1>
+            <p className="mt-4 text-base leading-relaxed text-[#848E9C]">
+              Atención directa para comprar, rentar, vender o estimar el valor comercial de un inmueble en Baja California.
+            </p>
           </div>
-        </aside>
+
+          <div
+            id="canales"
+            aria-label="Canales de atención"
+            className="space-y-5 rounded-xl border border-[#2B3139] bg-[#1E2329] p-6"
+          >
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F0B90B] px-5 text-sm font-semibold text-[#1E2329] transition-colors hover:bg-[#FCD535]"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Escribir por WhatsApp
+            </a>
+
+            <div className="space-y-4 border-t border-[#2B3139] pt-5 text-sm">
+              <div className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F0B90B]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#848E9C]">
+                    Teléfono
+                  </p>
+                  <a
+                    href={`tel:+${CONTACT_CONFIG.phoneRaw}`}
+                    className="mt-0.5 inline-block tabular-nums text-[#EAECEF] hover:text-[#F0B90B]"
+                  >
+                    {CONTACT_CONFIG.phone}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#F0B90B]" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#848E9C]">
+                    Correo
+                  </p>
+                  <a
+                    href={`mailto:${CONTACT_CONFIG.email}`}
+                    className="mt-0.5 inline-block break-all text-[#EAECEF] hover:text-[#F0B90B]"
+                  >
+                    {CONTACT_CONFIG.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F0B90B]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#848E9C]">
+                    Ubicación
+                  </p>
+                  {CONTACT_CONFIG.addressLines.map((line) => (
+                    <p key={line} className="mt-0.5 text-[#EAECEF]/85">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F0B90B]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#848E9C]">
+                    Horario
+                  </p>
+                  {CONTACT_CONFIG.hours.map((line) => (
+                    <p key={line} className="mt-0.5 text-[#EAECEF]/85">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section
+            id="equipo"
+            aria-labelledby="equipo-contacto-title"
+            className="scroll-mt-28 space-y-4 rounded-xl border border-[#2B3139] bg-[#1E2329] p-6"
+          >
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
+                Equipo Black Capital
+              </p>
+              <h2 id="equipo-contacto-title" className="mt-1 text-lg font-semibold text-[#EAECEF]">
+                Atención directa
+              </h2>
+            </div>
+            <div className="space-y-4 border-t border-[#2B3139] pt-4">
+              {TEAM.map((member) => (
+                <article key={member.name} className="space-y-1">
+                  <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#848E9C]">
+                    {member.role}
+                  </p>
+                  <h3 className="text-base font-semibold text-[#EAECEF]">{member.name}</h3>
+                  <p className="text-sm text-[#848E9C]">{member.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Columna derecha: formulario */}
+        <section
+          id="solicitud"
+          aria-labelledby="solicitud-title"
+          className="min-w-0 scroll-mt-28 rounded-xl border border-[#2B3139] bg-[#1E2329] p-6 sm:p-8 lg:col-span-7"
+        >
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
+            Comprar · Vender · Rentar
+          </p>
+          <h2 id="solicitud-title" className="mb-2 text-2xl font-bold text-[#EAECEF] sm:text-3xl">
+            Cuéntanos qué necesitas.
+          </h2>
+          <p className="mb-6 max-w-md text-sm leading-relaxed text-[#848E9C]">
+            Usaremos tus datos para responder tu consulta. El teléfono es opcional.
+          </p>
+          <Suspense fallback={<p className="text-body text-white/60">Cargando formulario…</p>}>
+            <ContactLeadForm />
+          </Suspense>
+        </section>
       </div>
     </div>
   );

@@ -33,7 +33,7 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
       id={id}
       aria-label={label}
       className={cn(
-        "scroll-snap-section relative bg-background border-t border-[#2B3139]",
+        "relative bg-background border-t border-[#2B3139]",
         SPACING[spacing],
         className,
       )}

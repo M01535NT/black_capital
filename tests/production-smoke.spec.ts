@@ -46,7 +46,12 @@ test.describe(`Production smoke @ ${BASE}`, () => {
         const sitemap = await request.get(BASE + "/sitemap.xml");
         expect(sitemap.status()).toBe(200);
         const sitemapText = await sitemap.text();
+        expect(sitemapText).toContain("/inventario</loc>");
         expect(sitemapText).toContain("/propietarios</loc>");
+        expect(sitemapText).toContain("/contacto</loc>");
+        expect(sitemapText).not.toContain("/black-luxury</loc>");
+        expect(sitemapText).not.toContain("/nosotros</loc>");
+        expect(sitemapText).not.toContain("/herramientas</loc>");
         expect(sitemapText).not.toContain("/nosotros/equipo</loc>");
         const og = await request.get(BASE + "/opengraph-image");
         expect(og.status()).toBe(200);

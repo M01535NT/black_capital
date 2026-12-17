@@ -7,11 +7,12 @@ import { AdminTooltip } from "@/components/admin/admin-tooltip";
 
 const PUBLIC_SITE_ITEMS = [
   { title: "Inicio", href: "/" },
-  { title: "Herramientas", href: "/herramientas" },
   { title: "Inventario", href: "/inventario" },
-  { title: "Luxury", href: "/black-luxury" },
-  { title: "Business", href: "/black-business" },
-  { title: "Industrial", href: "/black-industrial" },
+  { title: "Residencial", href: "/inventario?uso=Residencial" },
+  { title: "Comercial", href: "/inventario?uso=Comercial" },
+  { title: "Industrial", href: "/inventario?uso=Industrial" },
+  { title: "Propietarios", href: "/propietarios" },
+  { title: "Contacto", href: "/contacto" },
 ];
 
 export function AdminPublicLinksMenu() {

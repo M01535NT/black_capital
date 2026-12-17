@@ -34,7 +34,6 @@ test('property has contact context, anchored sections and gallery beside summary
   await nav.getByRole('link', { name: 'Características', exact: true }).click();
   await expect(page).toHaveURL(/#caracteristicas$/);
   await expect(page.locator('#caracteristicas').getByRole('button', { name: 'Descargar ficha' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Condiciones de operación', exact: true })).toBeVisible();
   await expect(page.getByText(/Video no disponible|360 no disponible/)).toHaveCount(0);
 });
 
@@ -53,17 +52,18 @@ test('property mobile action remains visible without horizontal overflow', async
   await expect(bar).toBeVisible();
 });
 
-for (const brand of ['luxury', 'business', 'industrial']) {
-  test(`${brand} puts inventory before criteria and keeps contextual contact`, async ({ page }) => {
+for (const [brand, use] of [
+  ['luxury', 'Residencial'],
+  ['business', 'Comercial'],
+  ['industrial', 'Industrial'],
+] as const) {
+  test(`legacy /black-${brand} redirects into filtered inventory`, async ({ page }) => {
     await page.goto(`/black-${brand}`);
-    const inventory = page.locator(`#${brand}-inventory`);
-    const criteria = page.locator(`#${brand}-value`);
-    await expect(inventory).toBeVisible();
-    expect(await inventory.evaluate((el, id) => Boolean(el.compareDocumentPosition(document.getElementById(id)!) & Node.DOCUMENT_POSITION_FOLLOWING), `${brand}-value`)).toBe(true);
-    await expect(criteria).toBeVisible();
-    const cta = page.locator(`#${brand}-cta`).getByRole('link', { name: 'Hablemos', exact: true });
-    await expect(cta).toHaveAttribute('href', new RegExp(`brand=${brand}`));
-    await expect(cta).toHaveAttribute('href', /objetivo=buscar-propiedad/);
+    await expect(page).toHaveURL(new RegExp(`/inventario\\?uso=${use}$`));
+    await expect(page.locator('#catalogo')).toBeVisible();
+    await expect(
+      page.locator('[aria-label="Filtros rápidos"]').getByRole('button', { name: use, exact: true }),
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 }
 

@@ -49,6 +49,7 @@ test('card shares its destination rather than catalog URL', async ({ page }) => 
 });
 
 test('navigation traps keyboard focus and returns it on Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/inventario');
   const trigger = page.getByRole('button', { name: 'Abrir navegación' });
   await trigger.click();
@@ -82,9 +83,9 @@ test('native history navigation restores catalog filter state', async ({ page })
   await expect(page.getByRole('dialog', { name: 'Filtros del catálogo' })).toBeVisible();
   await page.keyboard.press('Escape');
   await page.evaluate(() => window.history.pushState(null, '', '/inventario?zona=segunda-zona&moneda=USD'));
-  await expect(page.locator('[aria-label="Filtros rápidos"]').getByLabel('Zona', { exact: true })).toHaveValue('segunda-zona');
+  await expect(page.getByRole('button', { name: 'Quitar filtro Zona: segunda-zona' })).toBeVisible();
   await page.goBack();
-  await expect(page.locator('[aria-label="Filtros rápidos"]').getByLabel('Zona', { exact: true })).toHaveValue('primera-zona');
+  await expect(page.getByRole('button', { name: 'Quitar filtro Zona: primera-zona' })).toBeVisible();
 });
 
 test('filter and saved panels contain keyboard focus and restore their triggers', async ({ page }) => {

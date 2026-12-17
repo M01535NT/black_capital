@@ -32,7 +32,7 @@ export function StickyContactBar({ propertyId, propertyTitle, brand, priceLabel,
           {priceLabel && <p className="truncate font-display text-lg font-extrabold leading-tight tabular-nums gold-ink sm:text-xl">{priceLabel}</p>}
           <p className="hidden truncate text-[0.72rem] text-white/50 sm:block">{propertyTitle}{metaLabel ? ` · ${metaLabel}` : ''}</p>
         </div>
-        <Link href={propertyContactHref({ propertyId, propertyTitle, brand })} aria-label="Consultar esta propiedad" className="gold-gradient inline-flex min-h-11 shrink-0 items-center gap-2 px-4 font-display text-[0.68rem] font-bold uppercase tracking-[0.08em] text-black transition-[filter] hover:brightness-110 sm:px-5">
+        <Link href={propertyContactHref({ propertyId, propertyTitle, brand })} aria-label="Consultar esta propiedad" className="gold-gradient inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-4 font-display text-[0.68rem] font-bold uppercase tracking-[0.08em] text-black transition-[filter] hover:brightness-110 sm:px-5">
           <MessageCircle className="size-3.5" aria-hidden="true" />
           Consultar
         </Link>

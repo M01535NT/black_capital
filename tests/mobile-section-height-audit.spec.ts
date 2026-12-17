@@ -8,15 +8,15 @@ test.use({
 
 const routes = [
   "/",
+  "/inventario",
+  "/propietarios",
+  "/contacto",
+  "/herramientas",
   "/black-luxury",
   "/black-business",
   "/black-industrial",
-  "/contacto",
-  "/herramientas",
   "/nosotros",
   "/nosotros/equipo",
-  "/nosotros/historia",
-  "/nosotros/valores",
 ] as const;
 
 test("reports tall mobile sections on public pages", async ({ page }) => {

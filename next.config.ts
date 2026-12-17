@@ -53,6 +53,72 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Consolidated sub-brands and about routes — permanent 308
+      {
+        source: "/black-luxury",
+        destination: "/inventario?uso=Residencial",
+        permanent: true,
+      },
+      {
+        source: "/black-luxury/inventario",
+        destination: "/inventario?uso=Residencial",
+        permanent: true,
+      },
+      {
+        source: "/black-luxury/contacto",
+        destination: "/contacto?brand=luxury",
+        permanent: true,
+      },
+      {
+        source: "/black-business",
+        destination: "/inventario?uso=Comercial",
+        permanent: true,
+      },
+      {
+        source: "/black-business/inventario",
+        destination: "/inventario?uso=Comercial",
+        permanent: true,
+      },
+      {
+        source: "/black-business/contacto",
+        destination: "/contacto?brand=business",
+        permanent: true,
+      },
+      {
+        source: "/black-industrial",
+        destination: "/inventario?uso=Industrial",
+        permanent: true,
+      },
+      {
+        source: "/black-industrial/inventario",
+        destination: "/inventario?uso=Industrial",
+        permanent: true,
+      },
+      {
+        source: "/black-industrial/contacto",
+        destination: "/contacto?brand=industrial",
+        permanent: true,
+      },
+      {
+        source: "/nosotros",
+        destination: "/#nosotros",
+        permanent: true,
+      },
+      {
+        source: "/nosotros/historia",
+        destination: "/#nosotros",
+        permanent: true,
+      },
+      {
+        source: "/nosotros/valores",
+        destination: "/#nosotros",
+        permanent: true,
+      },
+      {
+        source: "/nosotros/equipo",
+        destination: "/contacto#equipo",
+        permanent: true,
+      },
       // Legal slug rename (Jun 2026) — permanent 301
       {
         source: "/legal/privacidad",

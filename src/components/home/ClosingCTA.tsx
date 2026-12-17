@@ -1,20 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { usePublicContact } from "@/components/public/site-settings-provider";
-import { CinematicImage } from "@/components/visual/CinematicImage";
-import { Reveal } from "./_motion";
 
 export function ClosingCTA() {
   const CONTACT_CONFIG = usePublicContact();
-  return <section className="px-3 pb-6 sm:px-6 lg:px-10">
-    <CinematicImage src="/closing-cta-bg.webp" alt="Arquitectura residencial al atardecer" className="flex min-h-[36rem] items-end rounded-[1.5rem] lg:min-h-[42rem]">
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-      <Reveal className="relative mx-auto flex w-full max-w-[90rem] flex-col items-start justify-between gap-10 px-6 py-12 sm:px-10 lg:flex-row lg:items-end lg:py-16">
-        <div><p className="mb-5 property-tag-type text-white/65">Lo que sigue comienza aquí</p><h2 className="max-w-3xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold uppercase leading-[1.03] tracking-headline text-white">Hablemos de<br /><span className="gold-ink">tu inmueble.</span></h2></div>
-        <div className="flex items-center gap-6"><Link href="/contacto" className="group flex size-20 items-center justify-center rounded-full bg-[var(--color-accent)] text-black transition-transform duration-500 hover:rotate-45 sm:size-24" aria-label="Hablar con un asesor"><ArrowUpRight className="size-9" aria-hidden="true" /></Link><a href={`https://wa.me/${CONTACT_CONFIG.phoneRaw}?text=${encodeURIComponent(CONTACT_CONFIG.whatsAppTemplate)}`} target="_blank" rel="noopener noreferrer" className="property-tag-type text-white/80 underline decoration-white/30 underline-offset-8">WhatsApp</a></div>
-      </Reveal>
-    </CinematicImage>
-  </section>;
+  const whatsappHref = `https://wa.me/${CONTACT_CONFIG.phoneRaw}?text=${encodeURIComponent(CONTACT_CONFIG.whatsAppTemplate)}`;
+
+  return (
+    <section
+      aria-label="Contacto directo"
+      className="mx-auto max-w-[90rem] px-6 pb-16 sm:px-10 lg:px-16"
+    >
+      <div className="rounded-xl border border-[#2B3139] bg-[#1E2329] p-8 sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
+        <div className="max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
+            Siguiente paso
+          </p>
+          <h2 className="text-display-2 mb-0 text-[#EAECEF]">
+            ¿Listo para vender, rentar o evaluar tu propiedad?
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-[#848E9C]">
+            Agenda una conversación directa con nuestro equipo en Tijuana para revisar alcance, precio de salida o disponibilidad.
+          </p>
+        </div>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-0 lg:shrink-0">
+          <Link
+            href="/propietarios#solicitud"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#F0B90B] px-6 text-sm font-semibold text-[#1E2329] transition-colors hover:bg-[#FCD535]"
+          >
+            Solicitar valoración
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#2B3139] bg-[#0B0E11] px-6 text-sm font-medium text-[#EAECEF] transition-colors hover:border-[#F0B90B] hover:text-[#F0B90B]"
+          >
+            <MessageCircle className="size-4 text-[#F0B90B]" aria-hidden="true" />
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -3,11 +3,9 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HomeHero } from "@/components/home/HomeHero";
 import { getHomeMetrics } from "@/lib/home-metrics";
-import { BusinessLines } from "@/components/home/BusinessLines";
 import { FeaturedInventory } from "@/components/home/FeaturedInventory";
-import { MethodologyStack } from "@/components/home/MethodologyStack";
 import { ToolsSection } from "@/components/home/ToolsSection";
-import { VoicesWall } from "@/components/home/VoicesWall";
+import { MethodologyStack } from "@/components/home/MethodologyStack";
 import { FaqSection } from "@/components/home/FaqSection";
 import { ClosingCTA } from "@/components/home/ClosingCTA";
 
@@ -53,13 +51,19 @@ export default async function HomePage() {
     <div className="bg-background">
       <HomeHero imageUrl={settings.heroImageUrl} videoUrl={settings.heroVideoUrl} />
       <FeaturedInventory />
-      <BusinessLines />
       <ToolsSection />
       <MethodologyStack metrics={metrics} />
-      <VoicesWall />
       <FaqSection />
       <ClosingCTA />
-      <JsonLd id="ld-org" data={{ ...ORGANIZATION_SCHEMA, telephone: settings.contactPhone, email: settings.contactEmail, address: { ...ORGANIZATION_SCHEMA.address, streetAddress: settings.contactAddress } }} />
+      <JsonLd
+        id="ld-org"
+        data={{
+          ...ORGANIZATION_SCHEMA,
+          telephone: settings.contactPhone,
+          email: settings.contactEmail,
+          address: { ...ORGANIZATION_SCHEMA.address, streetAddress: settings.contactAddress },
+        }}
+      />
     </div>
   );
 }

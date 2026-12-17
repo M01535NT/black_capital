@@ -19,7 +19,7 @@ export function ActiveChips({ chips, onRemove, onClearAll }: ActiveChipsProps) {
           key={chip.key}
           type="button"
           onClick={() => onRemove(chip.key)}
-          className="group inline-flex items-center gap-1.5 border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/[0.08] py-1.5 pl-3 pr-2 property-tag-type text-white/85 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/60 active:scale-[0.98]"
+          className="group inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/[0.08] py-1.5 pl-3 pr-2 property-tag-type text-white/85 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/60 active:scale-[0.98]"
           aria-label={`Quitar filtro ${chip.label}`}
         >
           <span className="normal-case">{chip.label}</span>

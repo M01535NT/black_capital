@@ -142,7 +142,7 @@ export function clearedValue(key: keyof Filters): string | null {
 
 /* ── Estilos de pill compartidos ── */
 export const pillBase =
-  "inline-flex min-h-10 items-center justify-center px-4 property-tag-type transition-colors duration-200 ease-out";
+  "inline-flex min-h-10 items-center justify-center rounded-lg px-4 property-tag-type transition-colors duration-200 ease-out";
 export const pillActive = "gold-gradient text-black";
 export const pillInactive =
   "border border-[#2B3139] bg-[#1E2329] text-white/62 hover:border-white/25 hover:text-white active:scale-[0.98]";

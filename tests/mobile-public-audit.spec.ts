@@ -68,24 +68,4 @@ test.describe("mobile public pages audit", () => {
       expect(overflow.bodyScrollWidth, JSON.stringify(overflow.offenders, null, 2)).toBeLessThanOrEqual(overflow.viewportWidth + 2);
     });
   }
-
-  for (const route of ["/black-luxury", "/black-business", "/black-industrial"] as const) {
-    test(`${route} brand inventory is horizontal on mobile`, async ({ page }) => {
-      await page.goto(route, { waitUntil: "domcontentloaded" });
-      await expect(page.locator("main h1").first()).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
-
-      const rail = page.locator("[data-section='brand-inventory-rail']");
-      await expect(rail).toHaveCount(1);
-      await rail.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(200);
-
-      const metrics = await rail.evaluate((element) => ({
-        scrollWidth: element.scrollWidth,
-        clientWidth: element.clientWidth,
-      }));
-
-      expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
-    });
-  }
 });

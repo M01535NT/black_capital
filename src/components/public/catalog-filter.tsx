@@ -79,7 +79,12 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
         panelCount={panelCount}
         view={view}
         onSearch={(v) => update({ q: v })}
-        onSort={(v) => update({ orden: v })}
+        onSort={(v) =>
+          update({
+            orden: v,
+            ...(v.startsWith("price_") && !filters.moneda ? { moneda: "MXN" } : {}),
+          })
+        }
         onOpenFilters={() => setDrawerOpen(true)}
         onView={setView}
       />
@@ -87,7 +92,9 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
       <div className="mx-auto max-w-[90rem] px-6 pb-16 pt-6 sm:px-10 lg:px-16">
         <QuickFilters filters={filters} onUpdate={update} />
         {!filters.moneda && (filters.precioMin || filters.precioMax || filters.orden.startsWith("price_")) && (
-          <p role="status" className="mb-6 text-body-sm gold-ink">Elige MXN o USD para aplicar el rango u ordenar por precio.</p>
+          <p role="status" className="mb-6 text-body-sm gold-ink">
+            Elige MXN o USD para aplicar el rango u ordenar por precio.
+          </p>
         )}
         {chips.length > 0 && (
           <div className="mb-6">
@@ -99,7 +106,7 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
           <motion.div
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="border border-[#2B3139] bg-[#1E2329] px-6 py-16 text-center"
+            className="rounded-xl border border-[#2B3139] bg-[#1E2329] px-6 py-16 text-center"
           >
             <div className="gold-gradient mx-auto mb-5 flex size-16 items-center justify-center rounded-full text-black">
               <Search className="size-6" aria-hidden="true" />
@@ -133,7 +140,7 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
             <div
               className={
                 view === "grid"
-                  ? "grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 md:gap-y-14"
+                  ? "grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
                   : "flex flex-col gap-4"
               }
             >
@@ -158,7 +165,7 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
                 <button
                   type="button"
                   onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
-                  className="group inline-flex min-h-12 items-center gap-3 border border-[#2B3139] bg-[#1E2329] px-8 property-tag-type text-white/80 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-[0.98]"
+                  className="group inline-flex min-h-12 items-center gap-3 rounded-lg border border-[#2B3139] bg-[#1E2329] px-8 property-tag-type text-white/80 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-[0.98]"
                 >
                   Cargar más
                   <span className="text-white/40 group-hover:text-[var(--color-accent)]/70">
@@ -175,8 +182,11 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
       <Drawer autoFocus direction="right" open={drawerOpen} onOpenChange={setDrawerOpen}>
         <DrawerContent
           accessibleTitle="Filtros del catálogo"
-          onCloseAutoFocus={event => { event.preventDefault(); filterButtonRef.current?.focus(); }}
-          className="w-[88%] border-l border-[var(--color-accent)]/15 bg-[#0B0E11] sm:max-w-md"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            filterButtonRef.current?.focus();
+          }}
+          className="w-[88%] border-l border-[#2B3139] bg-[#0B0E11] sm:max-w-md"
         >
           <FilterPanel
             filters={filters}
