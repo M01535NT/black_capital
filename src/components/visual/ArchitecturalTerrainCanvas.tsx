@@ -249,15 +249,15 @@ export function ArchitecturalTerrainCanvas({ onFallback }: ArchitecturalTerrainC
       gl.uniform1f(uScroll, scrollProgress);
       gl.uniform2f(uPointer, currentPointer.x, currentPointer.y);
 
-      // Malla wireframe (#2B3139 -> #F0B90B en crestas)
-      gl.uniform3f(uColorBase, 0.28, 0.31, 0.36);
+      // Malla wireframe grafito neutro Polar (#2B2B2B -> #F0B90B en crestas)
+      gl.uniform3f(uColorBase, 0.25, 0.25, 0.25);
       gl.uniform3f(uColorAccent, 0.94, 0.725, 0.043);
-      gl.uniform1f(uAccentMix, 0.72);
+      gl.uniform1f(uAccentMix, 0.74);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
       gl.drawElements(gl.LINES, lineIndices.length, gl.UNSIGNED_SHORT, 0);
 
       // Puntos nodales dorados en vértices
-      gl.uniform3f(uColorBase, 0.52, 0.56, 0.61);
+      gl.uniform3f(uColorBase, 0.48, 0.48, 0.48);
       gl.uniform1f(uAccentMix, 1.0);
       gl.drawArrays(gl.POINTS, 0, vertices.length / 3);
 

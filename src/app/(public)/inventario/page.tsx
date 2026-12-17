@@ -70,22 +70,22 @@ const PLACEHOLDER_PROPERTIES: PropertyCardData[] = [
 
 function InventorySkeleton() {
   return (
-    <div className="mx-auto max-w-[90rem] px-6 pb-16 pt-6 sm:px-10 lg:px-16">
-      <div className="mb-8 h-12 w-full animate-pulse rounded-lg border border-[#2B3139] bg-[#1E2329]" />
+    <div className="mx-auto max-w-[84rem] px-6 pb-16 pt-6 sm:px-10 lg:px-16">
+      <div className="mb-8 h-12 w-full animate-pulse rounded-full border border-[#212121] bg-[#141414]" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
         {[...Array(6)].map((_, i) => (
           <div
             key={i}
-            className="animate-pulse overflow-hidden rounded-xl border border-[#2B3139] bg-[#1E2329]"
+            className="animate-pulse overflow-hidden rounded-2xl border border-[#212121] bg-[#141414]"
           >
-            <div className="aspect-[16/10] bg-[#0B0E11]" />
+            <div className="aspect-[16/10] bg-[#090909]" />
             <div className="space-y-3 p-5">
-              <div className="h-3 w-1/3 rounded-sm bg-[#2B3139]" />
-              <div className="h-5 w-3/4 rounded-sm bg-[#2B3139]" />
-              <div className="h-3 w-1/2 rounded-sm bg-[#2B3139]" />
-              <div className="flex justify-between border-t border-[#2B3139] pt-4">
-                <div className="h-5 w-24 rounded-sm bg-[#2B3139]" />
-                <div className="h-4 w-16 rounded-sm bg-[#2B3139]" />
+              <div className="h-3 w-1/3 rounded-sm bg-[#212121]" />
+              <div className="h-5 w-3/4 rounded-sm bg-[#212121]" />
+              <div className="h-3 w-1/2 rounded-sm bg-[#212121]" />
+              <div className="flex justify-between border-t border-[#212121] pt-4">
+                <div className="h-5 w-24 rounded-sm bg-[#212121]" />
+                <div className="h-4 w-16 rounded-sm bg-[#212121]" />
               </div>
             </div>
           </div>
@@ -116,10 +116,11 @@ async function InventoryContent() {
 
 export default function InventoryPage() {
   return (
-    <div className="flex w-full flex-1 flex-col bg-background">
+    <div className="flex w-full flex-1 flex-col bg-[#090909]">
       <PageHeader
         title="Propiedades disponibles"
-        description="Residencial, comercial e industrial en Baja California."
+        subtitle="en Baja California."
+        description="Residencial, comercial e industrial con revisión documental previa."
       />
 
       <div id="catalogo" className="w-full">

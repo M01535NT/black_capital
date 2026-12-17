@@ -25,9 +25,9 @@ export default async function TermsPage() {
 
       <div className="mx-auto max-w-4xl px-6 py-12 sm:px-10 lg:py-16">
         <BlurFade>
-          <div className="space-y-8 rounded-xl border border-[#2B3139] bg-[#1E2329] p-6 text-[#EAECEF]/75 sm:p-10">
+          <div className="space-y-8 rounded-xl border border-[#212121] bg-[#141414] p-6 text-[#F5F5F5]/75 sm:p-10">
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 1. Aceptación de los Términos
               </h2>
               <p className="text-base leading-relaxed">
@@ -36,7 +36,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 2. Descripción del Servicio
               </h2>
               <p className="text-base leading-relaxed">
@@ -45,7 +45,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 3. Uso Permitido
               </h2>
               <p className="text-base leading-relaxed">
@@ -61,7 +61,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 4. Propiedad Intelectual
               </h2>
               <p className="text-base leading-relaxed">
@@ -70,7 +70,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 5. Información de Propiedades
               </h2>
               <p className="text-base leading-relaxed">
@@ -79,7 +79,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 6. Registro y Datos Personales
               </h2>
               <p className="text-base leading-relaxed">
@@ -92,7 +92,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 7. Limitación de Responsabilidad
               </h2>
               <p className="text-base leading-relaxed">
@@ -101,7 +101,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 8. Enlaces a Terceros
               </h2>
               <p className="text-base leading-relaxed">
@@ -110,7 +110,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 9. Modificaciones
               </h2>
               <p className="text-base leading-relaxed">
@@ -119,7 +119,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 10. Ley Aplicable y Jurisdicción
               </h2>
               <p className="text-base leading-relaxed">
@@ -128,7 +128,7 @@ export default async function TermsPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 11. Contacto
               </h2>
               <p className="text-base leading-relaxed">
@@ -136,10 +136,10 @@ export default async function TermsPage() {
               </p>
               <ul className="list-none space-y-2 text-base">
                 <li>
-                  <strong className="text-[#EAECEF]">Correo:</strong> {CONTACT_CONFIG.email}
+                  <strong className="text-[#F5F5F5]">Correo:</strong> {CONTACT_CONFIG.email}
                 </li>
                 <li>
-                  <strong className="text-[#EAECEF]">WhatsApp:</strong> {CONTACT_CONFIG.phone}
+                  <strong className="text-[#F5F5F5]">WhatsApp:</strong> {CONTACT_CONFIG.phone}
                 </li>
               </ul>
             </section>

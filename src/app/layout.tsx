@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es-MX" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#0B0E11" />
+        <meta name="theme-color" content="#090909" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black" />
         <meta name="apple-mobile-web-app-title" content="Black Capital" />
@@ -105,7 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className="font-sans antialiased min-h-screen flex flex-col bg-[#0B0E11] text-[#EAECEF]"
+        className="font-sans antialiased min-h-screen flex flex-col bg-[#090909] text-[#F5F5F5]"
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <ThemeGuard />

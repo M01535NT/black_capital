@@ -8,6 +8,7 @@ interface SectionShellProps {
   ariaLabel?: string;
   ariaLabelledBy?: string;
   title?: ReactNode;
+  subtitle?: ReactNode;
   titleId?: string;
   description?: string;
   action?: ReactNode;
@@ -16,17 +17,19 @@ interface SectionShellProps {
   containerClassName?: string;
   headerClassName?: string;
   borderTop?: boolean;
+  surface?: "base" | "band";
   spacing?: "default" | "compact";
   wide?: boolean;
 }
 
-/** Contenedor de sección con ritmo editorial amplio y sin cejas repetitivas. */
+/** Contenedor de sección con ritmo editorial amplio, superficies Polar Orbit y soporte de titular bitono. */
 export function SectionShell({
   id,
   dataSection,
   ariaLabel,
   ariaLabelledBy,
   title,
+  subtitle,
   titleId,
   description,
   action,
@@ -35,6 +38,7 @@ export function SectionShell({
   containerClassName,
   headerClassName,
   borderTop = true,
+  surface = "base",
   spacing = "default",
   wide = false,
 }: SectionShellProps) {
@@ -45,34 +49,41 @@ export function SectionShell({
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy ?? titleId}
       className={cn(
-        "relative scroll-mt-24 bg-[#0B0E11]",
-        borderTop && "border-t border-[#2B3139]",
-        spacing === "default" ? "py-20 lg:py-28" : "py-14 lg:py-20",
+        "relative scroll-mt-24",
+        surface === "band" ? "bg-[#111111]" : "bg-[#090909]",
+        borderTop && "border-t border-[#212121]",
+        spacing === "default" ? "py-20 lg:py-32" : "py-16 lg:py-24",
         className,
       )}
     >
       <div
         className={cn(
           "mx-auto px-6 sm:px-10 lg:px-16",
-          wide ? "max-w-[100rem]" : "max-w-[90rem]",
+          wide ? "max-w-[96rem]" : "max-w-[84rem]",
           containerClassName,
         )}
       >
         {(title || description || action) && (
           <BlurFade
             className={cn(
-              "mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between",
+              "mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mb-16",
               headerClassName,
             )}
           >
-            <div className="max-w-2xl">
+            <div className="max-w-3xl">
               {title && (
-                <h2 id={titleId} className="text-display-2 text-balance mb-0 text-[#EAECEF]">
+                <h2 id={titleId} className="text-display-2 text-balance mb-0 text-[#F5F5F5]">
                   {title}
+                  {subtitle ? (
+                    <>
+                      {" "}
+                      <span className="text-[#858585]">{subtitle}</span>
+                    </>
+                  ) : null}
                 </h2>
               )}
               {description && (
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-[#848E9C]">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#9E9E9E]">
                   {description}
                 </p>
               )}

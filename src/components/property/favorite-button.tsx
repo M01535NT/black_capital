@@ -36,7 +36,7 @@ export function FavoriteButton({
           "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 property-tag-type transition-colors",
           active
             ? "border-[var(--color-accent)]/35 bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
-            : "border-[#2B3139] bg-[#1E2329] text-white/60 hover:border-[var(--color-accent)]/35 hover:text-[var(--color-accent)]",
+            : "border-[#212121] bg-[#141414] text-[#9E9E9E] hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white",
           !hydrated && "opacity-0",
           className
         )}
@@ -56,8 +56,8 @@ export function FavoriteButton({
       onClick={handleClick}
       className={cn(
         "flex items-center justify-center w-10 h-10 rounded-full transition-all",
-        "bg-black/50 backdrop-blur-md border border-[#2B3139]",
-        "hover:bg-black/70 hover:border-[#2B3139]",
+        "bg-[#090909]/75 backdrop-blur-md border border-[#212121]",
+        "hover:bg-[#181818] hover:border-[#2A2A2A]",
         active
           ? "text-red-400"
           : "text-white/80",

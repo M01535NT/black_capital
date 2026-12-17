@@ -88,26 +88,27 @@ export async function FeaturedInventory() {
   if (list.length === 0) list = FALLBACK;
 
   return (
-    <section id="seleccion" className="scroll-mt-24 overflow-hidden py-20 lg:py-28">
-      <div className="mx-auto max-w-[100rem] px-6 sm:px-10 lg:px-16">
-        <BlurFade className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="text-display-2 text-balance mb-0 text-[#EAECEF]">
-            Propiedades destacadas
+    <section id="seleccion" className="scroll-mt-24 overflow-hidden bg-[#090909] py-20 lg:py-32">
+      <div className="mx-auto max-w-[96rem] px-6 sm:px-10 lg:px-16">
+        <BlurFade className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-display-2 text-balance mb-0 text-[#F5F5F5]">
+            Propiedades destacadas.{" "}
+            <span className="text-[#858585]">Selección activa.</span>
           </h2>
           <Link
             href="/inventario"
-            className="group inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#F0B90B] transition-colors duration-200 hover:text-[#FCD535]"
+            className="group inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#2A2A2A] bg-[#141414] px-5 text-sm font-medium text-[#F5F5F5] transition-[border-color,background-color,color] duration-200 hover:border-[#3A3A3A] hover:bg-[#181818] hover:text-white"
           >
             <span>Ver todo el inventario</span>
             <ArrowRight
-              className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+              className="size-4 text-[#F0B90B] transition-transform duration-200 ease-out group-hover:translate-x-1"
               aria-hidden="true"
             />
           </Link>
         </BlurFade>
       </div>
 
-      <div className="mx-auto max-w-[100rem]">
+      <div className="mx-auto max-w-[96rem]">
         <FeaturedTrack properties={list.slice(0, 8)} />
       </div>
     </section>

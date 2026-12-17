@@ -30,7 +30,10 @@ function isNavLinkActive(pathname: string, activeUso: string | null, href: strin
 
 function DesktopNavLinks({ pathname, activeUso }: { pathname: string; activeUso: string | null }) {
   return (
-    <nav aria-label="Accesos principales" className="hidden items-center gap-6 lg:flex xl:gap-8">
+    <nav
+      aria-label="Accesos principales"
+      className="hidden items-center gap-1 lg:absolute lg:left-1/2 lg:flex lg:-translate-x-1/2"
+    >
       {DESKTOP_LINKS.map((link) => {
         const active = isNavLinkActive(pathname, activeUso, link.href, link.uso);
         return (
@@ -38,7 +41,7 @@ function DesktopNavLinks({ pathname, activeUso }: { pathname: string; activeUso:
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
-            className="inline-flex min-h-11 items-center text-sm font-medium text-[#EAECEF] transition-colors hover:text-[#F0B90B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B] aria-[current=page]:text-[#F0B90B]"
+            className="inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-normal text-[#9E9E9E] transition-[background-color,color] duration-150 hover:bg-[#181818] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0B90B] aria-[current=page]:bg-[#181818] aria-[current=page]:text-white"
           >
             {link.name}
           </Link>
@@ -54,7 +57,7 @@ function DesktopNavWithParams({ pathname }: { pathname: string }) {
   return <DesktopNavLinks pathname={pathname} activeUso={activeUso} />;
 }
 
-/** Single-row desktop header; compact mobile menu drawer on < lg viewports. */
+/** Header estilo Polar Orbit × Black Capital: enlaces centrados con ghost-pill + CTA píldora blanca. */
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -90,13 +93,15 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b border-[#2B3139] transition-colors duration-300",
-          scrolled ? "bg-[#0B0E11]/95 backdrop-blur-xl" : "bg-[#0B0E11]",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200",
+          scrolled
+            ? "border-[#212121] bg-[#090909]/85 backdrop-blur-xl"
+            : "border-[#212121]/70 bg-[#090909]/95",
         )}
         role="banner"
       >
         <div
-          className={`${brandFont.className} mx-auto flex h-16 max-w-[96rem] items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-10`}
+          className={`${brandFont.className} relative mx-auto flex h-16 max-w-[84rem] items-center justify-between gap-4 px-5 sm:px-8 lg:h-[4.5rem] lg:px-10`}
         >
           <Logo href="/" variant="mark" size="md" tone="gold" className="shrink-0" />
 
@@ -104,12 +109,12 @@ export function Header() {
             <DesktopNavWithParams pathname={pathname} />
           </Suspense>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <SavedProperties compact />
             <Link
               href="/contacto"
               aria-current={pathname.startsWith("/contacto") ? "page" : undefined}
-              className="hidden min-h-10 items-center rounded-lg bg-[#F0B90B] px-4 text-sm font-semibold text-[#1E2329] transition-colors hover:bg-[#FCD535] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B] sm:inline-flex"
+              className="hidden min-h-9 items-center rounded-full bg-white px-4 text-sm font-medium text-[#090909] transition-[background-color,transform] duration-150 hover:bg-white/90 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B] sm:inline-flex"
             >
               Contacto
             </Link>
@@ -119,9 +124,9 @@ export function Header() {
               aria-label="Abrir navegación"
               aria-expanded={open}
               aria-controls="primary-navigation-dialog"
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#2B3139] bg-[#1E2329] text-[#EAECEF] transition-colors hover:border-[#F0B90B] hover:text-[#F0B90B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B] lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-[#F5F5F5] transition-colors hover:border-[#333333] hover:bg-[#181818] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B] lg:hidden"
             >
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>

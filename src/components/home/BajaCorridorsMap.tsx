@@ -169,13 +169,14 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
       id="corredores"
       dataSection="home-corridors"
       title="Cobertura en Baja California."
+      subtitle="Siete corredores activos."
       titleId="home-corridors-title"
       description="Explora las zonas donde evaluamos precio real, documentación y colocación."
       spacing="compact"
     >
       <div
         data-d3-chart="baja-corridors-map"
-        className="grid gap-8 rounded-xl border border-[#2B3139] bg-[#14181E] p-5 sm:p-8 lg:grid-cols-12 lg:items-center"
+        className="grid gap-8 rounded-3xl border border-[#212121] bg-[#111111] p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
       >
         {/* Mapa esquemático interactivo */}
         <div className="lg:col-span-7">
@@ -194,8 +195,8 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                   x2={xScale(pct)}
                   y1={16}
                   y2={height - 16}
-                  stroke="#2B3139"
-                  strokeOpacity={0.45}
+                  stroke="#212121"
+                  strokeOpacity={0.75}
                   strokeDasharray="2 4"
                 />
                 <line
@@ -203,8 +204,8 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                   x2={width - 16}
                   y1={yScale(pct)}
                   y2={yScale(pct)}
-                  stroke="#2B3139"
-                  strokeOpacity={0.45}
+                  stroke="#212121"
+                  strokeOpacity={0.75}
                   strokeDasharray="2 4"
                 />
               </g>
@@ -214,14 +215,14 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
             <path
               d={`M ${xScale(8)} ${yScale(12)} Q ${xScale(10)} ${yScale(45)}, ${xScale(16)} ${yScale(68)} T ${xScale(32)} ${yScale(96)}`}
               fill="none"
-              stroke="#2B3139"
+              stroke="#2A2A2A"
               strokeWidth={1.5}
               strokeDasharray="4 4"
             />
             <text
               x={xScale(6)}
               y={yScale(56)}
-              className="fill-[#5E6673] text-[9px] uppercase tracking-[0.14em]"
+              className="fill-[#757575] font-mono text-[9px] uppercase tracking-[0.14em]"
               transform={`rotate(-78, ${xScale(6)}, ${yScale(56)})`}
             >
               Pacífico
@@ -239,8 +240,8 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                   data-corridor-edge=""
                   d={edgePath({ x: from.sx, y: from.sy }, { x: to.sx, y: to.sy })}
                   fill="none"
-                  stroke={isHighlighted ? "#F0B90B" : "#474D57"}
-                  strokeOpacity={isHighlighted ? 0.85 : 0.45}
+                  stroke={isHighlighted ? "#F0B90B" : "#333333"}
+                  strokeOpacity={isHighlighted ? 0.9 : 0.6}
                   strokeWidth={isHighlighted ? 2 : 1.25}
                   className="transition-[stroke,stroke-opacity] duration-200"
                 />
@@ -274,8 +275,8 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                   )}
                   <circle
                     r={isActive ? 6.5 : 4.5}
-                    fill={isActive ? "#F0B90B" : "#1E2329"}
-                    stroke={isActive ? "#0B0E11" : "#848E9C"}
+                    fill={isActive ? "#F0B90B" : "#181818"}
+                    stroke={isActive ? "#090909" : "#757575"}
                     strokeWidth={1.75}
                     className="transition-all duration-200"
                   />
@@ -285,8 +286,8 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                     textAnchor={corridor.id === "playas" ? "end" : "start"}
                     className={
                       isActive
-                        ? "fill-[#EAECEF] text-[11px] font-semibold"
-                        : "fill-[#848E9C] text-[10.5px] font-medium"
+                        ? "fill-[#F5F5F5] text-[11px] font-medium"
+                        : "fill-[#9E9E9E] text-[10.5px] font-normal"
                     }
                   >
                     {corridor.name}
@@ -299,7 +300,7 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
         </div>
 
         {/* Selector accesible por teclado + ficha del corredor */}
-        <div className="flex flex-col justify-between gap-6 border-t border-[#2B3139] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <div className="flex flex-col justify-between gap-6 border-t border-[#212121] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
           <div role="tablist" aria-label="Seleccionar corredor" className="flex flex-wrap gap-2">
             {CORRIDORS.map((corridor) => {
               const isActive = corridor.id === selectedId;
@@ -310,10 +311,10 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setSelectedId(corridor.id)}
-                  className={`inline-flex min-h-9 items-center rounded-lg border px-3 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0B90B] ${
+                  className={`inline-flex min-h-9 items-center rounded-full border px-3.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0B90B] ${
                     isActive
-                      ? "border-[#F0B90B] bg-[#F0B90B] text-[#1E2329]"
-                      : "border-[#2B3139] bg-[#1E2329] text-[#EAECEF]/80 hover:border-[#F0B90B]/60 hover:text-[#EAECEF]"
+                      ? "border-white bg-white text-[#090909]"
+                      : "border-[#2A2A2A] bg-[#181818] text-[#9E9E9E] hover:border-[#3A3A3A] hover:text-white"
                   }`}
                 >
                   {corridor.name}
@@ -324,23 +325,23 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
 
           <div role="tabpanel" aria-live="polite" className="space-y-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-2xl font-semibold tracking-tight text-[#EAECEF]">
+              <h3 className="text-2xl font-medium tracking-[-0.02em] text-[#F5F5F5]">
                 {active.name}
               </h3>
-              <span className="text-xs font-medium text-[#F0B90B]">{active.focus}</span>
+              <span className="font-mono text-xs font-medium text-[#F0B90B]">{active.focus}</span>
             </div>
-            <p className="text-sm leading-relaxed text-[#848E9C]">{active.summary}</p>
+            <p className="text-[15px] leading-relaxed text-[#9E9E9E]">{active.summary}</p>
             {activeCount > 0 && (
-              <p className="text-xs font-medium tabular-nums text-[#0ECB81]">
+              <p className="font-mono text-xs font-medium tabular-nums text-[#0ECB81]">
                 {activeCount} {activeCount === 1 ? "propiedad disponible" : "propiedades disponibles"} en catálogo
               </p>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 border-t border-[#2B3139] pt-5">
+          <div className="flex flex-wrap items-center gap-4 border-t border-[#212121] pt-5">
             <Link
               href={`/inventario?zona=${encodeURIComponent(active.zoneQuery)}`}
-              className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F0B90B] px-5 text-sm font-semibold text-[#1E2329] transition-[background-color,transform] duration-200 ease-out hover:bg-[#FCD535] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B]"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F0B90B] px-5 text-sm font-medium text-[#090909] transition-[background-color,transform] duration-200 ease-out hover:bg-[#FCD535] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B]"
             >
               Explorar {active.name}
               <ArrowUpRight
@@ -350,7 +351,7 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
             </Link>
             <Link
               href="/herramientas"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-[#848E9C] transition-colors hover:text-[#EAECEF]"
+              className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-[#9E9E9E] transition-colors hover:bg-[#181818] hover:text-white"
             >
               Calcular escenarios
             </Link>

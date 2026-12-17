@@ -6,19 +6,22 @@ Plan de ejecución y checklist: `docs/PLAN.md`.
 
 ## Decisiones aprobadas (2026-12-17)
 
-1. **Descubribilidad de `/herramientas`:** se agrega enlace a `/herramientas` en el `Footer` (columna Explorar) y en el menú móvil (`NavOverlay`) para dar acceso directo a las calculadoras D3 sin recargar la barra superior de escritorio.
+1. **Descubribilidad de `/herramientas`:** se agrega enlace a `/herramientas` en el `Footer` (columna Explorar) y en el menú móvil (`NavOverlay`) para dar acceso directo a las calculadoras SVG interactivas sin recargar la barra superior de escritorio.
 2. **Claves `*HeroTitle` / `*HeroSubtitle` en `/admin/settings`:** permanecen intactas y validadas en esquema por compatibilidad durante este ciclo (sin consumidor público tras los redirects 308 de `/black-*`); su reconexión o retiro se evaluará aparte.
-3. **Ubicación focal de Three.js:** escena arquitectónica topográfica montada con carga diferida (`next/dynamic` + `IntersectionObserver`) en la banda de cierre (`ClosingCTA` / `CtaBanner`) para proteger el LCP de la fotografía protagonista del Hero.
+3. **Ubicación focal de la escena 3D WebGL:** terreno arquitectónico topográfico montado con carga diferida (`next/dynamic` + `IntersectionObserver`) en la banda de cierre (`ClosingCTA` / `CtaBanner`) para proteger el LCP de la fotografía protagonista del Hero.
+4. **Fusión del sistema de diseño con Polar Orbit (`polar.sh` / referencia Mobbin):** se adopta la rampa oscura acromática carbón, geometría de píldoras (`rounded-full`) y contenedores amplios (`rounded-2xl` / `rounded-3xl`), titulares bitono (`#F5F5F5` + `#858585`), navegación superior centrada con píldoras fantasma y alternancia rítmica de bandas (`#090909` / `#111111`), preservando intacta la identidad Black Capital (`#F0B90B` / `#FCD535` con moderación quirúrgica), la tipografía `IBM Plex Sans` y el 100 % de las animaciones, marquees, GSAP, gráficas y escena 3D WebGL.
 
 ## 1. Propósito y lectura de diseño
 
-Esta especificación resuelve las contradicciones heredadas entre los ciclos anteriores (`Alternativa-Black-1`, `Alternativa-Black-2`, `preparacion-black-capital`, `626a8c1`, `9ad05ee`, `edf60cb` y `8daa2b1`) y fija el estándar único para la capa de movimiento, interacción y visualización de datos de **Black Capital**.
+Esta especificación resuelve las contradicciones heredadas entre los ciclos anteriores (`Alternativa-Black-1`, `Alternativa-Black-2`, `preparacion-black-capital`, `626a8c1`, `9ad05ee`, `edf60cb` y `8daa2b1`) y fija el estándar único de diseño visual (**Black Capital × Polar Orbit**), movimiento, interacción y visualización de datos.
 
-- **Identidad visual vigente (no se altera):**
-  - Paleta plana sobre base obsidiana: fondo `#0B0E11`, superficies `#14181E` / `#1E2329`, bordes `#2B3139`, acento primario `#F0B90B` (hover `#FCD535`), texto `#EAECEF` / `#848E9C`, estados semánticos `#0ECB81` (positivo) y `#F6465D` (negativo).
-  - Tipografía: `IBM Plex Sans` autoalojada (`@fontsource/ibm-plex-sans`) + `tabular-nums` en todas las cifras.
+- **Sistema visual vigente (Black Capital × Polar Orbit):**
+  - **Rampa oscura acromática carbón (Polar Orbit):** lienzo base `#090909` (`polar-950`), bandas alternadas y superficies de contraste `#111111` (`polar-900`), tarjetas `#141414` / `#181818` (`polar-800`), líneas divisorias 1 px `#212121` (`polar-700`) y bordes interactivos `#2A2A2A` (`polar-600`).
+  - **Jerarquía de tinta:** texto principal `#F5F5F5` / `#FFFFFF`, subtítulo bitono `#858585`, cuerpo secundario `#9E9E9E` y metadatos técnicos/mono `#757575`.
+  - **Firma Black Capital (uso quirúrgico):** oro plano `#F0B90B` (hover `#FCD535`) reservado para énfasis editorial del Hero (`"como debe ser."`), CTAs primarios de conversión, logotipo, precios, rieles GSAP, series principales de gráficas, crestas del terreno 3D y puntos separadores del marquee; estados semánticos `#0ECB81` (positivo) y `#F6465D` (negativo).
+  - **Tipografía y geometría:** `IBM Plex Sans` autoalojada (`@fontsource/ibm-plex-sans`) con peso editorial contenido (`400–500`, tracking `-0.025em` a `-0.03em`) en titulares display, `tabular-nums` en todas las cifras, `font-mono` en índices/etiquetas técnicas, píldoras `rounded-full` en botones/filtros/tabs/navegación y radios `rounded-2xl` / `rounded-3xl` en tarjetas, gráficas y formularios.
 - **Rutas públicas vigentes:** `/`, `/inventario`, `/inventario/[slug]`, `/propietarios`, `/herramientas`, `/contacto`, `/legal/*` (las antiguas `/black-*` y `/nosotros/*` permanecen como redirecciones 308 en `next.config.ts`).
-- **Tono de movimiento:** Precisión arquitectónica y editorial. Las animaciones comunican jerarquía, profundidad espacial y datos financieros reales; nunca saturan con "brillos AI", tarjetas anidadas ni secuestro del scroll.
+- **Tono de movimiento:** Precisión arquitectónica y editorial (`cubic-bezier(0.22, 1, 0.36, 1)`). Las animaciones comunican jerarquía, profundidad espacial y datos financieros reales; nunca saturan con "brillos AI", tarjetas anidadas ni secuestro del scroll.
 
 ## 2. Requisitos obligatorios de producto
 
@@ -64,7 +67,7 @@ Para mantener el bundle ultraligero y preservar `package-lock.json` sin dependen
 
 ### 2.6 Escena 3D / WebGL arquitectónica (`ArchitecturalTerrainCanvas`)
 - **Ubicación focal única:** banda arquitectónica de cierre (`ClosingCTA` / `CtaBanner`) para no competir con la fotografía del Hero ni penalizar el LCP inicial.
-- **Implementación:** shaders GLSL en **WebGL nativo** (`ArchitecturalTerrainCanvas.tsx`) con malla topográfica procedural `42 × 22` en `#2B3139` y crestas nodales `#F0B90B`, perspectiva 3D real, reacción suavizada al puntero y elevación ligada al progreso del scroll mediante GSAP `ScrollTrigger`. Evita ~150 KB de `three` manteniendo compatibilidad inmediata con `package-lock.json` (si en el futuro se requieren modelos `.glb`, puede sustituirse por `three` tras instalarlo).
+- **Implementación:** shaders GLSL en **WebGL nativo** (`ArchitecturalTerrainCanvas.tsx`) con malla topográfica procedural `42 × 22` en grafito neutro Polar (`#2B2B2B`) y crestas nodales `#F0B90B`, perspectiva 3D real, reacción suavizada al puntero y elevación ligada al progreso del scroll mediante GSAP `ScrollTrigger`. Evita ~150 KB de `three` manteniendo compatibilidad inmediata con `package-lock.json` (si en el futuro se requieren modelos `.glb`, puede sustituirse por `three` tras instalarlo).
 - **Presupuesto estricto de rendimiento y resiliencia:**
   - Carga diferida (`next/dynamic` con `ssr: false`) e inicialización únicamente cuando entra cerca del viewport (`IntersectionObserver`, `rootMargin: "260px"`).
   - Pausa automática del bucle `requestAnimationFrame` cuando sale del viewport o la pestaña queda oculta (`document.visibilityState`).

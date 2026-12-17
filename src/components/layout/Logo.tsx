@@ -75,7 +75,7 @@ export function Logo({
       case "gold":
         return {
           bar: "#F0B90B",
-          black: "#EAECEF",
+          black: "#F5F5F5",
           capital: "#F0B90B",
         };
       case "light":

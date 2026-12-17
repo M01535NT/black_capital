@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { brandFont } from "@/lib/brand-font";
 import { usePublicContact } from "@/components/public/site-settings-provider";
 
-const EASE = [0.23, 1, 0.32, 1] as const;
+const EASE = [0.2, 0, 0, 1] as const;
 
 const MOBILE_LINKS = [
   { name: "Inicio", href: "/", uso: undefined },
@@ -29,8 +29,8 @@ const LEGAL_LINKS = [
 
 const backdrop: Variants = {
   hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { duration: 0.25, ease: EASE } },
-  exit: { opacity: 0, transition: { duration: 0.2, ease: EASE } },
+  show: { opacity: 1, transition: { duration: 0.22, ease: EASE } },
+  exit: { opacity: 0, transition: { duration: 0.16, ease: EASE } },
 };
 
 interface NavOverlayProps {
@@ -67,13 +67,13 @@ function MobileLinksList({
             onClick={onClose}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group flex min-h-14 items-center justify-between border-b border-[#2B3139] py-3 text-lg font-semibold transition-colors",
-              active ? "text-[#F0B90B]" : "text-[#EAECEF] hover:text-[#F0B90B]",
+              "group flex min-h-14 items-center justify-between border-b border-[#212121] py-3 text-lg font-medium tracking-[-0.015em] transition-colors",
+              active ? "text-[#F0B90B]" : "text-[#F5F5F5] hover:text-white",
             )}
           >
             <span>{link.name}</span>
             <ArrowRight
-              className="h-4 w-4 text-[#848E9C] transition-transform group-hover:translate-x-1 group-hover:text-[#F0B90B]"
+              className="h-4 w-4 text-[#757575] transition-transform group-hover:translate-x-1 group-hover:text-white"
               aria-hidden="true"
             />
           </Link>
@@ -136,15 +136,15 @@ export function NavOverlay({ onClose, pathname }: NavOverlayProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Navegación principal"
-      className={`${brandFont.className} fixed inset-0 z-[60] overflow-y-auto bg-[#0B0E11] lg:hidden`}
+      className={`${brandFont.className} fixed inset-0 z-[60] overflow-y-auto bg-[#090909] lg:hidden`}
       variants={reduce ? undefined : backdrop}
       initial={reduce ? { opacity: 1 } : "hidden"}
       animate={reduce ? { opacity: 1 } : "show"}
       exit={reduce ? { opacity: 0 } : "exit"}
     >
       <div className="mx-auto flex min-h-[100dvh] max-w-xl flex-col px-5 pb-8 pt-4 sm:px-8">
-        <div className="flex items-center justify-between border-b border-[#2B3139] pb-4">
-          <span className="text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
+        <div className="flex items-center justify-between border-b border-[#212121] pb-4">
+          <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#9E9E9E]">
             Menú
           </span>
           <button
@@ -152,9 +152,9 @@ export function NavOverlay({ onClose, pathname }: NavOverlayProps) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar navegación"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#2B3139] bg-[#1E2329] text-[#EAECEF] transition-colors hover:border-[#F0B90B] hover:text-[#F0B90B]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-[#F5F5F5] transition-colors hover:border-[#333333] hover:bg-[#181818]"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -168,14 +168,14 @@ export function NavOverlay({ onClose, pathname }: NavOverlayProps) {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F0B90B] px-5 text-sm font-semibold text-[#1E2329] transition-colors hover:bg-[#FCD535]"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F0B90B] px-5 text-sm font-medium text-[#090909] transition-colors hover:bg-[#FCD535]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Escribir por WhatsApp
             </a>
             <a
               href={`tel:+${CONTACT_CONFIG.phoneRaw}`}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-[#2B3139] bg-[#1E2329] px-5 text-sm font-medium text-[#EAECEF] transition-colors hover:border-[#F0B90B] hover:text-[#F0B90B]"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#212121] bg-[#141414] px-5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#333333] hover:bg-[#181818]"
             >
               <Phone className="h-4 w-4 text-[#F0B90B]" aria-hidden="true" />
               <span className="tabular-nums">{CONTACT_CONFIG.phone}</span>
@@ -183,13 +183,13 @@ export function NavOverlay({ onClose, pathname }: NavOverlayProps) {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#2B3139] pt-4">
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#212121] pt-4">
           {LEGAL_LINKS.map((l) => (
             <Link
               key={l.name}
               href={l.href}
               onClick={onClose}
-              className="inline-flex min-h-10 items-center text-xs text-[#848E9C] transition-colors hover:text-[#EAECEF]"
+              className="inline-flex min-h-10 items-center text-xs text-[#757575] transition-colors hover:text-[#F5F5F5]"
             >
               {l.name}
             </Link>

@@ -24,8 +24,8 @@ interface FilterPanelProps {
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-t border-[#2B3139] py-5 first:border-t-0 first:pt-0">
-      <p className="mb-3 property-tag-type text-white/40">{label}</p>
+    <div className="border-t border-[#212121] py-5 first:border-t-0 first:pt-0">
+      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#757575]">{label}</p>
       {children}
     </div>
   );
@@ -74,7 +74,7 @@ function PillGroup({
 }
 
 const numberInput =
-  "h-11 w-full rounded-lg border border-[#2B3139] bg-[#1E2329] px-4 text-body-sm text-white outline-none transition-colors duration-200 ease-out placeholder:text-white/35 focus:border-[var(--color-accent)]";
+  "h-11 w-full rounded-xl border border-[#212121] bg-[#141414] px-4 text-body-sm text-[#F5F5F5] outline-none transition-colors duration-200 ease-out placeholder:text-[#757575] focus:border-[#F0B90B]";
 
 export function FilterPanel({
   filters,
@@ -88,13 +88,13 @@ export function FilterPanel({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-[#2B3139] px-5 py-4">
-        <p className="property-tag-type gold-ink">Filtros</p>
+      <div className="flex items-center justify-between border-b border-[#212121] px-5 py-4">
+        <p className="font-mono text-xs uppercase tracking-[0.06em] text-[#9E9E9E]">Filtros</p>
         <button
           type="button"
           onClick={onClose}
           aria-label="Cerrar filtros"
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2B3139] bg-[#1E2329] text-white/65 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-[#9E9E9E] transition-colors duration-200 ease-out hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white"
         >
           <X className="size-4" />
         </button>
@@ -163,7 +163,7 @@ export function FilterPanel({
 
         <Section label={filters.moneda ? `Precio en ${filters.moneda}` : "Precio"}>
           {!filters.moneda && (
-            <p className="mb-3 text-body-sm text-white/60">
+            <p className="mb-3 text-body-sm text-[#9E9E9E]">
               Si escribes un monto sin elegir divisa, se aplicará MXN por defecto.
             </p>
           )}
@@ -215,23 +215,20 @@ export function FilterPanel({
         </Section>
       </div>
 
-      <div className="flex items-center gap-3 border-t border-[#2B3139] p-4">
+      <div className="flex items-center gap-3 border-t border-[#212121] p-4">
         {hasAnyFilter(filters) && (
           <button
             type="button"
             onClick={onClear}
-            className="group inline-flex min-h-11 shrink-0 items-center property-tag-type text-white/65 transition-colors duration-200 ease-out hover:text-[var(--color-accent)]"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-full px-4 property-tag-type text-[#9E9E9E] transition-colors duration-200 ease-out hover:bg-[#181818] hover:text-white"
           >
-            <span className="relative pb-0.5">
-              Limpiar
-              <span className="absolute bottom-0 left-0 h-px w-full bg-current opacity-40 transition-opacity duration-200 group-hover:opacity-100" />
-            </span>
+            Limpiar
           </button>
         )}
         <button
           type="button"
           onClick={onClose}
-          className="brushed-gold premium-cta ml-auto inline-flex min-h-11 flex-1 items-center justify-center rounded-lg active:scale-[0.98]"
+          className="brushed-gold premium-cta ml-auto inline-flex min-h-11 flex-1 items-center justify-center rounded-full active:scale-[0.98]"
         >
           Ver {resultCount} {resultCount === 1 ? "propiedad" : "propiedades"}
         </button>

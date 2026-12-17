@@ -68,7 +68,7 @@ export function ScrollProgressRail({
       aria-hidden="true"
       data-scroll-rail={orientation}
       className={cn(
-        "relative overflow-hidden bg-[#2B3139]",
+        "relative overflow-hidden bg-[#212121]",
         orientation === "horizontal" ? "h-[2px] w-full" : "h-full w-[2px]",
         className,
       )}

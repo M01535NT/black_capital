@@ -43,18 +43,18 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="property-tag-type text-white/48">{label}</span>
-      <span className="mt-2 flex items-center gap-2 border border-[#2B3139] bg-[#1E2329] focus-within:border-[var(--color-accent)]">
+      <span className="property-tag-type text-[#9E9E9E]">{label}</span>
+      <span className="mt-2 flex items-center gap-2 rounded-xl border border-[#212121] bg-[#090909] transition-colors focus-within:border-[var(--color-accent)]">
         <input
           type="text"
           inputMode="decimal"
           value={value}
           placeholder={placeholder}
           onChange={(e) => onChange(e.target.value)}
-          className="h-11 w-full min-w-0 bg-transparent px-3 text-body text-white outline-none placeholder:text-white/30"
+          className="h-11 w-full min-w-0 bg-transparent px-3.5 text-body text-[#F5F5F5] outline-none placeholder:text-[#757575]"
         />
         {suffix ? (
-          <span className="pr-3 text-body-sm text-white/40">{suffix}</span>
+          <span className="pr-3.5 font-mono text-xs text-[#757575]">{suffix}</span>
         ) : null}
       </span>
     </label>
@@ -71,13 +71,13 @@ function ResultRow({
   highlight?: boolean;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-t border-[#2B3139] py-3 first:border-t-0">
-      <span className="property-tag-type text-white/48">{label}</span>
+    <div className="flex items-baseline justify-between gap-4 border-t border-[#212121] py-3.5 first:border-t-0">
+      <span className="property-tag-type text-[#9E9E9E]">{label}</span>
       <span
         className={
           highlight
             ? "property-price-type gold-ink"
-            : "text-body font-semibold tabular-nums text-white/85"
+            : "text-body font-medium tabular-nums text-[#F5F5F5]"
         }
       >
         {value}
@@ -108,21 +108,21 @@ function ToolShell({
   return (
     <article
       id={id}
-      className="scroll-mt-28 border border-[#2B3139] bg-black/25"
+      className="scroll-mt-28 overflow-hidden rounded-2xl border border-[#212121] bg-[#141414]"
     >
-      <header className="flex items-start justify-between gap-4 border-b border-[#2B3139] p-5 sm:p-6">
+      <header className="flex items-start justify-between gap-4 border-b border-[#212121] p-5 sm:p-6">
         <div>
-          <p className="property-tag-type text-[var(--color-accent)]">{category}</p>
-          <h3 className="mt-2 text-display-3 text-white">{title}</h3>
-          <p className="mt-2 max-w-md text-body-sm text-white/55">{description}</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#F0B90B]">{category}</p>
+          <h3 className="mt-2 text-display-3 text-[#F5F5F5]">{title}</h3>
+          <p className="mt-2 max-w-md text-body-sm text-[#9E9E9E]">{description}</p>
         </div>
-        <span className="flex size-10 shrink-0 items-center justify-center border border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10">
-          <Icon className="size-4 text-[var(--color-accent)]" strokeWidth={1.6} aria-hidden="true" />
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#2A2A2A] bg-[#181818]">
+          <Icon className="size-4 text-[#F0B90B]" strokeWidth={1.6} aria-hidden="true" />
         </span>
       </header>
       <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-2">{children}</div>
       {chart}
-      <p className="border-t border-[#2B3139] p-5 text-body-sm leading-relaxed text-white/45 sm:p-6">
+      <p className="border-t border-[#212121] p-5 text-body-sm leading-relaxed text-[#757575] sm:p-6">
         {assumptions}
       </p>
     </article>

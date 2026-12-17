@@ -50,7 +50,7 @@ export function VideoEmbed({ urls, bare = false }: VideoEmbedProps) {
                 {validUrls.map((videoId, i) => (
                     <div
                         key={i}
-                        className="aspect-video w-full overflow-hidden border border-[#2B3139] bg-[#1E2329]"
+                        className="aspect-video w-full overflow-hidden border border-[#212121] bg-[#141414]"
                     >
                         <iframe
                             src={`https://www.youtube.com/embed/${videoId}?rel=0`}

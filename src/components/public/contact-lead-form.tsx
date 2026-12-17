@@ -38,9 +38,9 @@ const goals: Record<string, string> = {
 };
 
 const fieldClass =
-  "h-11 w-full rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3 text-body-sm text-white outline-none focus:border-[var(--color-accent)] sm:h-12 sm:text-body";
-const inputClass = "h-11 rounded-lg border-[#2B3139] bg-[#0B0E11] sm:h-12";
-const labelClass = "block space-y-2 text-body-sm text-white/75";
+  "h-11 w-full rounded-xl border border-[#212121] bg-[#090909] px-3.5 text-body-sm text-[#F5F5F5] outline-none transition-colors focus:border-[var(--color-accent)] sm:h-12 sm:text-body";
+const inputClass = "h-11 rounded-xl border-[#212121] bg-[#090909] sm:h-12";
+const labelClass = "block space-y-2 text-body-sm text-[#9E9E9E]";
 
 export function ContactLeadForm({
   ownerGoal,
@@ -161,12 +161,12 @@ export function ContactLeadForm({
   if (status === "success")
     return (
       <div
-        className="rounded-xl border border-[var(--color-accent)]/30 bg-[#0B0E11] p-6 sm:p-8"
+        className="rounded-2xl border border-[var(--color-accent)]/30 bg-[#090909] p-6 sm:p-8"
         role="status"
       >
         <CheckCircle2 className="mb-5 h-9 w-9 text-[var(--color-accent)]" aria-hidden="true" />
-        <h3 className="mb-3 text-display-3 text-white">Solicitud registrada</h3>
-        <p className="text-body leading-relaxed text-white/65">
+        <h3 className="mb-3 text-display-3 text-[#F5F5F5]">Solicitud registrada</h3>
+        <p className="text-body leading-relaxed text-[#9E9E9E]">
           {isOwner
             ? "Revisaremos el tipo de inmueble, la zona y tu objetivo. Te contactaremos por correo o al teléfono que compartiste para acordar una primera conversación y definir el siguiente paso."
             : "Te contactaremos por correo o al teléfono que compartiste para revisar tu consulta y acordar el siguiente paso."}
@@ -189,16 +189,16 @@ export function ContactLeadForm({
         aria-hidden="true"
       />
       {hasProperty && (
-        <div className="flex items-start justify-between gap-4 rounded-xl border border-[var(--color-accent)]/30 bg-[#0B0E11] p-4">
+        <div className="flex items-start justify-between gap-4 rounded-2xl border border-[var(--color-accent)]/30 bg-[#090909] p-4">
           <div className="min-w-0">
             <p className="property-tag-type text-[var(--color-accent)]">Tu consulta sobre</p>
-            <p className="mt-2 break-words text-body text-white">{title}</p>
+            <p className="mt-2 break-words text-body text-[#F5F5F5]">{title}</p>
           </div>
           <button
             type="button"
             onClick={() => setPropertyRemoved(true)}
             aria-label="Quitar inmueble"
-            className="shrink-0 rounded-lg p-2 text-white/70 hover:text-white focus-visible:outline focus-visible:outline-[var(--color-accent)]"
+            className="shrink-0 rounded-full p-2 text-[#9E9E9E] hover:bg-[#181818] hover:text-white focus-visible:outline focus-visible:outline-[var(--color-accent)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -206,7 +206,7 @@ export function ContactLeadForm({
         </div>
       )}
       {contextLabels.length > 0 && (
-        <p className="break-words text-body-sm text-white/55">{contextLabels.join(" · ")}</p>
+        <p className="break-words font-mono text-xs text-[#757575]">{contextLabels.join(" · ")}</p>
       )}
       {isOwner && (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -279,7 +279,7 @@ export function ContactLeadForm({
         </label>
       </div>
       <label className={labelClass}>
-        WhatsApp o teléfono <span className="text-white/45">(opcional)</span>
+        WhatsApp o teléfono <span className="text-[#757575]">(opcional)</span>
         <Input
           name="phone"
           type="tel"
@@ -290,17 +290,17 @@ export function ContactLeadForm({
       </label>
       {!isOwner && (
         <label className={labelClass}>
-          Cuéntanos qué necesitas <span className="text-white/45">(opcional)</span>
+          Cuéntanos qué necesitas <span className="text-[#757575]">(opcional)</span>
           <textarea
             name="message"
             rows={3}
             maxLength={4000}
             placeholder="Zona, tipo de propiedad y qué quieres hacer."
-            className="w-full resize-y rounded-lg border border-[#2B3139] bg-[#0B0E11] px-3 py-3 text-body-sm text-white outline-none focus:border-[var(--color-accent)] sm:text-body"
+            className="w-full resize-y rounded-xl border border-[#212121] bg-[#090909] px-3.5 py-3 text-body-sm text-[#F5F5F5] outline-none transition-colors focus:border-[var(--color-accent)] sm:text-body"
           />
         </label>
       )}
-      <label className="flex items-start gap-3 text-[0.68rem] font-semibold uppercase leading-snug tracking-[0.08em] text-white/58 sm:text-caption">
+      <label className="flex items-start gap-3 text-[0.68rem] font-medium uppercase leading-snug tracking-[0.06em] text-[#757575] sm:text-caption">
         <input
           name="privacy_accepted"
           type="checkbox"
@@ -309,14 +309,14 @@ export function ContactLeadForm({
         />
         <span>
           Acepto el{" "}
-          <Link href="/legal/aviso-privacidad" className="underline underline-offset-4">
+          <Link href="/legal/aviso-privacidad" className="text-[#9E9E9E] underline underline-offset-4 hover:text-white">
             aviso de privacidad
           </Link>{" "}
           y autorizo que me contacten sobre este mensaje.
         </span>
       </label>
       {readOnly && (
-        <p role="status" className="text-body-sm text-white/65">
+        <p role="status" className="text-body-sm text-[#9E9E9E]">
           Los envíos están desactivados en esta vista previa.
         </p>
       )}
@@ -328,7 +328,7 @@ export function ContactLeadForm({
       <Button
         type="submit"
         disabled={readOnly || status === "submitting"}
-        className="brushed-gold min-h-11 w-full rounded-lg px-7 text-body-sm font-bold sm:min-h-[48px] sm:w-auto sm:text-body"
+        className="brushed-gold min-h-11 w-full rounded-full px-7 text-body-sm font-medium sm:min-h-[48px] sm:w-auto sm:text-body"
       >
         {status === "submitting" ? (
           <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />

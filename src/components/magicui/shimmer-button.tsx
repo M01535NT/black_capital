@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 interface BaseShimmerProps {
   children: ReactNode;
   className?: string;
-  variant?: "gold" | "dark";
+  variant?: "gold" | "polar" | "dark";
   ariaLabel?: string;
 }
 
@@ -29,43 +29,38 @@ type ShimmerActionButtonProps = BaseShimmerProps & {
 
 export type ShimmerButtonProps = ShimmerLinkProps | ShimmerActionButtonProps;
 
-/** Magic UI ShimmerButton: CTA principal con barrido luminoso sutil (variante dorada o superficie oscura). */
+/**
+ * CTA píldora estilo Polar × Black Capital:
+ * - "gold": píldora dorada firma Black Capital (#F0B90B sobre #090909) con barrido sutil.
+ * - "polar": píldora blanca de alto contraste al estilo polar.sh.
+ * - "dark": píldora carbón #181818 con borde fino #2A2A2A.
+ */
 export function ShimmerButton(props: ShimmerButtonProps) {
   const { children, className, variant = "gold", ariaLabel } = props;
 
   const isGold = variant === "gold";
+  const isPolar = variant === "polar";
 
   const shellClass = cn(
-    "group relative inline-flex min-h-[50px] items-center justify-center gap-2 overflow-hidden rounded-lg px-6 text-[15px] font-semibold transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.97]",
+    "group relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-[15px] font-medium tracking-[-0.005em] transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.97]",
     "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B]",
-    isGold
-      ? "bg-[#F0B90B] text-[#1E2329] hover:bg-[#FCD535]"
-      : "border border-[#2B3139] bg-[#1E2329] text-[#EAECEF] hover:border-[#F0B90B]/60 hover:text-[#F0B90B]",
+    isGold && "bg-[#F0B90B] text-[#090909] hover:bg-[#FCD535]",
+    isPolar && "bg-white text-[#090909] hover:bg-white/90",
+    !isGold &&
+      !isPolar &&
+      "border border-[#2A2A2A] bg-[#181818] text-[#F5F5F5] hover:border-[#3A3A3A] hover:bg-[#212121]",
     className,
   );
 
   const innerContent = (
     <>
-      {isGold ? (
+      {isGold && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
         >
-          <span className="animate-magic-shimmer-sweep absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+          <span className="animate-magic-shimmer-sweep absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
         </span>
-      ) : (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-[120%] opacity-40 transition-opacity duration-300 group-hover:opacity-75"
-        >
-          <span className="animate-magic-shimmer-spin block h-full w-full bg-[conic-gradient(from_0deg,transparent_0deg,transparent_280deg,#F0B90B_320deg,transparent_360deg)]" />
-        </span>
-      )}
-      {!isGold && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-[1px] rounded-[7px] bg-[#1E2329]"
-        />
       )}
       <span className="relative z-10 inline-flex items-center justify-center gap-2">{children}</span>
     </>

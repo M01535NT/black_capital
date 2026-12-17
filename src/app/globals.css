@@ -5,20 +5,32 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-background: #0B0E11;
-  --color-foreground: #EAECEF;
+  /* Fusión Polar Orbit × Black Capital: escala neutra acromática carbón
+     (#090909 → #111111 → #181818 → #212121 → #2A2A2A) + acento plano
+     dorado Black Capital (#F0B90B) con contención editorial. */
+  --color-background: #090909;
+  --color-foreground: #F5F5F5;
 
-  /* Sistema tipo Binance aplicado a Black Capital: superficies planas,
-     amarillo plano, sin gradientes metálicos. Los alias gold/accent se
-     conservan por compatibilidad y apuntan al primario plano. */
-  --color-surface: #1E2329;
-  --color-surface-elevated: #2B3139;
-  --color-surface-hover: #474D57;
+  --color-polar-950: #090909;
+  --color-polar-900: #111111;
+  --color-polar-800: #181818;
+  --color-polar-700: #212121;
+  --color-polar-600: #2A2A2A;
+  --color-polar-500: #757575;
+  --color-polar-400: #858585;
+  --color-polar-300: #9E9E9E;
+  --color-polar-200: #ADADAD;
+  --color-polar-100: #CACACA;
+
+  --color-surface-subtle: #111111;
+  --color-surface: #181818;
+  --color-surface-elevated: #212121;
+  --color-surface-hover: #2A2A2A;
   --color-primary: #F0B90B;
   --color-primary-hover: #FCD535;
-  --color-on-primary: #1E2329;
-  --color-text-secondary: #848E9C;
-  --color-text-tertiary: #5E6673;
+  --color-on-primary: #090909;
+  --color-text-secondary: #9E9E9E;
+  --color-text-tertiary: #757575;
   --color-success: #0ECB81;
   --color-error: #F6465D;
 
@@ -45,47 +57,47 @@
   --color-gold-rich: #F0B90B;
   --color-gold-mid: #F0B90B;
 
-  --color-steel-400: #848E9C;
-  --color-steel-500: #5E6673;
-  --color-steel-600: #474D57;
-  --color-steel-700: #2B3139;
+  --color-steel-400: #9E9E9E;
+  --color-steel-500: #757575;
+  --color-steel-600: #2A2A2A;
+  --color-steel-700: #212121;
 
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "IBM Plex Mono", monospace;
 
-  --text-display-1: clamp(2.25rem, 6vw, 5rem);
-  --text-display-2: clamp(1.75rem, 3.8vw, 3rem);
-  --text-display-3: clamp(1.125rem, 1.6vw, 1.5rem);
-  --text-display-4: clamp(1.125rem, 1.6vw, 1.5rem);
+  --text-display-1: clamp(2.4rem, 5.8vw, 4.75rem);
+  --text-display-2: clamp(1.8rem, 3.6vw, 2.85rem);
+  --text-display-3: clamp(1.15rem, 1.55vw, 1.45rem);
+  --text-display-4: clamp(1.15rem, 1.55vw, 1.45rem);
   --text-stat-lg: clamp(2.5rem, 5vw, 4rem);
   --text-body-xl: 1.125rem;
-  --text-body-lg: clamp(1.05rem, 1.6vw, 1.375rem);
-  --text-body: clamp(1rem, 1vw, 1.0625rem);
+  --text-body-lg: clamp(1.05rem, 1.5vw, 1.3rem);
+  --text-body: clamp(0.98rem, 1vw, 1.04rem);
   --text-body-sm: 0.8125rem;
   --text-caption: 0.75rem;
-  --text-body-fluid: clamp(1.05rem, 1.6vw, 1.375rem);
-  --text-body-fluid-sm: 1rem;
+  --text-body-fluid: clamp(1.05rem, 1.5vw, 1.3rem);
+  --text-body-fluid-sm: 0.95rem;
 
-  --leading-hero: 1.05;
+  --leading-hero: 1.04;
   --leading-display: 1.1;
-  --leading-snug: 1.2;
+  --leading-snug: 1.22;
   --leading-body: 1.6;
-  --leading-relaxed: 1.75;
+  --leading-relaxed: 1.72;
   --leading-stat: 1;
 
-  --tracking-tight: -0.02em;
-  --tracking-headline: -0.02em;
-  --tracking-snug: -0.01em;
-  --tracking-display: -0.02em;
-  --tracking-card: 0em;
+  --tracking-tight: -0.025em;
+  --tracking-headline: -0.025em;
+  --tracking-snug: -0.015em;
+  --tracking-display: -0.025em;
+  --tracking-card: -0.005em;
   --tracking-overline: 0.04em;
   --tracking-eyebrow: 0.04em;
   --tracking-mega: 0.04em;
-  --tracking-hero: -0.02em;
-  --tracking-wide-display: 0.02em;
+  --tracking-hero: -0.03em;
+  --tracking-wide-display: 0.01em;
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 
   --color-border: var(--border);
   --color-ring: var(--ring);
@@ -96,6 +108,7 @@
 
 :root {
   color-scheme: dark;
+  --ease-polar: cubic-bezier(0.2, 0, 0, 1);
   --gradient-gold: linear-gradient(#F0B90B, #F0B90B);
   --gradient-gold-premium: var(--gradient-gold);
   --gradient-gold-premium-text: var(--gradient-gold);
@@ -108,7 +121,7 @@ html {
 
 ::selection {
   background: #F0B90B;
-  color: #1E2329;
+  color: #090909;
 }
 
 input, textarea, select {
@@ -116,7 +129,7 @@ input, textarea, select {
 }
 
 * {
-  scrollbar-color: #474D57 #0B0E11;
+  scrollbar-color: #2A2A2A #090909;
 }
 
 
@@ -133,7 +146,7 @@ input, textarea, select {
   height: 16px;
   border-radius: 50%;
   background: var(--color-accent);
-  border: 3px solid #0B0E11;
+  border: 3px solid #090909;
   box-shadow: 0 0 0 1px var(--color-accent);
   cursor: pointer;
 }
@@ -142,7 +155,7 @@ input, textarea, select {
   height: 14px;
   border-radius: 50%;
   background: var(--color-accent);
-  border: 3px solid #0B0E11;
+  border: 3px solid #090909;
   cursor: pointer;
 }
 .slider-gold:focus-visible {
@@ -160,8 +173,8 @@ input, textarea, select {
 }
 
 body {
-  background-color: #0B0E11;
-  color: #EAECEF;
+  background-color: #090909;
+  color: #F5F5F5;
   font-variant-numeric: tabular-nums;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -176,9 +189,9 @@ body {
   .text-display-1 {
     font-family: var(--font-display);
     font-size: var(--text-display-1);
-    font-weight: 700;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     text-transform: none;
     text-wrap: balance;
   }
@@ -186,9 +199,9 @@ body {
   .text-display-2 {
     font-family: var(--font-display);
     font-size: var(--text-display-2);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-transform: none;
     text-wrap: balance;
     margin-bottom: clamp(1rem, 2vw, 1.5rem);
@@ -197,11 +210,11 @@ body {
   .text-display-3,
   .text-display-4 {
     font-family: var(--font-display);
-    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
-    font-weight: 600;
+    font-size: clamp(1.125rem, 1.55vw, 1.45rem);
+    font-weight: 500;
     line-height: 1.25;
-    letter-spacing: -0.01em;
-    word-spacing: 0.02em;
+    letter-spacing: -0.015em;
+    word-spacing: 0.01em;
   }
 
   .text-body-lg,
@@ -420,8 +433,8 @@ body {
   .brushed-gold,
   .gold-gradient {
     background: #F0B90B;
-    color: #1E2329;
-    border-radius: 8px;
+    color: #090909;
+    border-radius: 9999px;
     transition: background-color 0.2s ease;
   }
   .brushed-gold:hover,
@@ -463,18 +476,18 @@ body {
     transition: width 0.1s linear;
   }
 
-  /* ── Glass morphism (real) ── */
+  /* ── Glass morphism (Polar translucent carbon) ── */
   .glass {
-    background: rgba(30, 35, 41, 0.78);
+    background: rgba(17, 17, 17, 0.8);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid #2B3139;
+    border: 1px solid #212121;
   }
 
   /* ── Edge-safe backdrop-filter fallback ── */
   @supports not (backdrop-filter: blur(20px)) {
     .glass {
-      background: rgba(30, 35, 41, 0.96);
+      background: rgba(17, 17, 17, 0.96);
     }
   }
 
@@ -498,19 +511,19 @@ body {
   }
 
 
-  /* ── Hairline gold divider (1px) — single color, varying opacity ── */
+  /* ── Hairline divider (Polar 1px border) ── */
   .gold-divider {
     height: 1px;
-    background: #2B3139;
+    background: #212121;
   }
   .gold-divider-solid {
     height: 1px;
-    background: #2B3139;
+    background: #212121;
   }
   .gold-vline {
     width: 1px;
     align-self: stretch;
-    background: #2B3139;
+    background: #212121;
   }
 
   .gold-premium-overlay {
@@ -567,11 +580,11 @@ body {
     background: #F0B90B;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1);
     z-index: 0;
   }
   .btn-ghost-gold:hover::before { transform: scaleX(1); }
-  .btn-ghost-gold:hover > span { color: #1E2329; }
+  .btn-ghost-gold:hover > span { color: #090909; }
 
 
   /* ── Reveal-up utility (framer-motion fallback) ── */
@@ -587,41 +600,41 @@ body {
 }
 
 @theme inline {
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
-  --radius-3xl: calc(var(--radius) + 14px);
-  --radius-4xl: calc(var(--radius) + 20px);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
 }
 
 .dark {
-  --background: #0B0E11;
-  --foreground: #EAECEF;
-  --card: #1E2329;
-  --card-foreground: #EAECEF;
-  --popover: #1E2329;
-  --popover-foreground: #EAECEF;
+  --background: #090909;
+  --foreground: #F5F5F5;
+  --card: #141414;
+  --card-foreground: #F5F5F5;
+  --popover: #141414;
+  --popover-foreground: #F5F5F5;
   --primary: #F0B90B;
-  --primary-foreground: #1E2329;
-  --secondary: #2B3139;
-  --secondary-foreground: #EAECEF;
-  --muted: #1E2329;
-  --muted-foreground: #848E9C;
-  --accent: #2B3139;
-  --accent-foreground: #EAECEF;
+  --primary-foreground: #090909;
+  --secondary: #181818;
+  --secondary-foreground: #F5F5F5;
+  --muted: #111111;
+  --muted-foreground: #9E9E9E;
+  --accent: #181818;
+  --accent-foreground: #F5F5F5;
   --destructive: #F6465D;
-  --border: #2B3139;
-  --input: #2B3139;
+  --border: #212121;
+  --input: #212121;
   --ring: #F0B90B;
   --chart-1: #F0B90B;
   --chart-2: #0ECB81;
   --chart-3: #F6465D;
-  --chart-4: #848E9C;
+  --chart-4: #9E9E9E;
   --chart-5: #FCD535;
-  --sidebar: #1E2329;
-  --sidebar-foreground: #EAECEF;
+  --sidebar: #111111;
+  --sidebar-foreground: #F5F5F5;
 }
 
 @layer base {

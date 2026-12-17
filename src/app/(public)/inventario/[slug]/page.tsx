@@ -67,7 +67,7 @@ function ChapterLabel({
       <span className="font-display text-body-sm font-bold tabular-nums text-[var(--color-accent)]">
         {number}
       </span>
-      <h2 className="font-display text-xl font-bold leading-tight tracking-tight text-[#EAECEF] sm:text-2xl">
+      <h2 className="font-display text-xl font-bold leading-tight tracking-tight text-[#F5F5F5] sm:text-2xl">
         {title}
       </h2>
     </div>
@@ -272,7 +272,7 @@ export default async function PropertyDetailPage({
       {/* overflow-x-clip (no hidden): hidden crea un scroll container y rompe el sticky */}
       <div className="min-h-screen w-full overflow-x-clip bg-background">
         {/* Encabezado compacto */}
-        <header className="border-b border-[#2B3139] pt-20 lg:pt-24">
+        <header className="border-b border-[#212121] pt-20 lg:pt-24">
           <div className="mx-auto max-w-[90rem] px-6 pb-6 sm:px-10 lg:px-16">
             <div className="mb-5 flex items-center justify-between gap-4">
               <Link
@@ -307,20 +307,20 @@ export default async function PropertyDetailPage({
                   <span className="gold-gradient rounded-md px-2.5 py-1 property-tag-type text-black">
                     {property.business_type}
                   </span>
-                  <span className="rounded-md border border-[#2B3139] bg-[#1E2329] px-2.5 py-1 property-tag-type text-white/85">
+                  <span className="rounded-md border border-[#212121] bg-[#141414] px-2.5 py-1 property-tag-type text-white/85">
                     {STATUS_LABELS[property.status] || property.status}
                   </span>
                   {property.address && (
-                    <span className="property-tag-type text-[#848E9C]">{property.address}</span>
+                    <span className="property-tag-type text-[#9E9E9E]">{property.address}</span>
                   )}
                 </div>
-                <h1 className="font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-tight tracking-tight text-[#EAECEF]">
+                <h1 className="font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-tight tracking-tight text-[#F5F5F5]">
                   {property.title}
                 </h1>
               </div>
 
               <div className="shrink-0 lg:hidden">
-                <p className="mb-1 property-tag-type text-[#848E9C]">
+                <p className="mb-1 property-tag-type text-[#9E9E9E]">
                   {property.business_type === "Renta" ? "Renta mensual" : "Precio"}
                 </p>
                 <p className="font-display text-2xl font-bold leading-none tabular-nums gold-ink sm:text-3xl">
@@ -368,7 +368,7 @@ export default async function PropertyDetailPage({
           <div className="min-w-0 space-y-12 py-8 md:space-y-14 lg:col-start-1 lg:row-start-2 lg:py-10">
             <nav
               aria-label="Secciones de la propiedad"
-              className="flex flex-wrap gap-x-5 gap-y-3 border-y border-[#2B3139] py-4"
+              className="flex flex-wrap gap-x-5 gap-y-3 border-y border-[#212121] py-4"
             >
               {contentSections.map((section) => (
                 <a
@@ -425,7 +425,7 @@ export default async function PropertyDetailPage({
                     currency={property.currency}
                     businessType={property.business_type}
                   />
-                  <p className="mt-4 text-sm text-[#848E9C]">
+                  <p className="mt-4 text-sm text-[#9E9E9E]">
                     ¿Buscas estimar rendimiento de renta o impuestos de adquisición?{" "}
                     <Link href="/herramientas" className="font-medium text-[#F0B90B] hover:underline">
                       Abrir más calculadoras →
@@ -439,7 +439,7 @@ export default async function PropertyDetailPage({
               <section id="documentos" className="scroll-mt-24">
                 <ChapterLabel number={num("documentos")} title="Documentos" />
                 <BlurFade>
-                  <div className="rounded-xl border border-[#2B3139] bg-[#1E2329] p-5">
+                  <div className="rounded-xl border border-[#212121] bg-[#141414] p-5">
                     <div className="space-y-2">
                       {documents.map((doc) => (
                         <DocumentCard
@@ -461,7 +461,7 @@ export default async function PropertyDetailPage({
                 <BlurFade>
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {extraAgents.map((agent) => (
-                      <div key={agent.id} className="rounded-xl border border-[#2B3139] bg-[#1E2329] p-5">
+                      <div key={agent.id} className="rounded-xl border border-[#212121] bg-[#141414] p-5">
                         <AgentCard agent={agent} />
                       </div>
                     ))}
@@ -486,7 +486,7 @@ export default async function PropertyDetailPage({
         {similar.length > 0 && (
           <div className="mx-auto max-w-[90rem] px-4 pb-12 sm:px-10 lg:px-16">
             <BlurFade>
-              <section className="space-y-6 border-t border-[#2B3139] pt-10">
+              <section className="space-y-6 border-t border-[#212121] pt-10">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                   <div className="flex items-center gap-3">
                     <span className="h-px w-10 bg-[var(--color-accent)]/60" aria-hidden="true" />

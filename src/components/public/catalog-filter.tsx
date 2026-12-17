@@ -89,7 +89,7 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
         onView={setView}
       />
 
-      <div className="mx-auto max-w-[90rem] px-6 pb-16 pt-6 sm:px-10 lg:px-16">
+      <div className="mx-auto max-w-[84rem] px-6 pb-16 pt-6 sm:px-10 lg:px-16">
         <QuickFilters filters={filters} onUpdate={update} />
         {!filters.moneda && (filters.precioMin || filters.precioMax || filters.orden.startsWith("price_")) && (
           <p role="status" className="mb-6 text-body-sm gold-ink">
@@ -106,29 +106,26 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
           <motion.div
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="rounded-xl border border-[#2B3139] bg-[#1E2329] px-6 py-16 text-center"
+            className="rounded-3xl border border-[#212121] bg-[#111111] px-6 py-16 text-center"
           >
-            <div className="gold-gradient mx-auto mb-5 flex size-16 items-center justify-center rounded-full text-black">
+            <div className="gold-gradient mx-auto mb-5 flex size-16 items-center justify-center rounded-full text-[#090909]">
               <Search className="size-6" aria-hidden="true" />
             </div>
-            <h2 className="mb-3 text-display-4 text-white">No encontramos coincidencias</h2>
-            <p className="mx-auto mb-8 max-w-md text-body text-white/58">
+            <h2 className="mb-3 text-display-4 text-[#F5F5F5]">No encontramos coincidencias</h2>
+            <p className="mx-auto mb-8 max-w-md text-body text-[#9E9E9E]">
               Ajusta los filtros o comparte tu búsqueda con un asesor para preparar opciones similares.
             </p>
             <div className="flex flex-col justify-center gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={clearAll}
-                className="group inline-flex min-h-11 items-center justify-center px-2 text-white/80 transition-colors duration-200 ease-out hover:text-[var(--color-accent)]"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#2A2A2A] bg-[#181818] px-6 property-tag-type text-[#E5E5E5] transition-colors duration-200 ease-out hover:border-[#3A3A3A] hover:text-white"
               >
-                <span className="property-tag-type relative pb-1">
-                  Limpiar filtros
-                  <span className="absolute bottom-0 left-0 h-px w-full bg-current opacity-45 transition-opacity duration-200 group-hover:opacity-100" />
-                </span>
+                Limpiar filtros
               </button>
               <Link
                 href={`/contacto?interes=inventario${filters.q ? `&busqueda=${encodeURIComponent(filters.q)}` : ""}`}
-                className="brushed-gold premium-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 active:scale-[0.98]"
+                className="brushed-gold premium-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 active:scale-[0.98]"
               >
                 Hablar con asesor
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -165,10 +162,10 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
                 <button
                   type="button"
                   onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
-                  className="group inline-flex min-h-12 items-center gap-3 rounded-lg border border-[#2B3139] bg-[#1E2329] px-8 property-tag-type text-white/80 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-[0.98]"
+                  className="group inline-flex min-h-12 items-center gap-3 rounded-full border border-[#212121] bg-[#141414] px-8 property-tag-type text-[#E5E5E5] transition-colors duration-200 ease-out hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white active:scale-[0.98]"
                 >
                   Cargar más
-                  <span className="text-white/40 group-hover:text-[var(--color-accent)]/70">
+                  <span className="font-mono text-[#757575] group-hover:text-[#9E9E9E]">
                     ({remaining})
                   </span>
                 </button>
@@ -186,7 +183,7 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
             event.preventDefault();
             filterButtonRef.current?.focus();
           }}
-          className="w-[88%] border-l border-[#2B3139] bg-[#0B0E11] sm:max-w-md"
+          className="w-[88%] border-l border-[#212121] bg-[#090909] sm:max-w-md"
         >
           <FilterPanel
             filters={filters}

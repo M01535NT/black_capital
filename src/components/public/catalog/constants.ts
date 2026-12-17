@@ -140,9 +140,9 @@ export function clearedValue(key: keyof Filters): string | null {
   return null;
 }
 
-/* ── Estilos de pill compartidos ── */
+/* ── Estilos de pill compartidos (Polar Orbit) ── */
 export const pillBase =
-  "inline-flex min-h-10 items-center justify-center rounded-lg px-4 property-tag-type transition-colors duration-200 ease-out";
-export const pillActive = "gold-gradient text-black";
+  "inline-flex min-h-10 items-center justify-center rounded-full px-4 property-tag-type transition-colors duration-200 ease-out";
+export const pillActive = "bg-white text-[#090909] font-medium";
 export const pillInactive =
-  "border border-[#2B3139] bg-[#1E2329] text-white/62 hover:border-white/25 hover:text-white active:scale-[0.98]";
+  "border border-[#212121] bg-[#141414] text-[#9E9E9E] hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white active:scale-[0.98]";

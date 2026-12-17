@@ -54,10 +54,10 @@ export function IsaiSensitivityChart({ value, currentRate }: IsaiSensitivityChar
   const activeTax = Math.max(0, value) * ((Number.isFinite(activeRate) ? activeRate : 0) / 100);
 
   return (
-    <div data-d3-chart="isai-sensitivity" className="border-t border-[#2B3139] p-5 sm:p-6">
+    <div data-d3-chart="isai-sensitivity" className="border-t border-[#212121] p-5 sm:p-6">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-xs">
-        <span className="property-tag-type text-[#848E9C]">Sensibilidad por tasa (1.5% – 4.5%)</span>
-        <span className="tabular-nums text-[#EAECEF]">
+        <span className="property-tag-type text-[#9E9E9E]">Sensibilidad por tasa (1.5% – 4.5%)</span>
+        <span className="font-mono tabular-nums text-[#F5F5F5]">
           Tasa <strong className="text-[#F0B90B]">{(Number.isFinite(activeRate) ? activeRate : 0).toFixed(1)}%</strong>:{" "}
           <strong>{mxn.format(activeTax)}</strong>
         </span>
@@ -72,8 +72,8 @@ export function IsaiSensitivityChart({ value, currentRate }: IsaiSensitivityChar
         <g transform={`translate(${pad.left},${pad.top})`}>
           {yScale.ticks(3).map((tick) => (
             <g key={tick} transform={`translate(0,${yScale(tick)})`}>
-              <line x1={0} x2={innerW} stroke="#2B3139" strokeDasharray="2 3" />
-              <text x={-8} dy="0.32em" textAnchor="end" className="fill-[#848E9C] text-[10px] tabular-nums">
+              <line x1={0} x2={innerW} stroke="#262626" strokeDasharray="2 3" />
+              <text x={-8} dy="0.32em" textAnchor="end" className="fill-[#757575] font-mono text-[10px] tabular-nums">
                 {formatCompactMxn(tick)}
               </text>
             </g>
@@ -84,7 +84,7 @@ export function IsaiSensitivityChart({ value, currentRate }: IsaiSensitivityChar
               x={xScale(pt.rate)}
               y={innerH + 17}
               textAnchor="middle"
-              className="fill-[#848E9C] text-[10px] tabular-nums"
+              className="fill-[#757575] font-mono text-[10px] tabular-nums"
             >
               {pt.rate.toFixed(1)}%
             </text>
@@ -96,7 +96,7 @@ export function IsaiSensitivityChart({ value, currentRate }: IsaiSensitivityChar
             cy={yScale(Math.min(maxTax, Math.max(0, value) * (clampedRate / 100)))}
             r={4.5}
             fill="#F0B90B"
-            stroke="#0B0E11"
+            stroke="#090909"
             strokeWidth={1.75}
           />
           {points.map((pt) => {

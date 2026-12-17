@@ -125,10 +125,10 @@ export function MortgageAmortizationChart({
   return (
     <div
       data-d3-chart="mortgage-amortization"
-      className="border-t border-[#2B3139] px-5 py-5 sm:px-7"
+      className="border-t border-[#212121] px-5 py-5 sm:px-7"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-4 text-xs text-[#848E9C]">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-[#9E9E9E]">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-[#F0B90B]" aria-hidden="true" />
             Capital pagado
@@ -138,16 +138,16 @@ export function MortgageAmortizationChart({
             Intereses acum.
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#848E9C]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-[#757575]" aria-hidden="true" />
             Saldo pendiente
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums text-[#EAECEF]">
-          <span className="font-semibold text-[#F0B90B]">Año {activePoint.year}</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tabular-nums text-[#F5F5F5]">
+          <span className="font-medium text-[#F0B90B]">Año {activePoint.year}</span>
           <span>Capital: {fmtFull(activePoint.cumulativePrincipal)}</span>
-          <span className="text-[#848E9C]">Interés: {fmtFull(activePoint.cumulativeInterest)}</span>
-          <span className="text-[#848E9C]">Saldo: {fmtFull(activePoint.remainingBalance)}</span>
+          <span className="text-[#9E9E9E]">Interés: {fmtFull(activePoint.cumulativeInterest)}</span>
+          <span className="text-[#9E9E9E]">Saldo: {fmtFull(activePoint.remainingBalance)}</span>
         </div>
       </div>
 
@@ -168,12 +168,12 @@ export function MortgageAmortizationChart({
         <g transform={`translate(${pad.left},${pad.top})`}>
           {yTicks.map((tick) => (
             <g key={tick} transform={`translate(0,${yScale(tick)})`}>
-              <line x1={0} x2={innerW} stroke="#2B3139" strokeDasharray="2 3" />
+              <line x1={0} x2={innerW} stroke="#262626" strokeDasharray="2 3" />
               <text
                 x={-8}
                 dy="0.32em"
                 textAnchor="end"
-                className="fill-[#848E9C] text-[10px] tabular-nums"
+                className="fill-[#757575] font-mono text-[10px] tabular-nums"
               >
                 {formatCompact(tick, currency)}
               </text>
@@ -186,14 +186,14 @@ export function MortgageAmortizationChart({
               x={xScale(tick)}
               y={innerH + 18}
               textAnchor={tick === 0 ? "start" : tick === years ? "end" : "middle"}
-              className="fill-[#848E9C] text-[10px] tabular-nums"
+              className="fill-[#757575] font-mono text-[10px] tabular-nums"
             >
               Año {tick}
             </text>
           ))}
 
           <path d={principalArea} fill="url(#bc-amort-gold)" />
-          <path d={balanceLine} fill="none" stroke="#848E9C" strokeWidth={1.5} strokeDasharray="4 3" />
+          <path d={balanceLine} fill="none" stroke="#757575" strokeWidth={1.5} strokeDasharray="4 3" />
           <path d={interestLine} fill="none" stroke="#F6465D" strokeWidth={1.75} />
           <path d={principalLine} fill="none" stroke="#F0B90B" strokeWidth={2.25} />
 
@@ -210,7 +210,7 @@ export function MortgageAmortizationChart({
             cy={yScale(activePoint.cumulativePrincipal)}
             r={4}
             fill="#F0B90B"
-            stroke="#0B0E11"
+            stroke="#090909"
             strokeWidth={1.5}
           />
           <circle
@@ -218,7 +218,7 @@ export function MortgageAmortizationChart({
             cy={yScale(activePoint.cumulativeInterest)}
             r={3.5}
             fill="#F6465D"
-            stroke="#0B0E11"
+            stroke="#090909"
             strokeWidth={1.5}
           />
 

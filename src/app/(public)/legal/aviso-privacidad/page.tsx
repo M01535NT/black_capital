@@ -24,9 +24,9 @@ export default async function PrivacidadPage() {
 
       <div className="mx-auto max-w-4xl px-6 py-12 sm:px-10 lg:py-16">
         <BlurFade>
-          <div className="space-y-8 rounded-xl border border-[#2B3139] bg-[#1E2329] p-6 text-[#EAECEF]/75 sm:p-10">
+          <div className="space-y-8 rounded-xl border border-[#212121] bg-[#141414] p-6 text-[#F5F5F5]/75 sm:p-10">
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 I. Responsable del Tratamiento
               </h2>
               <p className="text-base leading-relaxed">
@@ -35,7 +35,7 @@ export default async function PrivacidadPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 II. Datos Personales Recabados
               </h2>
               <p className="text-base leading-relaxed">Recabamos los siguientes datos personales:</p>
@@ -48,7 +48,7 @@ export default async function PrivacidadPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 III. Finalidades del Tratamiento
               </h2>
               <p className="text-base leading-relaxed">Usamos tus datos para:</p>
@@ -62,7 +62,7 @@ export default async function PrivacidadPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 IV. Derechos ARCO
               </h2>
               <p className="text-base leading-relaxed">
@@ -74,7 +74,7 @@ export default async function PrivacidadPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 V. Seguridad de los Datos
               </h2>
               <p className="text-base leading-relaxed">
@@ -83,7 +83,7 @@ export default async function PrivacidadPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="border-b border-[#2B3139] pb-3 text-xl font-semibold text-[#EAECEF]">
+              <h2 className="border-b border-[#212121] pb-3 text-xl font-semibold text-[#F5F5F5]">
                 VI. Contacto
               </h2>
               <p className="text-base leading-relaxed">

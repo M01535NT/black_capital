@@ -36,10 +36,10 @@ export function FlippingWaterfallChart({
 }: FlippingWaterfallChartProps) {
   const bars = useMemo<BarDatum[]>(
     () => [
-      { key: "buy", label: "Compra", value: Math.max(0, buy), color: "#848E9C" },
-      { key: "rehab", label: "Mejoras", value: Math.max(0, rehab), color: "#5E6673" },
+      { key: "buy", label: "Compra", value: Math.max(0, buy), color: "#757575" },
+      { key: "rehab", label: "Mejoras", value: Math.max(0, rehab), color: "#454545" },
       { key: "costs", label: "Costos", value: Math.max(0, sellCosts), color: "#F0B90B" },
-      { key: "sale", label: "Salida", value: Math.max(0, sale), color: "#EAECEF" },
+      { key: "sale", label: "Salida", value: Math.max(0, sale), color: "#F5F5F5" },
       {
         key: "profit",
         label: profit >= 0 ? "Utilidad" : "Déficit",
@@ -71,8 +71,8 @@ export function FlippingWaterfallChart({
   const zeroY = yScale(0);
 
   return (
-    <div data-d3-chart="flipping-waterfall" className="border-t border-[#2B3139] p-5 sm:p-6">
-      <p className="mb-3 property-tag-type text-[#848E9C]">Estructura financiera del proyecto</p>
+    <div data-d3-chart="flipping-waterfall" className="border-t border-[#212121] p-5 sm:p-6">
+      <p className="mb-3 property-tag-type text-[#9E9E9E]">Estructura financiera del proyecto</p>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
@@ -80,7 +80,7 @@ export function FlippingWaterfallChart({
         className="h-auto w-full overflow-visible select-none"
       >
         <g transform={`translate(${pad.left},${pad.top})`}>
-          <line x1={0} x2={innerW} y1={zeroY} y2={zeroY} stroke="#2B3139" strokeWidth={1.25} />
+          <line x1={0} x2={innerW} y1={zeroY} y2={zeroY} stroke="#262626" strokeWidth={1.25} />
           {bars.map((bar) => {
             const x = xScale(bar.key);
             const bw = xScale.bandwidth();
@@ -95,7 +95,7 @@ export function FlippingWaterfallChart({
                   y={y}
                   width={bw}
                   height={barH}
-                  rx={4}
+                  rx={6}
                   fill={bar.color}
                   className="transition-[y,height] duration-300 ease-out"
                 />
@@ -103,7 +103,7 @@ export function FlippingWaterfallChart({
                   x={x + bw / 2}
                   y={labelY}
                   textAnchor="middle"
-                  className="fill-[#EAECEF] text-[10px] font-semibold tabular-nums"
+                  className="fill-[#F5F5F5] font-mono text-[10px] font-medium tabular-nums"
                 >
                   {formatCompactMxn(bar.value)}
                 </text>
@@ -111,7 +111,7 @@ export function FlippingWaterfallChart({
                   x={x + bw / 2}
                   y={innerH + 18}
                   textAnchor="middle"
-                  className="fill-[#848E9C] text-[10px]"
+                  className="fill-[#757575] text-[10px]"
                 >
                   {bar.label}
                 </text>

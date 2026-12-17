@@ -61,24 +61,24 @@ function printSheet(d: TechnicalSheetData) {
     const rows = buildRows(d)
         .map(
             ([k, v]) =>
-                `<tr><td style="padding:9px 14px;border-bottom:1px solid #EAECEF;color:#848E9C;font-size:12px">${k}</td><td style="padding:9px 14px;border-bottom:1px solid #EAECEF;font-weight:600;font-size:13px;text-align:right">${v}</td></tr>`,
+                `<tr><td style="padding:9px 14px;border-bottom:1px solid #F5F5F5;color:#9E9E9E;font-size:12px">${k}</td><td style="padding:9px 14px;border-bottom:1px solid #F5F5F5;font-weight:600;font-size:13px;text-align:right">${v}</td></tr>`,
         )
         .join("");
 
     const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Ficha técnica — ${d.title}</title>
-<style>body{font-family:'Segoe UI',system-ui,sans-serif;color:#1E2329;margin:0;padding:36px 42px}@media print{body{padding:12px 6px}}</style></head><body>
+<style>body{font-family:'Segoe UI',system-ui,sans-serif;color:#141414;margin:0;padding:36px 42px}@media print{body{padding:12px 6px}}</style></head><body>
 <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #F0B90B;padding-bottom:14px;margin-bottom:22px">
-  <div><div style="font-weight:800;font-size:19px;letter-spacing:.02em">BLACK CAPITAL</div><div style="font-size:10px;letter-spacing:.24em;color:#848E9C">INMOBILIARIA · TIJUANA B.C.</div></div>
-  <div style="text-align:right"><div style="font-size:10px;letter-spacing:.14em;color:#848E9C;text-transform:uppercase">Ficha técnica</div><div style="font-size:11px;color:#848E9C;margin-top:3px">${new Date().toLocaleDateString("es-MX", { year: "numeric", month: "long", day: "numeric" })}</div></div>
+  <div><div style="font-weight:800;font-size:19px;letter-spacing:.02em">BLACK CAPITAL</div><div style="font-size:10px;letter-spacing:.24em;color:#9E9E9E">INMOBILIARIA · TIJUANA B.C.</div></div>
+  <div style="text-align:right"><div style="font-size:10px;letter-spacing:.14em;color:#9E9E9E;text-transform:uppercase">Ficha técnica</div><div style="font-size:11px;color:#9E9E9E;margin-top:3px">${new Date().toLocaleDateString("es-MX", { year: "numeric", month: "long", day: "numeric" })}</div></div>
 </div>
 <h1 style="font-size:25px;margin:0 0 4px;text-transform:uppercase;letter-spacing:-.01em">${d.title}</h1>
-<div style="font-size:13px;color:#848E9C;margin-bottom:18px">${d.address ?? "Tijuana, Baja California"} · Ref. ${d.reference}</div>
-<div style="background:#EAECEF;border:1px solid #EAECEF;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px">
-  <span style="font-size:11px;letter-spacing:.14em;color:#848E9C;text-transform:uppercase">Precio de ${d.businessType.toLowerCase()}</span>
+<div style="font-size:13px;color:#9E9E9E;margin-bottom:18px">${d.address ?? "Tijuana, Baja California"} · Ref. ${d.reference}</div>
+<div style="background:#F5F5F5;border:1px solid #F5F5F5;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px">
+  <span style="font-size:11px;letter-spacing:.14em;color:#9E9E9E;text-transform:uppercase">Precio de ${d.businessType.toLowerCase()}</span>
   <span style="font-size:23px;font-weight:800;color:#F0B90B">${formatPrice(d.price, d.currency)}</span>
 </div>
-<table style="width:100%;border-collapse:collapse;border:1px solid #EAECEF">${rows}</table>
-<div style="margin-top:26px;font-size:11px;color:#848E9C;line-height:1.6">Información sujeta a disponibilidad y confirmación. Black Capital opera como intermediario inmobiliario.<br>Tijuana, Baja California · blackmx.vercel.app</div>
+<table style="width:100%;border-collapse:collapse;border:1px solid #F5F5F5">${rows}</table>
+<div style="margin-top:26px;font-size:11px;color:#9E9E9E;line-height:1.6">Información sujeta a disponibilidad y confirmación. Black Capital opera como intermediario inmobiliario.<br>Tijuana, Baja California · blackmx.vercel.app</div>
 <script>window.onload=function(){window.print()}</script>
 </body></html>`;
 
@@ -117,7 +117,7 @@ export function TechnicalSheet({ data }: { data: TechnicalSheetData }) {
 
     return (
         <div className="space-y-6">
-            <div className="flex flex-wrap gap-px border border-[#2B3139] bg-[#1E2329]">
+            <div className="flex flex-wrap gap-px border border-[#212121] bg-[#141414]">
                 {stats.map((s) => (
                     <div
                         key={s.label}
@@ -134,7 +134,7 @@ export function TechnicalSheet({ data }: { data: TechnicalSheetData }) {
                 {rows.map(([k, v]) => (
                     <div
                         key={k}
-                        className="flex items-baseline justify-between gap-6 border-t border-[#2B3139] py-3"
+                        className="flex items-baseline justify-between gap-6 border-t border-[#212121] py-3"
                     >
                         <span className="text-body-sm text-white/50">{k}</span>
                         <span className="text-right text-body-sm font-semibold text-white">{v}</span>

@@ -54,7 +54,7 @@ export function AgentCard({ agent }: { agent: AgentInfo }) {
                     {agent.email && (
                         <a
                             href={`mailto:${agent.email}`}
-                            className="inline-flex w-fit items-center gap-2 rounded-full border border-[#2B3139] bg-[#1E2329] px-3 py-1.5 property-metadata-type text-white/56 transition-colors hover:border-[#2B3139] hover:text-white"
+                            className="inline-flex w-fit items-center gap-2 rounded-full border border-[#212121] bg-[#141414] px-3 py-1.5 property-metadata-type text-white/56 transition-colors hover:border-[#212121] hover:text-white"
                         >
                             <Mail className="size-3" />
                             Email

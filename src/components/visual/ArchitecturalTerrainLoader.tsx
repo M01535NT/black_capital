@@ -31,9 +31,9 @@ function StaticTerrainFallback() {
     >
       <defs>
         <linearGradient id="bc-terrain-fade" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#2B3139" stopOpacity="0.4" />
+          <stop offset="0%" stopColor="#2A2A2A" stopOpacity="0.45" />
           <stop offset="55%" stopColor="#F0B90B" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#2B3139" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="#212121" stopOpacity="0.18" />
         </linearGradient>
       </defs>
       {[0, 1, 2, 3, 4, 5].map((i) => {
@@ -96,7 +96,7 @@ export function ArchitecturalTerrainLoader() {
       ) : (
         <StaticTerrainFallback />
       )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#14181E]/90 via-[#14181E]/72 to-[#14181E]/85" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#111111]/92 via-[#111111]/74 to-[#111111]/86" />
     </div>
   );
 }

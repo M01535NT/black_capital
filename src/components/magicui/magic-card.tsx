@@ -11,12 +11,12 @@ interface MagicCardProps {
   gradientColor?: string;
 }
 
-/** Magic UI MagicCard: superficie #1E2329 con halo radial dorado reactivo al cursor (sin re-renders). */
+/** Superficie carbón Polar (#141414) con borde fino #212121 y halo dorado reactivo muy sutil. */
 export function MagicCard({
   children,
   className,
-  gradientSize = 240,
-  gradientColor = "rgba(240, 185, 11, 0.14)",
+  gradientSize = 260,
+  gradientColor = "rgba(240, 185, 11, 0.08)",
 }: MagicCardProps) {
   const reduce = useReducedMotion();
   const mouseX = useMotionValue(-gradientSize);
@@ -42,14 +42,14 @@ export function MagicCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "group/magic relative overflow-hidden rounded-xl border border-[#2B3139] bg-[#1E2329] transition-colors duration-200 hover:border-[#474D57]",
+        "group/magic relative overflow-hidden rounded-2xl border border-[#212121] bg-[#141414] transition-colors duration-200 hover:border-[#2E2E2E]",
         className,
       )}
     >
       {!reduce && (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover/magic:opacity-100"
+          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover/magic:opacity-100"
           style={{ background }}
         />
       )}

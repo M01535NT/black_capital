@@ -31,18 +31,18 @@ export function FeatureGrid({
   );
 
   const renderItem = (item: FeatureGridItem, index: number) => (
-    <BlurFade delay={index * 0.06} className="border-t border-[#2B3139] pt-6">
+    <BlurFade delay={index * 0.06} className="border-t border-[#212121] pt-6">
       <div className="flex items-baseline gap-3">
         {ordered && item.step && (
-          <span className="text-sm font-medium tabular-nums text-[#F0B90B]">
+          <span className="font-mono text-xs font-medium tabular-nums text-[#F0B90B]">
             {item.step}
           </span>
         )}
-        <Heading className="text-xl font-semibold tracking-tight text-[#EAECEF]">
+        <Heading className="text-lg font-medium tracking-[-0.015em] text-[#F5F5F5]">
           {item.title}
         </Heading>
       </div>
-      <p className="mt-2.5 max-w-sm text-base leading-relaxed text-[#848E9C]">
+      <p className="mt-2.5 max-w-sm text-[15px] leading-relaxed text-[#9E9E9E]">
         {item.description}
       </p>
     </BlurFade>

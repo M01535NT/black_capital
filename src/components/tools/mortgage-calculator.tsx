@@ -32,8 +32,8 @@ function Slider({
   return (
     <div>
       <div className="mb-3 flex items-baseline justify-between gap-4">
-        <span className="property-tag-type text-white/55">{label}</span>
-        <span className="font-display text-body-sm font-bold text-[var(--color-accent)]">
+        <span className="property-tag-type text-[#9E9E9E]">{label}</span>
+        <span className="font-mono text-body-sm font-medium text-[var(--color-accent)]">
           {valueLabel}
         </span>
       </div>
@@ -46,7 +46,7 @@ function Slider({
         aria-label={ariaLabel}
         aria-valuetext={valueLabel}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="slider-gold h-1 w-full cursor-pointer appearance-none bg-[#1E2329]"
+        className="slider-gold h-1 w-full cursor-pointer appearance-none rounded-full bg-[#262626]"
       />
     </div>
   );
@@ -81,14 +81,14 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
     }).format(amount);
 
   return (
-    <div className="border border-[#2B3139] bg-[#1E2329]">
+    <div className="overflow-hidden rounded-2xl border border-[#212121] bg-[#181818]">
       <div className="grid grid-cols-1 gap-8 p-5 sm:p-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
         {/* Resultado protagonista */}
         <div>
-          <p className="property-tag-type text-white/55">Mensualidad estimada</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#9E9E9E]">Mensualidad estimada</p>
           <p
             aria-live="polite"
-            className="mt-2 font-display text-[clamp(2.4rem,5vw,3.6rem)] font-black leading-none tabular-nums gold-ink"
+            className="mt-2 font-display text-[clamp(2.4rem,5vw,3.5rem)] font-medium leading-none tracking-[-0.03em] tabular-nums gold-ink"
           >
             <NumberTicker
               value={monthlyPayment}
@@ -98,18 +98,18 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
             />
           </p>
           <div
-            className="mt-5 flex h-1.5 overflow-hidden bg-[#0B0E11]"
+            className="mt-5 flex h-1.5 overflow-hidden rounded-full bg-[#090909]"
             role="img"
             aria-label={`Enganche ${downPayment} por ciento del precio`}
           >
             <div
-              className="gold-gradient h-full transition-[width] duration-300"
+              className="gold-gradient h-full rounded-full transition-[width] duration-300"
               style={{ width: `${downPayment}%` }}
             />
           </div>
-          <div className="mt-2.5 flex flex-wrap justify-between gap-x-6 gap-y-1 text-body-sm text-white/55">
+          <div className="mt-2.5 flex flex-wrap justify-between gap-x-6 gap-y-1 text-body-sm text-[#9E9E9E]">
             <span>
-              <span className="font-semibold text-[var(--color-accent)]">Enganche</span>{" "}
+              <span className="font-medium text-[var(--color-accent)]">Enganche</span>{" "}
               {fmt(downAmount)}
             </span>
             <span>Financiar {fmt(loanAmount)}</span>
@@ -117,7 +117,7 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
         </div>
 
         {/* Controles */}
-        <div className="flex flex-col gap-6 border-t border-[#2B3139] pt-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+        <div className="flex flex-col gap-6 border-t border-[#212121] pt-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
           <Slider
             label="Enganche"
             valueLabel={`${downPayment}% · ${fmt(downAmount)}`}
@@ -148,7 +148,7 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
             onChange={setRate}
             ariaLabel="Tasa de interés anual"
           />
-          <p className="text-[0.72rem] leading-relaxed text-white/40">
+          <p className="text-[0.72rem] leading-relaxed text-[#757575]">
             Estimación referencial sobre {fmt(price)}. Sujeto a aprobación
             crediticia; no incluye gastos notariales, avalúo ni seguros.
           </p>
