@@ -365,28 +365,46 @@ body {
     margin-bottom: 1.1em;
   }
 
-  /* ── Marquee ── */
-  @keyframes marquee {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-100%); }
+  /* ── Magic UI animations (Tailwind v4 + reduced-motion safe) ── */
+  @keyframes magic-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap, 1rem))); }
   }
-  .animate-marquee {
-    animation: marquee 20s linear infinite;
+  @keyframes magic-marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap, 1rem))); }
+  }
+  @keyframes magic-shiny-text {
+    0%, 90%, 100% {
+      background-position: calc(-100% - var(--shiny-width, 100px)) 0;
+    }
+    30%, 60% {
+      background-position: calc(100% + var(--shiny-width, 100px)) 0;
+    }
+  }
+  @keyframes magic-shimmer-sweep {
+    0% { transform: translateX(-120%) skewX(-18deg); }
+    45%, 100% { transform: translateX(220%) skewX(-18deg); }
+  }
+  @keyframes magic-shimmer-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
 
-  /* Ticker continuo y seamless: el track contiene 2 copias del contenido y se
-     desplaza -50% (una copia exacta) en loop. Ancho natural, gap uniforme. */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee-track 34s linear infinite;
+  .animate-magic-marquee {
+    animation: magic-marquee var(--duration, 32s) linear infinite;
   }
-  .marquee-viewport:hover .marquee-track {
-    animation-play-state: paused;
+  .animate-magic-marquee-vertical {
+    animation: magic-marquee-vertical var(--duration, 32s) linear infinite;
   }
-  @keyframes marquee-track {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+  .animate-magic-shiny {
+    animation: magic-shiny-text 7s infinite;
+  }
+  .animate-magic-shimmer-sweep {
+    animation: magic-shimmer-sweep 3.4s ease-in-out infinite;
+  }
+  .animate-magic-shimmer-spin {
+    animation: magic-shimmer-spin 4s linear infinite;
   }
 
   /* Acento plano (antes dorado metálico): amarillo sólido, sin gradiente ni brillo. */
@@ -624,7 +642,14 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-marquee, .marquee-track, .metallic-gold { animation: none !important; }
+  .animate-magic-marquee,
+  .animate-magic-marquee-vertical,
+  .animate-magic-shiny,
+  .animate-magic-shimmer-sweep,
+  .animate-magic-shimmer-spin,
+  .metallic-gold {
+    animation: none !important;
+  }
 }
 
 @media print {

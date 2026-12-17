@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { PropertyCardData } from "@/components/property/PropertyCard";
-import { Reveal } from "./_motion";
+import { AnimatedShinyText } from "@/components/magicui/animated-shiny-text";
+import { BlurFade } from "@/components/magicui/blur-fade";
 import { FeaturedTrack } from "./FeaturedTrack";
 
 const FALLBACK: PropertyCardData[] = [
@@ -88,21 +89,22 @@ export async function FeaturedInventory() {
   if (list.length === 0) list = FALLBACK;
 
   return (
-    <section id="seleccion" className="scroll-mt-24 overflow-hidden py-20 lg:py-32">
+    <section id="seleccion" className="scroll-mt-24 overflow-hidden py-16 lg:py-24">
       <div className="mx-auto max-w-[100rem] px-6 sm:px-10 lg:px-16">
-        <Reveal className="mb-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <BlurFade className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <h2 className="text-display-2 leading-display tracking-headline text-white">
-              Espacios con visión.
-            </h2>
-            <p className="mt-4 text-body leading-snug text-white/58">
-              Explora nuestra selección de propiedades.
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.04em]">
+              <AnimatedShinyText>Inventario destacado</AnimatedShinyText>
+            </p>
+            <h2 className="text-display-2 mb-0 text-[#EAECEF]">Espacios con visión.</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#848E9C] sm:text-base">
+              Explora nuestra selección actual de propiedades verificadas.
             </p>
           </div>
           <div className="flex items-center gap-6">
             <Link
               href="/inventario"
-              className="group inline-flex items-center gap-2 property-tag-type text-[var(--color-accent)]"
+              className="group inline-flex min-h-10 items-center gap-2 property-tag-type text-[#F0B90B] transition-colors hover:text-[#FCD535]"
             >
               <span className="relative pb-1">
                 Ver todo el inventario
@@ -111,7 +113,7 @@ export async function FeaturedInventory() {
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
-        </Reveal>
+        </BlurFade>
       </div>
 
       <div className="mx-auto max-w-[100rem]">

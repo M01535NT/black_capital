@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { HomeMetrics } from "@/lib/home-metrics";
+import { FeatureGrid } from "@/components/blocks/feature-grid";
+import { SectionShell } from "@/components/blocks/section-shell";
+import { StatsGrid } from "@/components/blocks/stats-grid";
+import { AnimatedShinyText } from "@/components/magicui/animated-shiny-text";
+import { BlurFade } from "@/components/magicui/blur-fade";
+import { MagicCard } from "@/components/magicui/magic-card";
+import { Marquee } from "@/components/magicui/marquee";
 
 const PILLARS = [
   {
@@ -54,46 +61,27 @@ const VOICES = [
   },
 ];
 
-function MetricCard({ value, label }: { value: number | null; label: string }) {
-  return (
-    <div
-      className="min-w-0 rounded-xl border border-[#2B3139] bg-[#1E2329] p-4 sm:p-5"
-      data-method-counter
-      data-value={value ?? "unknown"}
-    >
-      <span className="sr-only">
-        {value === null ? "Dato no disponible" : value} {label}
-      </span>
-      <p
-        aria-hidden="true"
-        className="text-2xl font-bold leading-none tabular-nums text-[#F0B90B] sm:text-3xl"
-      >
-        {value === null ? "—" : value}
-      </p>
-      <p
-        aria-hidden="true"
-        className="mt-2 truncate text-[11px] font-semibold uppercase tracking-[0.04em] text-[#848E9C]"
-      >
-        {label}
-      </p>
-    </div>
-  );
-}
-
 export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
+  const metricItems = [
+    { value: metrics.properties, label: "Propiedades" },
+    { value: metrics.sectors, label: "Sectores" },
+    { value: metrics.cities, label: "Ciudades" },
+    { value: metrics.advisors, label: "Asesores" },
+  ];
+
   return (
-    <section
+    <SectionShell
       id="nosotros"
-      data-section="home-methodology"
-      aria-labelledby="method-statement"
-      className="scroll-mt-20 border-t border-[#2B3139] bg-[#0B0E11] py-16 lg:py-24"
+      dataSection="home-methodology"
+      ariaLabelledBy="method-statement"
+      className="scroll-mt-20"
     >
-      <div className="mx-auto max-w-[90rem] space-y-14 px-6 sm:px-10 lg:px-16">
-        {/* Cabecera + 4 indicadores */}
+      <div className="space-y-14">
+        {/* Cabecera + 4 indicadores con NumberTicker */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
-              Nuestro método · Tijuana y Baja California
+          <BlurFade className="lg:col-span-6">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.04em]">
+              <AnimatedShinyText>Nuestro método · Tijuana y Baja California</AnimatedShinyText>
             </p>
             <h2
               id="method-statement"
@@ -101,40 +89,24 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
             >
               Una propiedad bien vendida no es suerte. Es precio correcto, carpeta en orden y seguimiento real.
             </h2>
-          </div>
+          </BlurFade>
 
-          <div
-            role="region"
-            aria-label="Indicadores comerciales Black Capital"
-            className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:col-span-6"
-          >
-            <MetricCard value={metrics.properties} label="Propiedades" />
-            <MetricCard value={metrics.sectors} label="Sectores" />
-            <MetricCard value={metrics.cities} label="Ciudades" />
-            <MetricCard value={metrics.advisors} label="Asesores" />
-          </div>
+          <StatsGrid
+            items={metricItems}
+            ariaLabel="Indicadores comerciales Black Capital"
+            className="lg:col-span-6"
+          />
         </div>
 
-        {/* 3 pilares operativos */}
-        <div className="grid gap-5 md:grid-cols-3">
-          {PILLARS.map((pillar) => (
-            <article
-              key={pillar.step}
-              className="rounded-xl border border-[#2B3139] bg-[#1E2329] p-6"
-            >
-              <span className="text-xs font-bold tabular-nums text-[#F0B90B]">{pillar.step}</span>
-              <h3 className="mt-3 text-lg font-semibold text-[#EAECEF]">{pillar.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#848E9C]">{pillar.description}</p>
-            </article>
-          ))}
-        </div>
+        {/* 3 pilares operativos con MagicCard */}
+        <FeatureGrid items={PILLARS} columns={3} headingAs="h3" />
 
-        {/* Respaldo directivo y referencias */}
+        {/* Respaldo directivo y Marquee pausable de voces de clientes */}
         <div className="space-y-8 border-t border-[#2B3139] pt-12">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <BlurFade className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
-                Respaldo y equipo
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.04em]">
+                <AnimatedShinyText>Respaldo y equipo</AnimatedShinyText>
               </p>
               <h3 className="text-xl font-semibold text-[#EAECEF] sm:text-2xl">
                 Personas, antes que propiedades.
@@ -150,45 +122,65 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
                 aria-hidden="true"
               />
             </Link>
-          </div>
+          </BlurFade>
 
           <div className="grid gap-5 md:grid-cols-2">
-            {LEADERS.map((leader) => (
-              <div
-                key={leader.name}
-                className="rounded-xl border border-[#2B3139] bg-[#1E2329] p-5 sm:p-6"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
-                  {leader.role}
-                </p>
-                <p className="mt-1.5 text-lg font-semibold text-[#EAECEF]">{leader.name}</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#848E9C]">{leader.bio}</p>
-              </div>
+            {LEADERS.map((leader, index) => (
+              <BlurFade key={leader.name} delay={index * 0.08}>
+                <MagicCard className="h-full">
+                  <div className="p-5 sm:p-6">
+                    <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
+                      {leader.role}
+                    </p>
+                    <p className="mt-1.5 text-lg font-semibold text-[#EAECEF]">{leader.name}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#848E9C]">{leader.bio}</p>
+                  </div>
+                </MagicCard>
+              </BlurFade>
             ))}
           </div>
 
-          <div
+          <Marquee
             role="region"
-            aria-label="Voces de clientes Black Capital"
-            className="grid gap-5 md:grid-cols-3"
-          >
-            {VOICES.map((voice) => (
-              <blockquote
-                key={voice.attribution}
-                className="flex flex-col justify-between rounded-xl border border-[#2B3139] bg-[#1E2329] p-6"
-              >
-                <p className="text-sm leading-relaxed text-[#EAECEF]/90">
-                  &ldquo;{voice.quote}&rdquo;
-                </p>
-                <footer className="mt-5 flex items-center gap-2.5 border-t border-[#2B3139] pt-4 text-xs">
-                  <span className="font-semibold text-[#F0B90B]">{voice.attribution}</span>
-                  <span className="text-[#848E9C]">{voice.role}</span>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
+            ariaLabel="Voces de clientes Black Capital"
+            duration="36s"
+            gap="1.25rem"
+            repeat={2}
+            pauseOnHover
+            renderTrack={(isClone) =>
+              VOICES.map((voice) => {
+                const body = (
+                  <>
+                    <p className="text-sm leading-relaxed text-[#EAECEF]/90">
+                      &ldquo;{voice.quote}&rdquo;
+                    </p>
+                    <div className="mt-5 flex items-center gap-2.5 border-t border-[#2B3139] pt-4 text-xs">
+                      <span className="font-semibold text-[#F0B90B]">{voice.attribution}</span>
+                      <span className="text-[#848E9C]">{voice.role}</span>
+                    </div>
+                  </>
+                );
+                return (
+                  <MagicCard
+                    key={`${voice.attribution}-${isClone ? "clone" : "main"}`}
+                    className="w-[18.5rem] shrink-0 sm:w-[23rem]"
+                  >
+                    {isClone ? (
+                      <div role="presentation" className="flex h-full flex-col justify-between p-6">
+                        {body}
+                      </div>
+                    ) : (
+                      <blockquote className="flex h-full flex-col justify-between p-6">
+                        {body}
+                      </blockquote>
+                    )}
+                  </MagicCard>
+                );
+              })
+            }
+          />
         </div>
       </div>
-    </section>
+    </SectionShell>
   );
 }

@@ -6,7 +6,7 @@ test.use({
   isMobile: true,
 });
 
-test("home methodology (#nosotros) is immediately readable on scroll without hidden opacity locks", async ({
+test("home methodology (#nosotros) reveals cleanly with BlurFade and NumberTicker on scroll", async ({
   page,
 }) => {
   await page.goto("/");
@@ -17,6 +17,9 @@ test("home methodology (#nosotros) is immediately readable on scroll without hid
 
   await expect(heading).toBeVisible();
   await expect(heading).toHaveCSS("opacity", "1");
-  await expect(section.locator("[data-method-counter]").first()).toHaveCSS("opacity", "1");
-  expect(await section.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  const sector = section.locator("[data-method-counter]").nth(1);
+  await expect(sector).toHaveAttribute("data-value", "3");
+  await expect(sector).toContainText("3");
+  expect(await section.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(2);
 });

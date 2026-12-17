@@ -18,7 +18,7 @@ import { PropertySummaryCard } from "@/components/property/PropertySummaryCard";
 import { ShareButton } from "@/components/property/ShareButton";
 import { FavoriteButton } from "@/components/property/favorite-button";
 import { MortgageCalculator } from "@/components/tools/mortgage-calculator";
-import { FadeIn } from "@/components/ui/motion";
+import { BlurFade } from "@/components/magicui/blur-fade";
 
 import { getSiteSettings } from "@/lib/site-settings";
 import { contactFromSettings } from "@/lib/site-settings-schema";
@@ -383,7 +383,7 @@ export default async function PropertyDetailPage({
 
             <section id="propiedad" className="scroll-mt-24">
               <ChapterLabel number={num("propiedad")} title="Descripción" />
-              <FadeIn direction="up">
+              <BlurFade>
                 {property.description ? (
                   <PropertyDescription description={property.description} />
                 ) : (
@@ -394,7 +394,7 @@ export default async function PropertyDetailPage({
                     detalles.
                   </p>
                 )}
-              </FadeIn>
+              </BlurFade>
             </section>
 
             <section id="caracteristicas" className="scroll-mt-24">
@@ -402,24 +402,24 @@ export default async function PropertyDetailPage({
                 <ChapterLabel number={num("caracteristicas")} title="Características" className="mb-0" />
                 <FichaPdfButton data={technicalData} />
               </div>
-              <FadeIn direction="up">
+              <BlurFade>
                 <TechnicalSheet data={technicalData} />
-              </FadeIn>
+              </BlurFade>
             </section>
 
             {property.address && (
               <section id="ubicacion" className="scroll-mt-24">
                 <ChapterLabel number={num("ubicacion")} title="Ubicación" />
-                <FadeIn direction="up">
+                <BlurFade>
                   <PropertyLocation address={property.address} title={property.title} />
-                </FadeIn>
+                </BlurFade>
               </section>
             )}
 
             {isForSale && (
               <section id="financiamiento" className="scroll-mt-24">
                 <ChapterLabel number={num("financiamiento")} title="Financiamiento" />
-                <FadeIn direction="up">
+                <BlurFade>
                   <MortgageCalculator
                     price={property.price}
                     currency={property.currency}
@@ -431,14 +431,14 @@ export default async function PropertyDetailPage({
                       Abrir más calculadoras →
                     </Link>
                   </p>
-                </FadeIn>
+                </BlurFade>
               </section>
             )}
 
             {documents.length > 0 && (
               <section id="documentos" className="scroll-mt-24">
                 <ChapterLabel number={num("documentos")} title="Documentos" />
-                <FadeIn direction="up">
+                <BlurFade>
                   <div className="rounded-xl border border-[#2B3139] bg-[#1E2329] p-5">
                     <div className="space-y-2">
                       {documents.map((doc) => (
@@ -451,14 +451,14 @@ export default async function PropertyDetailPage({
                       ))}
                     </div>
                   </div>
-                </FadeIn>
+                </BlurFade>
               </section>
             )}
 
             {extraAgents.length > 0 && (
               <section id="asesores" className="scroll-mt-24">
                 <ChapterLabel number={num("asesores")} title="Asesores" />
-                <FadeIn direction="up">
+                <BlurFade>
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {extraAgents.map((agent) => (
                       <div key={agent.id} className="rounded-xl border border-[#2B3139] bg-[#1E2329] p-5">
@@ -466,18 +466,18 @@ export default async function PropertyDetailPage({
                       </div>
                     ))}
                   </div>
-                </FadeIn>
+                </BlurFade>
               </section>
             )}
 
             <section id="preguntas" className="scroll-mt-24">
               <ChapterLabel number={num("preguntas")} title="Preguntas frecuentes" />
-              <FadeIn direction="up">
+              <BlurFade>
                 <PropertyFAQ
                   businessType={property.business_type}
                   faqs={resolvePropertyFaqs(property.faqs, faqCatalog)}
                 />
-              </FadeIn>
+              </BlurFade>
             </section>
           </div>
         </div>
@@ -485,7 +485,7 @@ export default async function PropertyDetailPage({
         {/* Similares */}
         {similar.length > 0 && (
           <div className="mx-auto max-w-[90rem] px-4 pb-12 sm:px-10 lg:px-16">
-            <FadeIn direction="up">
+            <BlurFade>
               <section className="space-y-6 border-t border-[#2B3139] pt-10">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                   <div className="flex items-center gap-3">
@@ -505,7 +505,7 @@ export default async function PropertyDetailPage({
                   ))}
                 </div>
               </section>
-            </FadeIn>
+            </BlurFade>
           </div>
         )}
 

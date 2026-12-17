@@ -45,12 +45,11 @@ test("home leads with photography and keeps one category section and four live i
 
   await expect(page.locator("[data-section='home-categories'] article")).toHaveCount(3);
   await expect(page.locator("[data-section='home-methodology'] [data-method-counter]")).toHaveCount(4);
-  await expect(
-    page
-      .locator("#nosotros")
-      .getByRole("region", { name: "Voces de clientes Black Capital" })
-      .locator("blockquote"),
-  ).toHaveCount(3);
+  const voicesRegion = page
+    .locator("#nosotros")
+    .getByRole("region", { name: "Voces de clientes Black Capital" });
+  await expect(voicesRegion.locator("blockquote")).toHaveCount(3);
+  await expect(voicesRegion.locator("[data-marquee-clone='true']")).toHaveAttribute("aria-hidden", "true");
 });
 
 test("featured properties scroll with accessible controls on mobile without page overflow", async ({ page }) => {

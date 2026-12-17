@@ -3,6 +3,8 @@ import Link from "next/link";
 import { MessageCircle, Phone, Mail, ArrowRight } from "lucide-react";
 import { propertyContactHref } from "@/lib/property-contact";
 import { formatPrice } from "@/lib/format";
+import { BorderBeam } from "@/components/magicui/border-beam";
+import { ShimmerButton } from "@/components/magicui/shimmer-button";
 
 interface Fact {
   label: string;
@@ -38,8 +40,8 @@ function waHref(phoneRaw: string, title: string) {
 }
 
 /**
- * Tarjeta-resumen sticky del detalle de propiedad: precio, CTAs unificados,
- * datos clave y asesor asignado.
+ * Tarjeta-resumen sticky del detalle de propiedad: precio, CTAs unificados con
+ * ShimmerButton y BorderBeam, datos clave y asesor asignado.
  */
 export function PropertySummaryCard({
   price,
@@ -58,9 +60,11 @@ export function PropertySummaryCard({
   const contact = { propertyId, propertyTitle, brand };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#2B3139] bg-[#1E2329]">
+    <div className="relative overflow-hidden rounded-xl border border-[#2B3139] bg-[#1E2329]">
+      <BorderBeam size={120} duration={10} borderWidth={1.5} />
+
       {/* Precio */}
-      <div className="border-b border-[#2B3139] p-6">
+      <div className="relative z-10 border-b border-[#2B3139] p-6">
         <p className="property-tag-type text-[#848E9C]">
           {businessType === "Renta" ? "Renta mensual" : "Precio"}
         </p>
@@ -74,14 +78,15 @@ export function PropertySummaryCard({
       </div>
 
       {/* CTAs unificados en un solo bloque */}
-      <div className="space-y-2.5 border-b border-[#2B3139] p-6">
-        <Link
+      <div className="relative z-10 space-y-2.5 border-b border-[#2B3139] p-6">
+        <ShimmerButton
           href={propertyContactHref(contact)}
-          className="brushed-gold premium-cta flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-4 active:scale-[0.98]"
+          variant="gold"
+          className="min-h-12 w-full px-4"
         >
           Consultar esta propiedad
           <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        </ShimmerButton>
         <a
           href={waHref(whatsappPhone, propertyTitle)}
           target="_blank"
@@ -101,7 +106,7 @@ export function PropertySummaryCard({
 
       {/* Datos clave */}
       {facts.length > 0 && (
-        <dl className="border-b border-[#2B3139] px-6 py-2">
+        <dl className="relative z-10 border-b border-[#2B3139] px-6 py-2">
           {facts.map((f) => (
             <div
               key={f.label}
@@ -116,7 +121,7 @@ export function PropertySummaryCard({
 
       {/* Asesor */}
       {agent && (
-        <div className="space-y-4 p-6">
+        <div className="relative z-10 space-y-4 p-6">
           <div className="flex items-center gap-3">
             <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#2B3139] bg-[#0B0E11] font-semibold text-[#F0B90B]">
               {agent.photo_url ? (

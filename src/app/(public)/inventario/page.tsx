@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { CatalogFilter } from "@/components/public/catalog-filter";
 import type { PropertyCardData } from "@/components/property/PropertyCard";
+import { PageHeader } from "@/components/blocks/page-header";
 
 export const revalidate = 60;
 
@@ -116,19 +117,11 @@ async function InventoryContent() {
 export default function InventoryPage() {
   return (
     <div className="flex w-full flex-1 flex-col bg-background">
-      <header className="border-b border-[#2B3139] bg-[#0B0E11] pb-6 pt-24 sm:pb-8 sm:pt-28">
-        <div className="mx-auto max-w-[90rem] px-6 sm:px-10 lg:px-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.04em] text-[#F0B90B]">
-            Catálogo · Baja California
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#EAECEF] sm:text-4xl">
-            Propiedades disponibles
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#848E9C] sm:text-base">
-            Residencias, locales, oficinas y naves industriales en venta o renta.
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        eyebrow="Catálogo · Baja California"
+        title="Propiedades disponibles"
+        description="Residencias, locales, oficinas y naves industriales en venta o renta."
+      />
 
       <div id="catalogo" className="w-full">
         <Suspense fallback={<InventorySkeleton />}>
