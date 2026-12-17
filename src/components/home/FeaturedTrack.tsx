@@ -1,14 +1,50 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PropertyCard, type PropertyCardData } from "@/components/property/PropertyCard";
+import { ensureGsapRegistered, GSAP_EASE, MOTION_MEDIA } from "@/lib/gsap-register";
 
 export function FeaturedTrack({ properties }: { properties: PropertyCardData[] }) {
   const reduce = useReducedMotion();
   const track = useRef<HTMLDivElement>(null);
   const trackId = useId();
+
+  useEffect(() => {
+    const { gsap } = ensureGsapRegistered();
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      MOTION_MEDIA.allowMotion,
+      () => {
+        if (!track.current) return;
+        const cards = track.current.querySelectorAll<HTMLElement>("[data-featured-slide]");
+        if (cards.length === 0) return;
+
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: GSAP_EASE.editorial,
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: track.current,
+              start: "top 85%",
+              once: true,
+            },
+          },
+        );
+      },
+      track,
+    );
+
+    return () => mm.revert();
+  }, []);
 
   function move(direction: number) {
     const node = track.current;
@@ -56,6 +92,7 @@ export function FeaturedTrack({ properties }: { properties: PropertyCardData[] }
         {properties.map((property, i) => (
           <div
             key={property.id}
+            data-featured-slide=""
             className="w-full shrink-0 snap-start md:w-[calc((100%-1.5rem)/2)] xl:w-[calc((100%-3rem)/3)]"
           >
             <PropertyCard property={property} variant="featured" index={i} disableMotion />

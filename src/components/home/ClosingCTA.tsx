@@ -15,6 +15,7 @@ export function ClosingCTA() {
       primaryLabel="Solicitar valoración"
       secondaryHref={whatsappHref}
       secondaryLabel="WhatsApp"
+      architecturalBackdrop
     />
   );
 }

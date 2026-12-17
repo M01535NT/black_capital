@@ -39,12 +39,14 @@ al de producción.
 | 2026-06-07 | `20260607223117_harden_public_rls_and_storage.sql` | aplicada (cierra policies directas y listing de bucket público) |
 | 2026-06-07 | `20260607223152_explicit_leads_denial_and_property_agent_index.sql` | aplicada (denegación explícita de leads e índice de `property_agents.agent_id`) |
 
-## Estado auditado 2026-06-07
+## Estado auditado 2026-06-07 (histórico)
+
+> **Actualización 2026-10-16:** El contraste posterior detectó que el bucket privado `secure-brochures` aún conservaba políticas amplias para usuarios `authenticated` en remoto. La migración correctiva `supabase/migrations/20261016205400_restrict_private_document_storage.sql` está verificada en el stack local aislado y **pendiente de liberación controlada en producción** (ver `docs/verification/2026-10-16-permisos.md`).
 
 Supabase Advisors queda sin avisos de seguridad después de las migraciones
 `20260607223117_*` y `20260607223152_*`.
 
-Modelo actual:
+Modelo de referencia:
 
 - Lectura pública permitida:
   - `properties`: solo `status = 'Available'`.
@@ -55,7 +57,7 @@ Modelo actual:
 - Storage:
   - El bucket `public` sirve URLs públicas por configuración de bucket, pero
     ya no expone policies amplias de listado sobre `storage.objects`.
-  - `secure-brochures` permanece privado.
+  - `secure-brochures` permanece privado (acceso restringido a `service_role` una vez aplicada la migración pendiente `20261016205400_*`).
 
 ## Drift original (pre 2026-06-05)
 
@@ -92,33 +94,36 @@ anónimo. Arreglado en 20260605_fix_rls_policies.
 - Bucket `public` permitía INSERT con `roles: {anon}`. Arreglado en
   20260605_fix_storage_policies.
 - Bucket `secure-brochures` (public=false) tenía SELECT público de facto.
-  Arreglado en 20260605_fix_storage_policies.
+  Arreglado en 20260605_fix_storage_policies (y endurecido para `authenticated` en `20261016205400_restrict_private_document_storage.sql`, pendiente de prod).
 
 ### Tabla huérfana `system_logs`
 
 Existía en la DB sin estar en ninguna migración local. El código nunca
 la usaba. Eliminada en 20260605_drop_system_logs.
 
-## Cómo se mantiene sincronizado
+## Cómo se mantiene sincronizado (reglas vigentes)
 
-1. **Tipos TypeScript**: `src/types/database.types.ts` se genera con
-   `supabase gen types typescript --linked --schema public` desde la DB
-   real. NO se mantiene a mano.
+1. **Tipos TypeScript:** `src/types/database.types.ts` se regenera desde el
+   esquema remoto confirmado con `supabase gen types typescript --linked --schema public`
+   (nunca a mano), revisando el diff antes de sobrescribir.
 
-2. **CLI instalado**: `/opt/supabase-cli/supabase`. Agregado al PATH.
+2. **No usar `supabase db push` ni `supabase db reset` sobre la cadena local:**
+   como se documenta al inicio de este archivo y en `docs/verification/2026-10-16-esquema.md`,
+   `supabase/migrations/` omite baselines históricos (`001_initial_schema`, `002_rls_policies_and_storage`,
+   `admin_access_requests`), por lo que `db reset` o `db diff` no producen equivalencia con producción.
 
-3. **Proyecto vinculado**: `supabase link --project-ref tewfdfmicifpdecxcpfy`
-   ya se corrió. Para regenerar tipos: `supabase gen types typescript
-   --linked --schema public > src/types/database.types.ts`.
-
-4. **Validación post-cambio**: después de cualquier migración nueva,
-   correr `supabase db diff --schema public` y verificar que el diff
-   está vacío.
+3. **Cambios futuros de esquema:** toda migración productiva debe ensayarse
+   primero en el stack local aislado (`docs/testing/entorno-aislado.md`),
+   documentar precondiciones/rollback y aplicarse como liberación controlada.
 
 ## Para un dev nuevo
 
-1. Clonar el repo
-2. `supabase link --project-ref tewfdfmicifpdecxcpfy`
-3. `supabase db reset` (solo si querés recrear la DB local — la prod
-   ya está en el estado correcto)
-4. `supabase gen types typescript --linked --schema public > src/types/database.types.ts`
+1. Clonar el repo e instalar dependencias reproducibles (`npm ci`).
+2. Para levantar una base local compatible para desarrollo/pruebas aisladas,
+   **no ejecutar `supabase db reset`**: seguir `docs/testing/entorno-aislado.md`,
+   que inicializa PostgreSQL 17 + Auth + PostgREST + Storage + Kong con
+   `tests/fixtures/schema-baseline.sql`.
+3. Solo si necesitas regenerar tipos desde remoto (lectura de metadata):
+   vincular `supabase link --project-ref tewfdfmicifpdecxcpfy` y generar a un
+   archivo temporal fuera de `tsconfig` para revisar el diff antes de actualizar
+   `src/types/database.types.ts`.

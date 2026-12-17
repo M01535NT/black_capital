@@ -1,5 +1,7 @@
 # Validación de Alternativa Black 1
 
+> **Estado: REGISTRO HISTÓRICO (actualizado 2026-12-17).** Corresponde a la validación de la rama histórica `Alternativa-Black-1`, posteriormente reemplazada.
+
 ## Alcance entregado
 
 Portada con búsqueda y secciones compactas; navegación directa y panel de guardados; catálogo con zona, moneda y filtros rápidos; fichas reorganizadas; páginas de segmento consistentes; nueva página de propietarios; contacto contextual; Nosotros consolidado y cuatro calculadoras seleccionables. Se actualizaron enlaces canónicos y sitemap.

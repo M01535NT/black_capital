@@ -18,6 +18,7 @@ const MOBILE_LINKS = [
   { name: "Comercial", href: "/inventario?uso=Comercial", uso: "Comercial" },
   { name: "Industrial", href: "/inventario?uso=Industrial", uso: "Industrial" },
   { name: "Para propietarios", href: "/propietarios", uso: undefined },
+  { name: "Herramientas", href: "/herramientas", uso: undefined },
   { name: "Contacto", href: "/contacto", uso: undefined },
 ] as const;
 

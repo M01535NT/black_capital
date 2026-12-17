@@ -1,14 +1,16 @@
 {
   "project_id": "black-capital-preparacion-2026-10-16",
   "title": "Preparación de Black Capital para cambios verificables",
-  "updated_at": "2026-10-16T21:12:52Z",
-  "status": "completado_para_revision",
-  "authorized_scope": "Ejecutar el plan por instrucción explícita del usuario; sin escrituras ni publicación en producción.",
+  "updated_at": "2026-12-17T10:40:00Z",
+  "status": "ciclo_preparacion_completado",
+  "authorized_scope": "Ciclo 2026-10-16 completado sin escrituras productivas. Nuevo ciclo 2026-12-17 en fase de plan aprobado pendiente de ejecución.",
   "goal": "Base reproducible, despliegue identificado, esquema contrastado y validación aislada antes de conectar contenido administrable.",
   "plan": "docs/superpowers/plans/2026-10-16-preparacion-black-capital.md",
   "spec": "docs/superpowers/specs/2026-10-16-preparacion-black-capital.md",
+  "active_plan": "docs/PLAN.md",
+  "active_spec": "docs/SPECS.md",
   "owner": "Usuario: decisiones de producto y aceptación",
-  "technical_owner": "Codex",
+  "technical_owner": "Equipo / Agente",
   "approach": "incremental",
   "work_in_progress_limit": 1,
   "execution_order": [
@@ -19,7 +21,7 @@
     4,
     5
   ],
-  "next_action": "Revisión de producto del preview; despliegue y migración de producción quedan como una liberación separada.",
+  "next_action": "Ejecutar npm ci && npm run check && npm run build && npx playwright test en entorno con acceso a registry.npmjs.org para validar la implementación de docs/PLAN.md; migración Storage 20261016205400 sigue como liberación productiva separada.",
   "deliverables": [
     {
       "id": 1,

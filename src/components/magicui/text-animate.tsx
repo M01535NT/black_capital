@@ -12,32 +12,51 @@ interface TextAnimateProps {
   delay?: number;
   stagger?: number;
   duration?: number;
+  variant?: "mask-rise" | "blur-up";
 }
 
-/** Magic UI TextAnimate: revela texto palabra por palabra con efecto blurInUp sin desbordar en móvil. */
+/**
+ * TextAnimate: revela texto palabra por palabra con máscara editorial ascendente ("mask-rise")
+ * o desenfoque ascendente ("blur-up"), sin desbordar a 320px y con degradación inmediata en reduced-motion.
+ */
 export function TextAnimate({
   children,
   className,
   wordClassName,
   delay = 0,
-  stagger = 0.06,
-  duration = 0.52,
+  stagger = 0.05,
+  duration = 0.56,
+  variant = "mask-rise",
 }: TextAnimateProps) {
   const reduce = useReducedMotion();
   const words = children.split(" ");
 
   if (reduce) {
-    return <span className={cn("inline", className)}>{children}</span>;
+    return <span className={cn("inline", wordClassName, className)}>{children}</span>;
   }
 
   return (
     <span className={cn("inline", className)}>
       {words.map((word, index) => (
-        <span key={`${word}-${index}`} className="inline-block">
+        <span
+          key={`${word}-${index}`}
+          className={cn(
+            "inline-block align-bottom",
+            variant === "mask-rise" && "overflow-y-clip pb-[0.08em] -mb-[0.08em]",
+          )}
+        >
           <motion.span
-            className={cn("inline-block", wordClassName)}
-            initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            className={cn("inline-block will-change-transform", wordClassName)}
+            initial={
+              variant === "mask-rise"
+                ? { opacity: 0, y: "108%" }
+                : { opacity: 0, y: 14, filter: "blur(6px)" }
+            }
+            animate={
+              variant === "mask-rise"
+                ? { opacity: 1, y: "0%" }
+                : { opacity: 1, y: 0, filter: "blur(0px)" }
+            }
             transition={{
               duration,
               delay: delay + index * stagger,

@@ -1,5 +1,7 @@
 # Implementación Alternativa Black 2
 
+> **Estado: HISTÓRICO / PARCIALMENTE SUPERADO (actualizado 2026-12-17).** Registro del ciclo `Alternativa-Black-2` (`CinematicImage` sigue vigente en `src/components/visual/CinematicImage.tsx`, pero las escenas fijadas de segmentos se retiraron y la evolución actual se rige por `docs/PLAN.md`).
+
 1. Añadir GSAP y crear CinematicImage como primitiva aislada para imágenes con parallax. Mantener fuentes y CSS globales.
 2. Portada: hero con buscador desplegable, tres escenas de segmento, galería de propiedades, propietarios visual, método conciso y cierre fotográfico.
 3. Trabajo independiente por archivos: segmentos/contacto/propietarios y tarjetas/catálogo. Contrato común de CinematicImage: src, alt, className, imageClassName, sizes, priority y children opcionales. No mutaciones de datos ni cambios en formularios/API.

@@ -5,6 +5,7 @@ import { FeatureGrid } from "@/components/blocks/feature-grid";
 import { SectionShell } from "@/components/blocks/section-shell";
 import { StatsGrid } from "@/components/blocks/stats-grid";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { Marquee } from "@/components/magicui/marquee";
 
 const PILLARS = [
   {
@@ -71,7 +72,7 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
       className="scroll-mt-20"
     >
       <div className="space-y-16 lg:space-y-20">
-        {/* Declaración + franja abierta de indicadores */}
+        {/* Declaración + franja abierta de indicadores con riel GSAP y NumberTicker */}
         <div className="space-y-10">
           <BlurFade>
             <h2
@@ -91,7 +92,7 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
         {/* 3 pilares en columnas abiertas */}
         <FeatureGrid items={PILLARS} columns={3} headingAs="h3" />
 
-        {/* Equipo directivo y voces de clientes sin cajitas */}
+        {/* Equipo directivo y Marquee continuo obligatorio de voces de clientes */}
         <div className="space-y-12 border-t border-[#2B3139] pt-14">
           <BlurFade className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h3 className="text-2xl font-semibold tracking-tight text-[#EAECEF] sm:text-3xl">
@@ -121,24 +122,49 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
             ))}
           </div>
 
-          <div
-            role="region"
-            aria-label="Voces de clientes Black Capital"
-            className="grid gap-8 border-t border-[#2B3139] pt-12 md:grid-cols-3 lg:gap-12"
-          >
-            {VOICES.map((voice, index) => (
-              <BlurFade key={voice.attribution} delay={index * 0.06}>
-                <blockquote className="flex h-full flex-col justify-between gap-5">
-                  <p className="text-base leading-relaxed text-[#EAECEF]/90">
-                    &ldquo;{voice.quote}&rdquo;
-                  </p>
-                  <footer className="text-sm text-[#848E9C]">
-                    <span className="font-medium text-[#EAECEF]">{voice.attribution}</span>,{" "}
-                    {voice.role}
-                  </footer>
-                </blockquote>
-              </BlurFade>
-            ))}
+          <div className="border-t border-[#2B3139] pt-12">
+            <Marquee
+              role="region"
+              ariaLabel="Voces de clientes Black Capital"
+              duration="36s"
+              gap="1.25rem"
+              repeat={2}
+              pauseOnHover
+              pauseOnFocusWithin
+              scrollVelocityBoost
+              renderTrack={(isClone) =>
+                VOICES.map((voice) => {
+                  const content = (
+                    <>
+                      <p className="text-base leading-relaxed text-[#EAECEF]/90">
+                        &ldquo;{voice.quote}&rdquo;
+                      </p>
+                      <footer className="mt-5 flex items-center justify-between border-t border-[#2B3139] pt-4 text-sm text-[#848E9C]">
+                        <span className="font-medium text-[#EAECEF]">{voice.attribution}</span>
+                        <span className="text-xs font-medium text-[#F0B90B]">{voice.role}</span>
+                      </footer>
+                    </>
+                  );
+
+                  const cardClass =
+                    "flex w-[17.5rem] shrink-0 flex-col justify-between rounded-xl border border-[#2B3139] bg-[#14181E] p-6 sm:w-[24rem] lg:w-[28rem] motion-reduce:w-full motion-reduce:max-w-sm";
+
+                  return isClone ? (
+                    <div
+                      key={`${voice.attribution}-clone`}
+                      role="presentation"
+                      className={cardClass}
+                    >
+                      {content}
+                    </div>
+                  ) : (
+                    <blockquote key={voice.attribution} className={cardClass}>
+                      {content}
+                    </blockquote>
+                  );
+                })
+              }
+            />
           </div>
         </div>
       </div>

@@ -1,5 +1,7 @@
 # Plan de implementación — Alternativa Black 1
 
+> **Estado: HISTÓRICO / SUPERADO (actualizado 2026-12-17).** Registro de ejecución de la rama histórica `Alternativa-Black-1`. Para el plan vigente consultar `docs/PLAN.md`.
+
 Especificación: `docs/superpowers/specs/2026-10-09-alternativa-black-1.md`.
 
 ## Trabajo independiente

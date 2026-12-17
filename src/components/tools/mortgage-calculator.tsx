@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { NumberTicker } from "@/components/magicui/number-ticker";
+import { MortgageAmortizationChart } from "@/components/tools/charts/MortgageAmortizationChart";
 
 interface MortgageCalculatorProps {
   price: number;
@@ -51,9 +53,8 @@ function Slider({
 }
 
 /**
- * Calculadora de financiamiento estilo "Propiedad Editorial Black" (sección 05):
- * mensualidad protagonista a la izquierda, tres sliders a la derecha,
- * esquinas cuadradas y densidad compacta.
+ * Calculadora de financiamiento: mensualidad reactiva con NumberTicker,
+ * tres sliders de escenario y curva interactiva de amortización SVG.
  */
 export function MortgageCalculator({ price, currency }: MortgageCalculatorProps) {
   const [downPayment, setDownPayment] = useState(20);
@@ -70,10 +71,12 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
     return (loanAmount * r) / (1 - Math.pow(1 + r, -n));
   }, [loanAmount, rate, years]);
 
+  const safeCurrency: "MXN" | "USD" = currency === "USD" ? "USD" : "MXN";
+
   const fmt = (amount: number) =>
     new Intl.NumberFormat("es-MX", {
       style: "currency",
-      currency: currency === "USD" ? "USD" : "MXN",
+      currency: safeCurrency,
       maximumFractionDigits: 0,
     }).format(amount);
 
@@ -87,10 +90,15 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
             aria-live="polite"
             className="mt-2 font-display text-[clamp(2.4rem,5vw,3.6rem)] font-black leading-none tabular-nums gold-ink"
           >
-            {fmt(monthlyPayment)}
+            <NumberTicker
+              value={monthlyPayment}
+              format="currency"
+              currency={safeCurrency}
+              reactive
+            />
           </p>
           <div
-            className="mt-5 flex h-1.5 overflow-hidden bg-[#1E2329]"
+            className="mt-5 flex h-1.5 overflow-hidden bg-[#0B0E11]"
             role="img"
             aria-label={`Enganche ${downPayment} por ciento del precio`}
           >
@@ -146,6 +154,13 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
           </p>
         </div>
       </div>
+
+      <MortgageAmortizationChart
+        loanAmount={loanAmount}
+        years={years}
+        annualRate={rate}
+        currency={safeCurrency}
+      />
     </div>
   );
 }

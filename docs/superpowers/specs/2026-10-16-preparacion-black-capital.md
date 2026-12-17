@@ -1,6 +1,8 @@
 # Preparación de Black Capital para cambios verificables
 
-Fecha: 16 de octubre de 2026. Estado: implementación autorizada por la instrucción del usuario «Ejecuta el plan».
+Fecha: 16 de octubre de 2026. Estado: **ciclo completado (registro histórico)** — actualizado el 17 de diciembre de 2026.
+
+> **Nota de vigencia:** Las políticas operativas de este ciclo (pruebas aisladas en Docker, cero escrituras/migraciones productivas sin liberación controlada, validación estricta en `app_settings`) **siguen vigentes**. En cambio, la restricción temporal de "conservar lockfile y diseño existente" y las referencias a las antiguas landings de tres segmentos (`sub-brand-config.tsx`) corresponden únicamente al sprint del 16 de octubre de 2026 y fueron superadas por `626a8c1`, `9ad05ee`, `docs/content/matriz-contenido.md` y la especificación vigente `docs/SPECS.md`.
 
 ## Resultado esperado
 

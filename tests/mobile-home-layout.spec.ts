@@ -8,7 +8,7 @@ test("home manifesto and its four indicators fit mobile", async ({ page }) => {
   const section = page.locator("[data-section='home-methodology']");
   await section.scrollIntoViewIfNeeded();
   await expect(section.getByRole("heading", { level: 2 })).toHaveAccessibleName(
-    /Una propiedad bien vendida no es suerte/,
+    /Precio correcto, carpeta en orden y seguimiento real hasta la firma/,
   );
   const counters = section.locator("[data-method-counter]");
   await expect(counters).toHaveCount(4);
@@ -23,7 +23,7 @@ test("home manifesto and its four indicators fit mobile", async ({ page }) => {
   expect(positions[3].x).toBeGreaterThan(positions[2].x);
   expect(positions[2].y).toBeGreaterThan(positions[0].y);
   expect(await section.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
-  await expect(section.getByRole("link", { name: /Ver canales de atención directa/i })).toHaveAttribute(
+  await expect(section.getByRole("link", { name: /Atención directa/i })).toHaveAttribute(
     "href",
     "/contacto#equipo",
   );

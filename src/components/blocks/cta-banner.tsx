@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
+import { ArchitecturalTerrainLoader } from "@/components/visual/ArchitecturalTerrainLoader";
 
 interface CtaBannerProps {
   title: string;
@@ -12,9 +13,10 @@ interface CtaBannerProps {
   secondaryHref: string;
   secondaryLabel: string;
   secondaryExternal?: boolean;
+  architecturalBackdrop?: boolean;
 }
 
-/** Cierre ejecutivo sobrio, sin cejas ni halos decorativos. */
+/** Cierre ejecutivo sobrio con soporte opcional de terreno topográfico 3D progresivo. */
 export function CtaBanner({
   title,
   description,
@@ -23,9 +25,10 @@ export function CtaBanner({
   secondaryHref,
   secondaryLabel,
   secondaryExternal = true,
+  architecturalBackdrop = false,
 }: CtaBannerProps) {
   const secondaryClass =
-    "inline-flex min-h-[50px] items-center justify-center gap-2 rounded-lg border border-[#2B3139] px-6 text-[15px] font-medium text-[#EAECEF] transition-[border-color,color,transform] duration-200 ease-out hover:border-[#F0B90B] hover:text-[#F0B90B] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B]";
+    "inline-flex min-h-[50px] items-center justify-center gap-2 rounded-lg border border-[#2B3139] bg-[#14181E]/80 px-6 text-[15px] font-medium text-[#EAECEF] transition-[border-color,color,transform] duration-200 ease-out hover:border-[#F0B90B] hover:text-[#F0B90B] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B]";
 
   return (
     <section
@@ -34,6 +37,7 @@ export function CtaBanner({
     >
       <BlurFade>
         <div className="relative overflow-hidden rounded-xl border border-[#2B3139] bg-[#14181E] p-10 sm:p-14 lg:flex lg:items-center lg:justify-between lg:gap-12">
+          {architecturalBackdrop && <ArchitecturalTerrainLoader />}
           <BorderBeam size={160} duration={10} borderWidth={1.25} />
 
           <div className="relative z-10 max-w-2xl">

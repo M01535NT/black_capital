@@ -1,5 +1,7 @@
 # Alternativa Black 1 — diseño aprobado
 
+> **Estado: HISTÓRICO / SUPERADO (actualizado 2026-12-17).** Esta dirección fue reemplazada primero por `2026-10-09-alternativa-black-2.md` y después por el sistema visual vigente (`626a8c1`: IBM Plex Sans + paleta `#0B0E11`/`#1E2329`/`#F0B90B`), la consolidación de rutas (`9ad05ee`: `/black-*` y `/nosotros/*` → redirecciones 308) y la especificación activa `docs/SPECS.md`. Sus restricciones antiguas (como no editar `globals.css` ni fuentes, o conservar `/black-*` y `/nosotros`) ya no rigen.
+
 El usuario autorizó implementar la reorganización completa en una rama nueva. La rama es `Alternativa-Black-1`, porque Git no admite espacios. Se conservan negro y dorado, familias y estilos tipográficos y todas las propiedades de prueba. No se modifica información en Supabase ni se publica en producción.
 
 ## Arquitectura y recorridos

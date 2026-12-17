@@ -1,5 +1,7 @@
 # Alternativa Black 2 — dirección visual
 
+> **Estado: HISTÓRICO / PARCIALMENTE SUPERADO (actualizado 2026-12-17).** Se conservan sus principios de fotografía protagonista, uso de GSAP + Motion sin secuestrar el scroll nativo y soporte estricto de `prefers-reduced-motion`. Sin embargo, la tipografía y paleta cambiaron en `626a8c1` (IBM Plex Sans, `#0B0E11`/`#1E2329`/`#F0B90B`), las rutas `/black-*` y `/nosotros/*` se consolidaron en `9ad05ee`, y las escenas fijadas de segmentos (`data-segment-stage` / `.pin-spacer`) fueron retiradas. La especificación vigente de diseño, motion obligatorio (marquee, contadores, texto hero, GSAP ScrollTrigger) y visualizaciones (D3.js / Three.js) vive en `docs/SPECS.md`.
+
 El usuario rechazó la dirección anterior: demasiado texto, imágenes compactas, poca sofisticación y apariencia brutalista. Solicita otro intento con fotografía protagonista, GSAP y Motion, transiciones fluidas ligadas al scroll y una experiencia inspirada en sitios editoriales de Awwwards. Autoriza implementarlo. Conservamos identidad negra/dorada, familias tipográficas y datos de prueba. Rama separada para comparación: Alternativa-Black-2.
 
 ## Diseño

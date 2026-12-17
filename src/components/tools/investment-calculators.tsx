@@ -1,13 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowRightLeft, Percent, ReceiptText } from "lucide-react";
+import { NumberTicker } from "@/components/magicui/number-ticker";
+import { RoiProjectionChart } from "@/components/tools/charts/RoiProjectionChart";
+import { FlippingWaterfallChart } from "@/components/tools/charts/FlippingWaterfallChart";
+import { IsaiSensitivityChart } from "@/components/tools/charts/IsaiSensitivityChart";
 
 /**
  * Calculadoras funcionales de /herramientas.
- * Los ids #roi, #flipping e #isai son destinos de los links del menú
- * Herramientas del header — no renombrarlos sin actualizar constants.tsx.
- * Resultados orientativos; el disclaimer general vive en la página.
+ * Los ids #roi, #flipping e #isai son destinos directos del selector y enlaces
+ * heredados (/herramientas#roi, etc.). Resultados orientativos; el disclaimer
+ * general vive en la página.
  */
 
 const mxn = new Intl.NumberFormat("es-MX", {
@@ -63,7 +67,7 @@ function ResultRow({
   highlight = false,
 }: {
   label: string;
-  value: string;
+  value: ReactNode;
   highlight?: boolean;
 }) {
   return (
@@ -89,6 +93,7 @@ function ToolShell({
   title,
   description,
   children,
+  chart,
   assumptions,
 }: {
   assumptions: string;
@@ -97,7 +102,8 @@ function ToolShell({
   category: string;
   title: string;
   description: string;
-  children: React.ReactNode;
+  children: ReactNode;
+  chart?: ReactNode;
 }) {
   return (
     <article
@@ -115,7 +121,10 @@ function ToolShell({
         </span>
       </header>
       <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-2">{children}</div>
-      <p className="border-t border-[#2B3139] p-5 text-body-sm leading-relaxed text-white/45 sm:p-6">{assumptions}</p>
+      {chart}
+      <p className="border-t border-[#2B3139] p-5 text-body-sm leading-relaxed text-white/45 sm:p-6">
+        {assumptions}
+      </p>
     </article>
   );
 }
@@ -139,6 +148,13 @@ export function RoiCalculator() {
       title="Rendimiento de renta"
       assumptions="Supuestos: 12 meses de renta; rendimiento sin plusvalía, financiamiento ni impuestos personales. Incluye en los gastos los periodos sin inquilino y demás costos que correspondan."
       description="Retorno anual estimado de una propiedad en renta: bruto y neto de gastos."
+      chart={
+        <RoiProjectionChart
+          purchasePrice={p}
+          annualRent={annualRent}
+          annualExpenses={annualExpenses}
+        />
+      }
     >
       <div className="space-y-4">
         <p className="property-tag-type text-white/48">Datos · MXN</p>
@@ -155,7 +171,17 @@ export function RoiCalculator() {
         <p className="mb-3 property-tag-type text-white/48">Resultados estimados</p>
         <ResultRow label="Renta anual" value={mxn.format(annualRent)} />
         <ResultRow label="ROI bruto" value={pct(gross)} />
-        <ResultRow label="ROI neto / cap rate" value={pct(net)} highlight />
+        <ResultRow
+          label="ROI neto / cap rate"
+          value={
+            Number.isFinite(net) ? (
+              <NumberTicker value={net * 100} format="percent" decimalPlaces={1} reactive />
+            ) : (
+              "—"
+            )
+          }
+          highlight
+        />
       </div>
     </ToolShell>
   );
@@ -168,7 +194,9 @@ export function FlippingSimulator() {
   const [months, setMonths] = useState("8");
   const [sellCostPct, setSellCostPct] = useState("6");
 
-  const totalIn = parseAmount(buy) + parseAmount(rehab);
+  const buyN = parseAmount(buy);
+  const rehabN = parseAmount(rehab);
+  const totalIn = buyN + rehabN;
   const saleN = parseAmount(sale);
   const sellCosts = saleN * (parseAmount(sellCostPct) / 100);
   const profit = saleN - sellCosts - totalIn;
@@ -184,6 +212,15 @@ export function FlippingSimulator() {
       title="Compra y remodelación"
       assumptions="Supuestos: compra, remodelación y cierre según los importes capturados; costos de venta como porcentaje del precio de salida. El retorno anualizado es una proyección simple, sin reinversión. Agrega todos los gastos e impuestos aplicables antes de decidir."
       description="Utilidad estimada al comprar, remodelar y vender."
+      chart={
+        <FlippingWaterfallChart
+          buy={buyN}
+          rehab={rehabN}
+          sellCosts={sellCosts}
+          sale={saleN}
+          profit={profit}
+        />
+      }
     >
       <div className="space-y-4">
         <p className="property-tag-type text-white/48">Datos · MXN</p>
@@ -199,7 +236,11 @@ export function FlippingSimulator() {
         <p className="mb-3 property-tag-type text-white/48">Resultados estimados</p>
         <ResultRow label="Inversión total" value={mxn.format(totalIn)} />
         <ResultRow label="Costos de venta" value={mxn.format(sellCosts)} />
-        <ResultRow label="Utilidad estimada" value={mxn.format(profit)} highlight />
+        <ResultRow
+          label="Utilidad estimada"
+          value={<NumberTicker value={profit} format="currency" currency="MXN" reactive />}
+          highlight
+        />
         <ResultRow label="ROI del proyecto" value={pct(roi)} />
         <ResultRow label="ROI anualizado" value={pct(annualized)} />
       </div>
@@ -212,7 +253,8 @@ export function IsaiCalculator() {
   const [rate, setRate] = useState("2");
 
   const v = parseAmount(value);
-  const isai = v * (parseAmount(rate) / 100);
+  const rateN = parseAmount(rate);
+  const isai = v * (rateN / 100);
 
   return (
     <ToolShell
@@ -222,6 +264,7 @@ export function IsaiCalculator() {
       title="Impuestos · ISAI"
       assumptions="Supuestos: base capturada por tasa capturada. El 2% inicial es un ejemplo editable, no una tarifa vigente verificada. No incluye ISR, honorarios notariales ni otros gastos de cierre."
       description="Estimación inicial del impuesto de adquisición al comprar en Tijuana."
+      chart={<IsaiSensitivityChart value={v} currentRate={rateN} />}
     >
       <div className="space-y-4">
         <p className="property-tag-type text-white/48">Datos · MXN</p>
@@ -236,7 +279,11 @@ export function IsaiCalculator() {
       <div aria-live="polite">
         <p className="mb-3 property-tag-type text-white/48">Resultados estimados</p>
         <ResultRow label="Base gravable" value={mxn.format(v)} />
-        <ResultRow label="ISAI estimado" value={mxn.format(isai)} highlight />
+        <ResultRow
+          label="ISAI estimado"
+          value={<NumberTicker value={isai} format="currency" currency="MXN" reactive />}
+          highlight
+        />
       </div>
     </ToolShell>
   );

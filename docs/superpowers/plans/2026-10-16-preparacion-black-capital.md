@@ -1,5 +1,7 @@
 # Black Capital: preparación para cambios — Implementation Plan
 
+> **Estado: CICLO CERRADO / HISTÓRICO (actualizado 2026-12-17).** Sus entregables 1–6 quedaron verificados (ver sección "Ejecución cerrada" al final). Las guardas de entorno aislado y no-escritura en producción siguen vigentes; los archivos `src/lib/sub-brand-config.tsx` y `tests/subbrand-value-hover.spec.ts` mencionados aquí fueron retirados en la consolidación de rutas (`9ad05ee`). Para el plan activo de desarrollo, ver `docs/PLAN.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Establecer una base reproducible y un entorno de validación aislado antes de conectar contenido administrable y continuar el desarrollo de Black Capital.

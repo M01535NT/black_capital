@@ -26,6 +26,7 @@ const exploreLinks = [
   { name: "Comercial", href: "/inventario?uso=Comercial" },
   { name: "Industrial", href: "/inventario?uso=Industrial" },
   { name: "Para propietarios", href: "/propietarios" },
+  { name: "Herramientas", href: "/herramientas" },
   { name: "Contacto", href: "/contacto" },
 ];
 

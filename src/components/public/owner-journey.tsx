@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Check } from "lucide-react";
 import { FeatureGrid } from "@/components/blocks/feature-grid";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { ContactLeadForm } from "@/components/public/contact-lead-form";
+import { ScrollProgressRail } from "@/components/visual/ScrollProgressRail";
+import { ensureGsapRegistered, GSAP_EASE, MOTION_MEDIA } from "@/lib/gsap-register";
 
 const STEPS = [
   {
@@ -45,11 +47,46 @@ export function OwnerJourney() {
       ? "Poner en renta"
       : "Vender",
   );
+  const stepsContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const { gsap } = ensureGsapRegistered();
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      MOTION_MEDIA.allowMotion,
+      () => {
+        if (!stepsContainerRef.current) return;
+        const stepItems = stepsContainerRef.current.querySelectorAll<HTMLElement>("li");
+        if (stepItems.length === 0) return;
+
+        gsap.fromTo(
+          stepItems,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: GSAP_EASE.editorial,
+            scrollTrigger: {
+              trigger: stepsContainerRef.current,
+              start: "top 82%",
+              once: true,
+            },
+          },
+        );
+      },
+      stepsContainerRef,
+    );
+
+    return () => mm.revert();
+  }, []);
 
   return (
     <div className="relative w-full flex-1 overflow-x-clip bg-background pb-24 pt-24 sm:pt-28 lg:pt-32">
       <div className="mx-auto grid max-w-[90rem] items-start gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-16">
-        {/* Columna izquierda: propuesta + pasos abiertos + alcance */}
+        {/* Columna izquierda: propuesta + pasos con riel GSAP vertical + alcance */}
         <div className="space-y-12 lg:col-span-6">
           <BlurFade inView={false} duration={0.4}>
             <h1 className="text-display-1 text-balance text-[#EAECEF]">
@@ -86,7 +123,13 @@ export function OwnerJourney() {
             </div>
           </BlurFade>
 
-          <FeatureGrid items={STEPS} columns={2} headingAs="h2" ordered />
+          <div ref={stepsContainerRef} className="relative pl-5 sm:pl-6">
+            <ScrollProgressRail
+              orientation="vertical"
+              className="absolute bottom-2 left-0 top-1"
+            />
+            <FeatureGrid items={STEPS} columns={2} headingAs="h2" ordered />
+          </div>
 
           <BlurFade delay={0.1} className="border-t border-[#2B3139] pt-8">
             <h2 className="text-base font-semibold text-[#EAECEF]">Incluido según tu inmueble</h2>

@@ -2,9 +2,10 @@ import { getSiteSettings } from "@/lib/site-settings";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { HomeHero } from "@/components/home/HomeHero";
-import { getHomeMetrics } from "@/lib/home-metrics";
+import { getHomeMetrics, getCorridorCounts } from "@/lib/home-metrics";
 import { FeaturedInventory } from "@/components/home/FeaturedInventory";
 import { ToolsSection } from "@/components/home/ToolsSection";
+import { BajaCorridorsMap } from "@/components/home/BajaCorridorsMap";
 import { MethodologyStack } from "@/components/home/MethodologyStack";
 import { FaqSection } from "@/components/home/FaqSection";
 import { ClosingCTA } from "@/components/home/ClosingCTA";
@@ -45,13 +46,18 @@ const ORGANIZATION_SCHEMA = {
 };
 
 export default async function HomePage() {
-  const [settings, metrics] = await Promise.all([getSiteSettings(), getHomeMetrics()]);
+  const [settings, metrics, corridorCounts] = await Promise.all([
+    getSiteSettings(),
+    getHomeMetrics(),
+    getCorridorCounts(),
+  ]);
   return (
     // El <main> semántico vive en el layout público (#main-content); aquí un div evita <main> anidados.
     <div className="bg-background">
       <HomeHero imageUrl={settings.heroImageUrl} videoUrl={settings.heroVideoUrl} />
       <FeaturedInventory />
       <ToolsSection />
+      <BajaCorridorsMap counts={corridorCounts} />
       <MethodologyStack metrics={metrics} />
       <FaqSection />
       <ClosingCTA />

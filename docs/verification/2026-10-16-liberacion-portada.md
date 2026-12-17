@@ -1,6 +1,8 @@
 # Liberación de la portada — 16 de octubre de 2026
 
-## Cambios
+> **Nota histórica (actualizado 2026-12-17):** Registro de la liberación de octubre de 2026. Posteriormente, el encabezado, el footer y la tipografía migraron al sistema plano IBM Plex Sans (`626a8c1` y `9ad05ee`: logotipo a la izquierda en escritorio, sin tipografía condensada). El **marquee continuo**, las **animaciones del hero** y los **contadores animados** siguen siendo requisitos obligatorios de producto; tras su retiro accidental parcial en `8daa2b1`, su restauración y evolución con GSAP, D3.js y Three.js se planifican en `docs/PLAN.md`.
+
+## Cambios (octubre de 2026)
 
 - Encabezado negro con marca centrada en escritorio, navegación por categoría y menú de cuadrícula.
 - Menú y footer con tipografía condensada, acentos dorados y controles táctiles de al menos 44 px.
