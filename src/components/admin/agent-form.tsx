@@ -129,9 +129,9 @@ export function AgentForm({ initialData }: AgentFormProps) {
             <form onSubmit={form.handleSubmit(onSubmit, () => {
                 const firstError = document.querySelector('[aria-invalid="true"]');
                 if (firstError) firstError.scrollIntoView({ behavior: "smooth", block: "center" });
-            })} className="border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6" noValidate>
-                <div className="mb-6 border-b border-white/[0.06] pb-5">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-accent)]">
+            })} className="border border-[#2B3139] bg-[#1E2329] p-5 sm:p-6" noValidate>
+                <div className="mb-6 border-b border-[#2B3139] pb-5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--color-accent)]">
                         Datos del agente
                     </p>
                     <p className="mt-2 text-sm text-white/55">
@@ -147,7 +147,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
                             <FormItem className="md:col-span-2">
                                 <FormLabel>Nombre Completo *</FormLabel>
                                 <FormControl>
-                                    <Input className="border-white/[0.1] bg-background/70 text-white" placeholder="Ej. Juan Pérez López" {...field} />
+                                    <Input className="border-[#2B3139] bg-background/70 text-white" placeholder="Ej. Juan Pérez López" {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -161,7 +161,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
                             <FormItem>
                                 <FormLabel>Correo Electrónico *</FormLabel>
                                 <FormControl>
-                                    <Input className="border-white/[0.1] bg-background/70 text-white" type="email" placeholder="correo@ejemplo.com" {...field} />
+                                    <Input className="border-[#2B3139] bg-background/70 text-white" type="email" placeholder="correo@ejemplo.com" {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -179,7 +179,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
                                         <select
                                             value={field.value}
                                             onChange={field.onChange}
-                                            className="h-10 w-full border border-white/[0.12] bg-background/70 px-3 text-sm text-white"
+                                            className="h-10 w-full border border-[#2B3139] bg-background/70 px-3 text-sm text-white"
                                         >
                                             <option value="agent">Agente</option>
                                             <option value="admin">Administrador</option>
@@ -198,7 +198,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
                             <FormItem>
                                 <FormLabel>Teléfono</FormLabel>
                                 <FormControl>
-                                    <Input className="border-white/[0.1] bg-background/70 text-white" placeholder="+52 555 123 4567" {...field} />
+                                    <Input className="border-[#2B3139] bg-background/70 text-white" placeholder="+52 555 123 4567" {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -212,7 +212,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
                             <FormItem>
                                 <FormLabel>Cédula Profesional</FormLabel>
                                 <FormControl>
-                                    <Input className="border-white/[0.1] bg-background/70 text-white" placeholder="Ej. 12345678" {...field} />
+                                    <Input className="border-[#2B3139] bg-background/70 text-white" placeholder="Ej. 12345678" {...field} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -226,8 +226,8 @@ export function AgentForm({ initialData }: AgentFormProps) {
                             <FormItem className="md:col-span-2">
                                 <FormLabel>Foto de perfil</FormLabel>
                                 <FormControl>
-                                    <div className="flex flex-col gap-4 border border-white/[0.08] bg-background/45 p-4 sm:flex-row sm:items-center">
-                                        <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden border border-white/[0.12] bg-white/[0.03]">
+                                    <div className="flex flex-col gap-4 border border-[#2B3139] bg-background/45 p-4 sm:flex-row sm:items-center">
+                                        <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden border border-[#2B3139] bg-[#1E2329]">
                                             {field.value ? (
                                                 // eslint-disable-next-line @next/next/no-img-element
                                                 <img
@@ -259,7 +259,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
                                                     variant="outline"
                                                     disabled={isUploadingPhoto}
                                                     onClick={() => photoInputRef.current?.click()}
-                                                    className="rounded-full border-white/15 bg-white/[0.03] text-white hover:bg-white/[0.08]"
+                                                    className="rounded-full border-[#2B3139] bg-[#1E2329] text-white hover:bg-[#1E2329]"
                                                 >
                                                     {isUploadingPhoto ? (
                                                         <>
@@ -278,7 +278,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
                                                         type="button"
                                                         variant="ghost"
                                                         onClick={() => form.setValue("photo_url", "", { shouldDirty: true, shouldValidate: true })}
-                                                        className="rounded-full text-white/60 hover:bg-white/[0.06] hover:text-white"
+                                                        className="rounded-full text-white/60 hover:bg-[#1E2329] hover:text-white"
                                                     >
                                                         <X className="mr-2 h-4 w-4" />
                                                         Quitar foto
@@ -302,7 +302,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
                                     <Checkbox
                                         checked={field.value}
                                         onCheckedChange={field.onChange}
-                                        className="border-white/20 data-[state=checked]:bg-[var(--color-accent)] data-[state=checked]:text-black"
+                                        className="border-[#2B3139] data-[state=checked]:bg-[var(--color-accent)] data-[state=checked]:text-black"
                                     />
                                 </FormControl>
                                 <FormLabel className="cursor-pointer font-medium">Agente activo</FormLabel>
@@ -321,7 +321,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
                             <FormControl>
                                 <Textarea
                                     placeholder="Breve descripción del agente..."
-                                    className="h-24 border-white/[0.1] bg-background/70 text-white"
+                                    className="h-24 border-[#2B3139] bg-background/70 text-white"
                                     {...field}
                                 />
                             </FormControl>
@@ -331,11 +331,11 @@ export function AgentForm({ initialData }: AgentFormProps) {
                 />
                 </div>
 
-                <div className="mt-6 flex gap-4 border-t border-white/[0.06] pt-5">
+                <div className="mt-6 flex gap-4 border-t border-[#2B3139] pt-5">
                     <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className="brushed-gold rounded-full px-6 font-bold"
+                        className="brushed-gold rounded-lg px-6 font-bold"
                     >
                         {isSubmitting ? (
                             <>

@@ -47,11 +47,11 @@ export function AccountPreferencesForm({ profileId }: { profileId: string }) {
           <select
             value={preferences.startPage}
             onChange={(event) => setPreferences((current) => ({ ...current, startPage: event.target.value }))}
-            className="h-10 w-full border border-white/[0.12] bg-[#0b0b0b] px-3 text-body-sm text-white"
+            className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-body-sm text-white"
           >
-            <option className="bg-[#0b0b0b] text-white" value="/admin">Dashboard</option>
-            <option className="bg-[#0b0b0b] text-white" value="/admin/leads">Leads</option>
-            <option className="bg-[#0b0b0b] text-white" value="/admin/properties">Inventario</option>
+            <option className="bg-[#0B0E11] text-white" value="/admin">Dashboard</option>
+            <option className="bg-[#0B0E11] text-white" value="/admin/leads">Leads</option>
+            <option className="bg-[#0B0E11] text-white" value="/admin/properties">Inventario</option>
           </select>
         </label>
 
@@ -60,10 +60,10 @@ export function AccountPreferencesForm({ profileId }: { profileId: string }) {
           <select
             value={preferences.leadsView}
             onChange={(event) => setPreferences((current) => ({ ...current, leadsView: event.target.value }))}
-            className="h-10 w-full border border-white/[0.12] bg-[#0b0b0b] px-3 text-body-sm text-white"
+            className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-body-sm text-white"
           >
-            <option className="bg-[#0b0b0b] text-white" value="pipeline">Pipeline</option>
-            <option className="bg-[#0b0b0b] text-white" value="table">Tabla</option>
+            <option className="bg-[#0B0E11] text-white" value="pipeline">Pipeline</option>
+            <option className="bg-[#0B0E11] text-white" value="table">Tabla</option>
           </select>
         </label>
       </div>
@@ -85,8 +85,8 @@ export function AccountPreferencesForm({ profileId }: { profileId: string }) {
 
       {message && <p className={adminNoticeClass}>{message}</p>}
 
-      <div className="flex justify-end border-t border-white/[0.06] pt-5">
-        <Button type="button" onClick={save} className="brushed-gold rounded-full px-6 font-bold">
+      <div className="flex justify-end border-t border-[#2B3139] pt-5">
+        <Button type="button" onClick={save} className="brushed-gold rounded-lg px-6 font-bold">
           <Save className="mr-2 h-4 w-4" />
           Guardar preferencias
         </Button>
@@ -110,7 +110,7 @@ function PreferenceToggle({
     <button
       type="button"
       onClick={() => onChange(!enabled)}
-      className="flex items-center justify-between border border-white/[0.08] bg-white/[0.025] px-4 py-3 text-left transition-colors hover:border-[var(--color-accent)]/25"
+      className="flex items-center justify-between border border-[#2B3139] bg-[#1E2329] px-4 py-3 text-left transition-colors hover:border-[var(--color-accent)]/25"
     >
       <span className="flex items-center gap-3 text-body-sm text-white/70">
         <span className="text-[var(--color-accent)]">{icon}</span>

@@ -73,8 +73,8 @@ export function AccountPasswordForm() {
       {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-body-sm text-red-400">{error}</p>}
       {message && <p className={adminNoticeClass}>{message}</p>}
 
-      <div className="flex justify-end border-t border-white/[0.06] pt-5">
-        <Button disabled={saving || !password || !confirmPassword} className="brushed-gold rounded-full px-6 font-bold">
+      <div className="flex justify-end border-t border-[#2B3139] pt-5">
+        <Button disabled={saving || !password || !confirmPassword} className="brushed-gold rounded-lg px-6 font-bold">
           {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <LockKeyhole className="mr-2 h-4 w-4" />}
           Actualizar contraseña
         </Button>
@@ -103,7 +103,7 @@ function PasswordInput({
         onChange={(event) => onChange(event.target.value)}
         autoComplete="new-password"
         placeholder="Mínimo 8 caracteres"
-        className="border-white/[0.1] bg-background/70 text-white"
+        className="border-[#2B3139] bg-background/70 text-white"
       />
     </label>
   );

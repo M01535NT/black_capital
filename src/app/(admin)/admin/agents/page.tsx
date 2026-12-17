@@ -131,16 +131,16 @@ export default async function AgentsPage() {
                                     )}
                                 </div>
                                 <div className="grid grid-cols-2 gap-2 mb-4">
-                                    <div className="border border-white/[0.06] bg-white/[0.025] p-2 text-center">
+                                    <div className="border border-[#2B3139] bg-[#1E2329] p-2 text-center">
                                         <p className="text-lg font-bold text-[var(--color-accent)]">{propsCount}</p>
                                         <p className="text-caption font-display uppercase tracking-wider text-white/45">Propiedades</p>
                                     </div>
-                                    <div className="border border-white/[0.06] bg-white/[0.025] p-2 text-center">
+                                    <div className="border border-[#2B3139] bg-[#1E2329] p-2 text-center">
                                         <p className="text-lg font-bold text-[var(--color-accent)]">{wonCount}</p>
                                         <p className="text-caption font-display uppercase tracking-wider text-white/45">Cierres</p>
                                     </div>
                                 </div>
-                                <div className="mt-auto flex items-center justify-between border-t border-white/[0.06] pt-3">
+                                <div className="mt-auto flex items-center justify-between border-t border-[#2B3139] pt-3">
                                     <div className="flex items-center gap-2">
                                         <span className={`h-2 w-2 ${agent.is_active ? "bg-[var(--color-accent)]" : "bg-white/20"}`} />
                                         <span className="text-xs text-white/45">{agent.is_active ? "Activo" : "Inactivo"}</span>

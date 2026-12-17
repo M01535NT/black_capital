@@ -17,7 +17,7 @@ export default async function PublicLayout({
             <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--color-accent)] focus:text-black focus:rounded-lg focus:font-semibold">
                 Saltar al contenido principal
             </a>
-            {readOnly && <div role="status" className="fixed bottom-3 right-3 z-[60] max-w-xs border border-white/20 bg-black/90 p-3 text-sm text-white">Vista previa de revisión. Los envíos y el acceso administrativo están desactivados.</div>}
+            {readOnly && <div role="status" className="fixed bottom-3 right-3 z-[60] max-w-xs border border-[#2B3139] bg-black/90 p-3 text-sm text-white">Vista previa de revisión. Los envíos y el acceso administrativo están desactivados.</div>}
             <ScrollProgress />
             <div className="flex flex-col min-h-screen">
                 <Header />

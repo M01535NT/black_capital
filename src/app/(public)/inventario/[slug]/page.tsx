@@ -265,7 +265,7 @@ export default async function PropertyDetailPage({
             {/* overflow-x-clip (no hidden): hidden crea un scroll container y rompe el sticky */}
             <div className="min-h-screen w-full overflow-x-clip bg-background">
                 {/* Encabezado compacto: volver + título + badges + precio */}
-                <header className="border-b border-white/[0.06] pt-20 lg:pt-24">
+                <header className="border-b border-[#2B3139] pt-20 lg:pt-24">
                     <div className="mx-auto max-w-[90rem] px-6 pb-6 sm:px-10 lg:px-16">
                         <div className="mb-5 flex items-center justify-between gap-4">
                             <Link
@@ -331,7 +331,7 @@ export default async function PropertyDetailPage({
 
                     {/* Contenido */}
                     <main className="min-w-0 space-y-12 py-8 md:space-y-14 lg:col-start-1 lg:row-start-2 lg:py-10">
-                        <nav aria-label="Secciones de la propiedad" className="flex flex-wrap gap-x-5 gap-y-3 border-y border-white/[0.1] py-4">
+                        <nav aria-label="Secciones de la propiedad" className="flex flex-wrap gap-x-5 gap-y-3 border-y border-[#2B3139] py-4">
                             {contentSections.map(section => <a key={section.id} href={`#${section.id}`} className="property-tag-type text-white/60 transition-colors hover:text-[var(--color-accent)]">{section.label}</a>)}
                         </nav>
                         <section id="propiedad" className="scroll-mt-24">
@@ -363,7 +363,7 @@ export default async function PropertyDetailPage({
                             <ChapterLabel number={num("condiciones")} title="Condiciones de operación" />
                             <dl className="grid grid-cols-1 gap-x-12 sm:grid-cols-2">
                                 {[["Operación", property.business_type], ["Precio", formatPrice(property.price, property.currency)], ["Moneda", property.currency], ["Disponibilidad", STATUS_LABELS[property.status] || property.status]].map(([label, value]) => (
-                                    <div key={label} className="flex items-baseline justify-between gap-6 border-t border-white/[0.1] py-3">
+                                    <div key={label} className="flex items-baseline justify-between gap-6 border-t border-[#2B3139] py-3">
                                         <dt className="text-body-sm text-white/50">{label}</dt>
                                         <dd className="text-right text-body-sm font-semibold text-white">{value}</dd>
                                     </div>
@@ -398,7 +398,7 @@ export default async function PropertyDetailPage({
                             <section id="documentos" className="scroll-mt-24">
                                 <ChapterLabel number={num("documentos")} title="Documentos" />
                                 <FadeIn direction="up">
-                                    <div className="border border-white/[0.08] bg-white/[0.02] p-5">
+                                    <div className="border border-[#2B3139] bg-[#1E2329] p-5">
                                         <div className="space-y-2">
                                             {documents.map((doc) => (
                                                 <DocumentCard
@@ -420,7 +420,7 @@ export default async function PropertyDetailPage({
                                 <FadeIn direction="up">
                                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                                         {extraAgents.map((agent) => (
-                                            <div key={agent.id} className="border border-white/[0.08] bg-white/[0.02] p-5">
+                                            <div key={agent.id} className="border border-[#2B3139] bg-[#1E2329] p-5">
                                                 <AgentCard agent={agent} />
                                             </div>
                                         ))}
@@ -445,7 +445,7 @@ export default async function PropertyDetailPage({
                 {similar.length > 0 && (
                     <div className="mx-auto max-w-[90rem] px-4 pb-12 sm:px-10 lg:px-16">
                         <FadeIn direction="up">
-                            <section className="space-y-6 border-t border-white/[0.06] pt-10">
+                            <section className="space-y-6 border-t border-[#2B3139] pt-10">
                                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                                     <div className="flex items-center gap-3">
                                         <span className="h-px w-10 bg-[var(--color-accent)]/60" aria-hidden="true" />

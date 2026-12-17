@@ -73,18 +73,18 @@ const PLACEHOLDER_PROPERTIES: PropertyCardData[] = [
 function InventorySkeleton() {
     return (
         <div className="mx-auto max-w-[90rem] px-6 pb-16 pt-8 sm:px-10 lg:px-16">
-            <div className="mb-8 h-12 w-full animate-pulse border border-white/[0.06] bg-white/[0.02]" />
+            <div className="mb-8 h-12 w-full animate-pulse border border-[#2B3139] bg-[#1E2329]" />
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
                 {[...Array(6)].map((_, i) => (
-                    <div key={i} className="animate-pulse border border-white/[0.06] bg-white/[0.02]">
-                        <div className="aspect-[4/3] bg-white/[0.02]" />
+                    <div key={i} className="animate-pulse border border-[#2B3139] bg-[#1E2329]">
+                        <div className="aspect-[4/3] bg-[#1E2329]" />
                         <div className="space-y-3 p-5">
-                            <div className="h-3 w-1/3 rounded-sm bg-white/[0.04]" />
-                            <div className="h-5 w-3/4 rounded-sm bg-white/[0.04]" />
-                            <div className="h-3 w-1/2 rounded-sm bg-white/[0.04]" />
-                            <div className="flex justify-between border-t border-white/[0.06] pt-4">
-                                <div className="h-5 w-24 rounded-sm bg-white/[0.04]" />
-                                <div className="h-4 w-16 rounded-sm bg-white/[0.04]" />
+                            <div className="h-3 w-1/3 rounded-sm bg-[#1E2329]" />
+                            <div className="h-5 w-3/4 rounded-sm bg-[#1E2329]" />
+                            <div className="h-3 w-1/2 rounded-sm bg-[#1E2329]" />
+                            <div className="flex justify-between border-t border-[#2B3139] pt-4">
+                                <div className="h-5 w-24 rounded-sm bg-[#1E2329]" />
+                                <div className="h-4 w-16 rounded-sm bg-[#1E2329]" />
                             </div>
                         </div>
                     </div>
@@ -136,7 +136,7 @@ export default function InventoryPage() {
                     </div>
                     <Link href="#catalogo" className="group inline-flex w-fit items-center gap-4 property-tag-type text-white">
                         Explorar propiedades
-                        <span className="flex size-12 items-center justify-center rounded-full border border-white/45 transition-colors group-hover:bg-white/15">
+                        <span className="flex size-12 items-center justify-center rounded-full border border-white/45 transition-colors group-hover:bg-[#2B3139]">
                             <ArrowDown className="size-4" aria-hidden="true" />
                         </span>
                     </Link>

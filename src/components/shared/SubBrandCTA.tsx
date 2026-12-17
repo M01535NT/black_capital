@@ -67,8 +67,8 @@ export async function SubBrandCTA({ config }: { config: SubBrandCTAConfig }) {
                     <h2 className="text-display-2 text-balance text-white">{config.title}<span className="block text-[var(--color-accent)]">{config.titleHighlight}</span></h2>
                     <p className="mt-5 max-w-md text-body text-white/75">{config.description}</p>
                     <div className="mt-8 flex flex-wrap items-center gap-4">
-                        <Link href={contactHref} className="group inline-flex min-h-12 items-center gap-5 rounded-full bg-white px-6 py-3 text-body-sm font-medium text-black transition-colors hover:bg-[var(--color-accent)]">Hablemos<ArrowUpRight className="size-4 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" /></Link>
-                        <Link href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/45 px-5 text-body-sm text-white transition-colors hover:bg-white/15"><MessageCircle className="size-4" aria-hidden="true" />WhatsApp</Link>
+                        <Link href={contactHref} className="group inline-flex min-h-12 items-center gap-5 rounded-lg bg-[#F0B90B] px-6 py-3 text-[15px] font-semibold text-[#1E2329] transition-colors hover:bg-[#FCD535]">Hablemos<ArrowUpRight className="size-4 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" /></Link>
+                        <Link href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/45 px-5 text-body-sm text-white transition-colors hover:bg-[#2B3139]"><MessageCircle className="size-4" aria-hidden="true" />WhatsApp</Link>
                     </div>
                     {config.indicator && <p className="mt-7 flex items-center gap-2 footer-legal-type text-white/65"><span className="size-1.5 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />{config.indicator}</p>}
                 </ScrollReveal>

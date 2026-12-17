@@ -60,7 +60,7 @@ export function AccountProfileForm({ initialData }: AccountProfileFormProps) {
           <Input
             value={form.full_name}
             onChange={(event) => setForm((current) => ({ ...current, full_name: event.target.value }))}
-            className="border-white/[0.1] bg-background/70 text-white"
+            className="border-[#2B3139] bg-background/70 text-white"
           />
         </label>
         <label className="block space-y-2">
@@ -69,7 +69,7 @@ export function AccountProfileForm({ initialData }: AccountProfileFormProps) {
             value={form.phone}
             onChange={(event) => setForm((current) => ({ ...current, phone: event.target.value }))}
             placeholder="+52 664 000 0000"
-            className="border-white/[0.1] bg-background/70 text-white"
+            className="border-[#2B3139] bg-background/70 text-white"
           />
         </label>
         <label className="block space-y-2">
@@ -77,7 +77,7 @@ export function AccountProfileForm({ initialData }: AccountProfileFormProps) {
           <Input
             value={form.license_number}
             onChange={(event) => setForm((current) => ({ ...current, license_number: event.target.value }))}
-            className="border-white/[0.1] bg-background/70 text-white"
+            className="border-[#2B3139] bg-background/70 text-white"
           />
         </label>
         <label className="block space-y-2 sm:col-span-2">
@@ -86,7 +86,7 @@ export function AccountProfileForm({ initialData }: AccountProfileFormProps) {
             value={form.photo_url}
             onChange={(event) => setForm((current) => ({ ...current, photo_url: event.target.value }))}
             placeholder="https://..."
-            className="border-white/[0.1] bg-background/70 text-white"
+            className="border-[#2B3139] bg-background/70 text-white"
           />
         </label>
         <label className="block space-y-2 sm:col-span-2">
@@ -95,7 +95,7 @@ export function AccountProfileForm({ initialData }: AccountProfileFormProps) {
             value={form.bio}
             onChange={(event) => setForm((current) => ({ ...current, bio: event.target.value }))}
             placeholder="Trayectoria, enfoque comercial y experiencia relevante."
-            className="min-h-28 border-white/[0.1] bg-background/70 text-white"
+            className="min-h-28 border-[#2B3139] bg-background/70 text-white"
           />
         </label>
       </div>
@@ -103,8 +103,8 @@ export function AccountProfileForm({ initialData }: AccountProfileFormProps) {
       {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-body-sm text-red-400">{error}</p>}
       {message && <p className={adminNoticeClass}>{message}</p>}
 
-      <div className="flex justify-end border-t border-white/[0.06] pt-5">
-        <Button disabled={saving} className="brushed-gold rounded-full px-6 font-bold">
+      <div className="flex justify-end border-t border-[#2B3139] pt-5">
+        <Button disabled={saving} className="brushed-gold rounded-lg px-6 font-bold">
           {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
           Guardar perfil
         </Button>

@@ -104,7 +104,7 @@ export function SettingsForm() {
             />
 
             {/* Hero */}
-            <Card className="rounded-none border-white/[0.08] bg-white/[0.025]">
+            <Card className="rounded-none border-[#2B3139] bg-[#1E2329]">
                 <CardHeader className="flex flex-row items-center gap-3">
                     <ImageIcon className="w-5 h-5 text-[var(--color-accent)]" />
                     <CardTitle>Hero Homepage</CardTitle>
@@ -130,7 +130,7 @@ export function SettingsForm() {
             </Card>
 
             {/* Brand Pages */}
-            <Card className="rounded-none border-white/[0.08] bg-white/[0.025]">
+            <Card className="rounded-none border-[#2B3139] bg-[#1E2329]">
                 <CardHeader className="flex flex-row items-center gap-3">
                     <Type className="w-5 h-5 text-[var(--color-accent)]" />
                     <CardTitle>Títulos de Marcas</CardTitle>
@@ -141,7 +141,7 @@ export function SettingsForm() {
                         { keyTitle: "businessHeroTitle", keySubtitle: "businessHeroSubtitle", label: "Black Business" },
                         { keyTitle: "industrialHeroTitle", keySubtitle: "industrialHeroSubtitle", label: "Black Industrial" },
                     ] satisfies Array<{ keyTitle: keyof AppSettings; keySubtitle: keyof AppSettings; label: string }>).map((brand) => (
-                        <div key={brand.label} className="space-y-3 border border-white/[0.08] bg-background/70 p-4">
+                        <div key={brand.label} className="space-y-3 border border-[#2B3139] bg-background/70 p-4">
                             <p className="text-caption text-[var(--color-accent)]">{brand.label}</p>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
@@ -165,7 +165,7 @@ export function SettingsForm() {
             </Card>
 
             {/* Contact */}
-            <Card className="rounded-none border-white/[0.08] bg-white/[0.025]">
+            <Card className="rounded-none border-[#2B3139] bg-[#1E2329]">
                 <CardHeader className="flex flex-row items-center gap-3">
                     <Phone className="w-5 h-5 text-[var(--color-accent)]" />
                     <CardTitle>Información de Contacto</CardTitle>
@@ -205,7 +205,7 @@ export function SettingsForm() {
             </Card>
 
             {/* WhatsApp */}
-            <Card className="rounded-none border-white/[0.08] bg-white/[0.025]">
+            <Card className="rounded-none border-[#2B3139] bg-[#1E2329]">
                 <CardHeader className="flex flex-row items-center gap-3">
                     <MessageCircle className="w-5 h-5 text-[var(--color-accent)]" />
                     <CardTitle>Plantilla WhatsApp</CardTitle>
@@ -227,7 +227,7 @@ export function SettingsForm() {
                 <Button
                     onClick={handleSave}
                     disabled={saving}
-                    className="brushed-gold rounded-full font-bold"
+                    className="brushed-gold rounded-lg font-bold"
                 >
                     {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
                     Guardar Configuración

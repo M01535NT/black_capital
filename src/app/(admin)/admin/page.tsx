@@ -134,7 +134,7 @@ export default async function AdminDashboard() {
                     <Link
                         key={action.href}
                         href={action.href}
-                        className="group flex min-h-16 items-center justify-between border border-white/[0.08] bg-white/[0.025] px-4 transition-colors hover:border-[var(--color-accent)]/30"
+                        className="group flex min-h-16 items-center justify-between border border-[#2B3139] bg-[#1E2329] px-4 transition-colors hover:border-[var(--color-accent)]/30"
                     >
                         <span className="text-body-sm font-semibold text-white/78 group-hover:text-white flex items-center gap-3">
                             <action.icon className="h-4 w-4 text-[var(--color-accent)]" />
@@ -160,7 +160,7 @@ export default async function AdminDashboard() {
                         <span className="text-caption text-white/55">{stage.label}</span>
                         <span className="text-white">{stage.count}</span>
                     </div>
-                                    <div className="h-2 w-full overflow-hidden bg-white/[0.045]">
+                                    <div className="h-2 w-full overflow-hidden bg-[#1E2329]">
                                         <div className={`h-full ${stage.color}`} style={{ width: `${pct}%` }} />
                                     </div>
                                 </div>
@@ -174,7 +174,7 @@ export default async function AdminDashboard() {
                         <div className="space-y-2">
                             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
                             {recentLeads.map((lead: any) => (
-                                <Link key={lead.id} href={`/admin/leads/${lead.id}`} className="flex items-center gap-3 border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:border-[var(--color-accent)]/25">
+                                <Link key={lead.id} href={`/admin/leads/${lead.id}`} className="flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25">
                                     <div className="text-display-4 flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--color-accent)]/10">
                                         {(lead.full_name || "?").charAt(0).toUpperCase()}
                                     </div>
@@ -182,7 +182,7 @@ export default async function AdminDashboard() {
                                         <p className="text-body-sm font-medium truncate text-white">{lead.full_name}</p>
                                         <p className="truncate text-body-sm text-white/45">{sourceLabels[lead.source] || lead.source}</p>
                                     </div>
-                                    <Badge className="border border-white/[0.08] bg-white/[0.03] text-[10px] text-white/60">
+                                    <Badge className="border border-[#2B3139] bg-[#1E2329] text-[10px] text-white/60">
                                         {statusLabels[lead.status] || lead.status}
                                     </Badge>
                                 </Link>
@@ -200,8 +200,8 @@ export default async function AdminDashboard() {
                             {recentProperties.map((property: any) => {
                                 const fallbackImage = getPropertyPlaceholderImage(property.property_use);
                                 return (
-                                    <Link key={property.id} href={`/admin/properties/${property.id}/edit`} className="flex items-center gap-3 border border-white/[0.06] bg-white/[0.02] p-3 transition-colors hover:border-[var(--color-accent)]/25">
-                                        <div className="relative h-11 w-11 shrink-0 overflow-hidden bg-white/[0.04]">
+                                    <Link key={property.id} href={`/admin/properties/${property.id}/edit`} className="flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25">
+                                        <div className="relative h-11 w-11 shrink-0 overflow-hidden bg-[#1E2329]">
                                             <Image
                                                 src={property.cover_image || fallbackImage.src}
                                                 alt={property.cover_image ? property.title : fallbackImage.alt}

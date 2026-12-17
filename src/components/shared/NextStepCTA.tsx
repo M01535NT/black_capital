@@ -13,7 +13,7 @@ export function NextStepCTA({
     description?: string;
 }) {
     return (
-        <section className="relative border-t border-white/[0.06] bg-white/[0.02]">
+        <section className="relative border-t border-[#2B3139] bg-[#1E2329]">
             <div
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-accent)]/35 to-transparent"
@@ -29,7 +29,7 @@ export function NextStepCTA({
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
                         <Link
                             href="/contacto"
-                            className="brushed-gold premium-cta inline-flex min-h-[50px] items-center justify-center gap-2 rounded-none"
+                            className="brushed-gold premium-cta inline-flex min-h-[50px] items-center justify-center gap-2 rounded-lg"
                         >
                             Hablar con un asesor
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -90,7 +90,7 @@ function StatusCell({ lead, onChange }: { lead: Lead; onChange: (id: string, sta
             {open && (
                 <>
                     <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-                    <div className="absolute left-0 top-full z-20 mt-1 min-w-[150px] overflow-hidden border border-white/[0.08] bg-[#0b0b0b] py-1 shadow-2xl">
+                    <div className="absolute left-0 top-full z-20 mt-1 min-w-[150px] overflow-hidden border border-[#2B3139] bg-[#0B0E11] py-1 shadow-2xl">
                         {STATUS_OPTIONS.map((opt) => (
                             <button
                                 key={opt.value}
@@ -102,7 +102,7 @@ function StatusCell({ lead, onChange }: { lead: Lead; onChange: (id: string, sta
                                     "w-full text-left px-3 py-2 text-body-sm transition-colors flex items-center gap-2",
                                     opt.value === lead.status
                                         ? "bg-[var(--color-accent)]/10 font-medium text-[var(--color-accent)]"
-                                        : "text-white/70 hover:bg-white/[0.04]"
+                                        : "text-white/70 hover:bg-[#1E2329]"
                                 )}
                             >
                                 <span className={cn("h-2 w-2", opt.dot)} />
@@ -129,7 +129,7 @@ function AgentCell({ lead, agents, onChange }: { lead: Lead; agents: Agent[]; on
                     "flex items-center gap-1.5 border px-2 py-1 text-body-sm font-medium transition-all",
                     assigned
                         ? "bg-[var(--color-accent)]/10 text-[var(--color-accent)] border-[var(--color-accent)]/20"
-                        : "bg-white/[0.03] text-white/50 border-white/[0.08]"
+                        : "bg-[#1E2329] text-white/50 border-[#2B3139]"
                 )}
             >
                 {assigned ? assigned.full_name.split(" ")[0] : "Sin asignar"}
@@ -138,7 +138,7 @@ function AgentCell({ lead, agents, onChange }: { lead: Lead; agents: Agent[]; on
             {open && (
                 <>
                     <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-                    <div className="absolute left-0 top-full z-20 mt-1 min-w-[170px] overflow-hidden border border-white/[0.08] bg-[#0b0b0b] py-1 shadow-2xl">
+                    <div className="absolute left-0 top-full z-20 mt-1 min-w-[170px] overflow-hidden border border-[#2B3139] bg-[#0B0E11] py-1 shadow-2xl">
                         <button
                             onClick={() => {
                                 onChange(lead.id, null);
@@ -146,12 +146,12 @@ function AgentCell({ lead, agents, onChange }: { lead: Lead; agents: Agent[]; on
                             }}
                             className={cn(
                                 "w-full text-left px-3 py-2 text-body-sm transition-colors",
-                                !assigned ? "font-medium text-[var(--color-accent)]" : "text-white/70 hover:bg-white/[0.04]"
+                                !assigned ? "font-medium text-[var(--color-accent)]" : "text-white/70 hover:bg-[#1E2329]"
                             )}
                         >
                             Sin asignar
                         </button>
-                        <div className="border-t border-white/[0.06]" />
+                        <div className="border-t border-[#2B3139]" />
                         {agents.map((agent) => (
                             <button
                                 key={agent.id}
@@ -163,7 +163,7 @@ function AgentCell({ lead, agents, onChange }: { lead: Lead; agents: Agent[]; on
                                     "w-full text-left px-3 py-2 text-body-sm transition-colors flex items-center gap-2",
                                     agent.id === lead.assigned_agent_id
                                         ? "bg-[var(--color-accent)]/10 font-medium text-[var(--color-accent)]"
-                                        : "text-white/70 hover:bg-white/[0.04]"
+                                        : "text-white/70 hover:bg-[#1E2329]"
                                 )}
                             >
                                 <span className="h-2 w-2 bg-[var(--color-accent)]" />
@@ -471,7 +471,7 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                     description="Administra contactos, estado de seguimiento y asignación de asesores."
                 />
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex border border-white/[0.08] bg-white/[0.025] p-1">
+                    <div className="flex border border-[#2B3139] bg-[#1E2329] p-1">
                         <button
                             type="button"
                             onClick={() => setViewMode("kanban")}
@@ -489,7 +489,7 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                             Tabla
                         </button>
                     </div>
-                    <Button onClick={() => setOpen(true)} className="brushed-gold shrink-0 rounded-full px-6 text-body-sm font-semibold">
+                    <Button onClick={() => setOpen(true)} className="brushed-gold shrink-0 rounded-lg px-6 text-body-sm font-semibold">
                         <PlusCircle className="mr-2 h-4 w-4" />
                         Registrar lead
                     </Button>
@@ -579,8 +579,8 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
             {/* Modal */}
             {open && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-                    <div className="w-full max-w-md border border-white/[0.08] bg-[#0b0b0b] shadow-2xl">
-                        <div className="flex items-center justify-between border-b border-white/[0.08] p-4">
+                    <div className="w-full max-w-md border border-[#2B3139] bg-[#0B0E11] shadow-2xl">
+                        <div className="flex items-center justify-between border-b border-[#2B3139] p-4">
                             <h3 className="text-caption">Registrar lead</h3>
                             <button onClick={() => setOpen(false)} className="p-1 text-white/50 hover:text-white">
                                 <X className="w-5 h-5" />
@@ -618,15 +618,15 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                                 <select
                                     value={form.source}
                                     onChange={e => setForm(prev => ({ ...prev, source: e.target.value }))}
-                                    className="flex h-10 w-full border border-white/[0.12] bg-[#0b0b0b] px-3 py-2 text-body-sm text-white ring-offset-background focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40"
+                                    className="flex h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 py-2 text-body-sm text-white ring-offset-background focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40"
                                 >
-                                    <option className="bg-[#0b0b0b] text-white" value="organic">Orgánico</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="campaign">Campaña</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="referral">Referido</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="other">Otro</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="landing_luxury">Landing Luxury</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="landing_business">Landing Business</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="landing_industrial">Landing Industrial</option>
+                                    <option className="bg-[#0B0E11] text-white" value="organic">Orgánico</option>
+                                    <option className="bg-[#0B0E11] text-white" value="campaign">Campaña</option>
+                                    <option className="bg-[#0B0E11] text-white" value="referral">Referido</option>
+                                    <option className="bg-[#0B0E11] text-white" value="other">Otro</option>
+                                    <option className="bg-[#0B0E11] text-white" value="landing_luxury">Landing Luxury</option>
+                                    <option className="bg-[#0B0E11] text-white" value="landing_business">Landing Business</option>
+                                    <option className="bg-[#0B0E11] text-white" value="landing_industrial">Landing Industrial</option>
                                 </select>
                             </div>
                             <div>
@@ -634,13 +634,13 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                                 <select
                                     value={form.status}
                                     onChange={e => setForm(prev => ({ ...prev, status: e.target.value }))}
-                                    className="flex h-10 w-full border border-white/[0.12] bg-[#0b0b0b] px-3 py-2 text-body-sm text-white ring-offset-background focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40"
+                                    className="flex h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 py-2 text-body-sm text-white ring-offset-background focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40"
                                 >
-                                    <option className="bg-[#0b0b0b] text-white" value="new">Nuevo</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="contacted">Contactado</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="qualified">Calificado</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="won">Ganado</option>
-                                    <option className="bg-[#0b0b0b] text-white" value="lost">Perdido</option>
+                                    <option className="bg-[#0B0E11] text-white" value="new">Nuevo</option>
+                                    <option className="bg-[#0B0E11] text-white" value="contacted">Contactado</option>
+                                    <option className="bg-[#0B0E11] text-white" value="qualified">Calificado</option>
+                                    <option className="bg-[#0B0E11] text-white" value="won">Ganado</option>
+                                    <option className="bg-[#0B0E11] text-white" value="lost">Perdido</option>
                                 </select>
                             </div>
                             <div>
@@ -648,13 +648,13 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                                 <select
                                     value={form.assigned_agent_id || ""}
                                     onChange={e => setForm(prev => ({ ...prev, assigned_agent_id: e.target.value || undefined }))}
-                                    className="flex h-10 w-full border border-white/[0.12] bg-[#0b0b0b] px-3 py-2 text-body-sm text-white ring-offset-background focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40"
+                                    className="flex h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 py-2 text-body-sm text-white ring-offset-background focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40"
                                 >
-                                    <option className="bg-[#0b0b0b] text-white" value="">Sin asignar</option>
+                                    <option className="bg-[#0B0E11] text-white" value="">Sin asignar</option>
                                     {agents.map(agent => (
-                                        <option className="bg-[#0b0b0b] text-white" key={agent.id} value={agent.id}>{agent.full_name}</option>
+                                        <option className="bg-[#0B0E11] text-white" key={agent.id} value={agent.id}>{agent.full_name}</option>
                                     ))}
-                                    {agents.length === 0 && <option className="bg-[#0b0b0b] text-white" disabled>No hay agentes activos</option>}
+                                    {agents.length === 0 && <option className="bg-[#0B0E11] text-white" disabled>No hay agentes activos</option>}
                                 </select>
                             </div>
                             <div>
@@ -672,7 +672,7 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                             )}
 
                             <div className="flex gap-2 pt-2">
-                                <Button type="button" variant="outline" onClick={() => setOpen(false)} className="flex-1 border-white/[0.12] bg-white/[0.025] text-white">
+                                <Button type="button" variant="outline" onClick={() => setOpen(false)} className="flex-1 border-[#2B3139] bg-[#1E2329] text-white">
                                     Cancelar
                                 </Button>
                                 <Button type="submit" disabled={submitting} className="brushed-gold flex-1 font-bold">
@@ -741,7 +741,7 @@ function BulkLeadActions({
     if (count === 0) return null;
 
     return (
-        <div className="flex flex-wrap items-center gap-3 border-b border-white/[0.08] bg-[var(--color-accent)]/5 p-4">
+        <div className="flex flex-wrap items-center gap-3 border-b border-[#2B3139] bg-[var(--color-accent)]/5 p-4">
             <span className="text-caption text-[var(--color-accent)]">
                 {count} seleccionado{count !== 1 ? "s" : ""}
             </span>
@@ -751,12 +751,12 @@ function BulkLeadActions({
                     if (event.target.value) onStatusChange(event.target.value);
                     event.currentTarget.value = "";
                 }}
-                className="h-9 border border-white/[0.12] bg-[#0b0b0b] px-3 text-body-sm text-white"
+                className="h-9 border border-[#2B3139] bg-[#0B0E11] px-3 text-body-sm text-white"
                 defaultValue=""
                 >
-                <option className="bg-[#0b0b0b] text-white" value="">Cambiar estado</option>
+                <option className="bg-[#0B0E11] text-white" value="">Cambiar estado</option>
                 {STATUS_OPTIONS.map((option) => (
-                    <option className="bg-[#0b0b0b] text-white" key={option.value} value={option.value}>{option.label}</option>
+                    <option className="bg-[#0B0E11] text-white" key={option.value} value={option.value}>{option.label}</option>
                 ))}
             </select>
             {isAdmin && (
@@ -767,13 +767,13 @@ function BulkLeadActions({
                         onAgentChange(event.target.value === "__none" ? null : event.target.value);
                         event.currentTarget.value = "";
                     }}
-                    className="h-9 border border-white/[0.12] bg-[#0b0b0b] px-3 text-body-sm text-white"
+                    className="h-9 border border-[#2B3139] bg-[#0B0E11] px-3 text-body-sm text-white"
                     defaultValue=""
                 >
-                    <option className="bg-[#0b0b0b] text-white" value="">Reasignar agente</option>
-                    <option className="bg-[#0b0b0b] text-white" value="__none">Sin asignar</option>
+                    <option className="bg-[#0B0E11] text-white" value="">Reasignar agente</option>
+                    <option className="bg-[#0B0E11] text-white" value="__none">Sin asignar</option>
                     {agents.map((agent) => (
-                        <option className="bg-[#0b0b0b] text-white" key={agent.id} value={agent.id}>{agent.full_name}</option>
+                        <option className="bg-[#0B0E11] text-white" key={agent.id} value={agent.id}>{agent.full_name}</option>
                     ))}
                 </select>
             )}
@@ -781,7 +781,7 @@ function BulkLeadActions({
                 Limpiar seleccion
             </button>
             {count === 1 && (
-                <Button type="button" variant="outline" size="sm" onClick={onEdit} disabled={saving} className="border-white/[0.12] bg-white/[0.025] text-white">
+                <Button type="button" variant="outline" size="sm" onClick={onEdit} disabled={saving} className="border-[#2B3139] bg-[#1E2329] text-white">
                     Editar
                 </Button>
             )}
@@ -845,8 +845,8 @@ function LeadEditDialog({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-lg border border-white/[0.08] bg-[#0b0b0b] shadow-2xl">
-                <div className="flex items-center justify-between border-b border-white/[0.08] p-4">
+            <div className="w-full max-w-lg border border-[#2B3139] bg-[#0B0E11] shadow-2xl">
+                <div className="flex items-center justify-between border-b border-[#2B3139] p-4">
                     <h3 className="text-caption">Editar lead</h3>
                     <button onClick={onCancel} className="p-1 text-white/50 hover:text-white">
                         <X className="w-5 h-5" />
@@ -868,22 +868,22 @@ function LeadEditDialog({
                         </label>
                         <label className="space-y-1.5">
                             <span className="text-sm font-medium text-white/70">Estado</span>
-                            <select value={form.status} onChange={(event) => setForm((prev) => ({ ...prev, status: event.target.value }))} className="h-10 w-full border border-white/[0.12] bg-[#0b0b0b] px-3 text-sm text-white">
-                                {STATUS_OPTIONS.map((option) => <option className="bg-[#0b0b0b] text-white" key={option.value} value={option.value}>{option.label}</option>)}
+                            <select value={form.status} onChange={(event) => setForm((prev) => ({ ...prev, status: event.target.value }))} className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-sm text-white">
+                                {STATUS_OPTIONS.map((option) => <option className="bg-[#0B0E11] text-white" key={option.value} value={option.value}>{option.label}</option>)}
                             </select>
                         </label>
                         <label className="space-y-1.5">
                             <span className="text-sm font-medium text-white/70">Origen</span>
-                            <select value={form.source} onChange={(event) => setForm((prev) => ({ ...prev, source: event.target.value }))} className="h-10 w-full border border-white/[0.12] bg-[#0b0b0b] px-3 text-sm text-white">
-                                {Object.entries(sourceLabels).map(([value, label]) => <option className="bg-[#0b0b0b] text-white" key={value} value={value}>{label}</option>)}
+                            <select value={form.source} onChange={(event) => setForm((prev) => ({ ...prev, source: event.target.value }))} className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-sm text-white">
+                                {Object.entries(sourceLabels).map(([value, label]) => <option className="bg-[#0B0E11] text-white" key={value} value={value}>{label}</option>)}
                             </select>
                         </label>
                         <label className="space-y-1.5 sm:col-span-2">
                             <span className="text-sm font-medium text-white/70">Agente asignado</span>
-                            <select value={form.assigned_agent_id} onChange={(event) => setForm((prev) => ({ ...prev, assigned_agent_id: event.target.value }))} className="h-10 w-full border border-white/[0.12] bg-[#0b0b0b] px-3 text-sm text-white">
-                                <option className="bg-[#0b0b0b] text-white" value="">Sin asignar</option>
-                                {agents.map((agent) => <option className="bg-[#0b0b0b] text-white" key={agent.id} value={agent.id}>{agent.full_name}</option>)}
-                                {agents.length === 0 && <option className="bg-[#0b0b0b] text-white" disabled>No hay agentes activos</option>}
+                            <select value={form.assigned_agent_id} onChange={(event) => setForm((prev) => ({ ...prev, assigned_agent_id: event.target.value }))} className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-sm text-white">
+                                <option className="bg-[#0B0E11] text-white" value="">Sin asignar</option>
+                                {agents.map((agent) => <option className="bg-[#0B0E11] text-white" key={agent.id} value={agent.id}>{agent.full_name}</option>)}
+                                {agents.length === 0 && <option className="bg-[#0B0E11] text-white" disabled>No hay agentes activos</option>}
                             </select>
                         </label>
                         <label className="space-y-1.5 sm:col-span-2">
@@ -892,14 +892,14 @@ function LeadEditDialog({
                         </label>
                     </div>
                     {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-                    <div className="flex flex-wrap gap-2 border-t border-white/[0.08] pt-4">
+                    <div className="flex flex-wrap gap-2 border-t border-[#2B3139] pt-4">
                         {isAdmin && (
                             <Button type="button" variant="outline" onClick={onDelete} disabled={saving} className="border-red-500/20 bg-red-500/10 text-red-300 hover:bg-red-500/20">
                                 <Trash2 className="mr-2 h-4 w-4" />
                                 Eliminar
                             </Button>
                         )}
-                        <Button type="button" variant="outline" onClick={onCancel} disabled={saving} className="ml-auto border-white/[0.12] bg-white/[0.025] text-white">
+                        <Button type="button" variant="outline" onClick={onCancel} disabled={saving} className="ml-auto border-[#2B3139] bg-[#1E2329] text-white">
                             Cancelar
                         </Button>
                         <Button type="submit" disabled={saving} className="brushed-gold font-bold">
@@ -932,8 +932,8 @@ function ConfirmDeleteLeadsDialog({
 }) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md border border-red-500/20 bg-[#0b0b0b] shadow-2xl">
-                <div className="border-b border-white/[0.08] p-5">
+            <div className="w-full max-w-md border border-red-500/20 bg-[#0B0E11] shadow-2xl">
+                <div className="border-b border-[#2B3139] p-5">
                     <div className="flex items-center gap-3">
                         <span className="flex h-10 w-10 items-center justify-center border border-red-500/20 bg-red-500/10 text-red-300">
                             <ShieldAlert className="h-5 w-5" />
@@ -954,12 +954,12 @@ function ConfirmDeleteLeadsDialog({
                             value={password}
                             onChange={(event) => onPasswordChange(event.target.value)}
                             placeholder="Confirma tu contraseña"
-                            className="border-white/[0.1] bg-background/70 text-white"
+                            className="border-[#2B3139] bg-background/70 text-white"
                         />
                     </label>
                     {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
                     <div className="flex gap-2">
-                        <Button type="button" variant="outline" onClick={onCancel} disabled={deleting} className="flex-1 border-white/[0.12] bg-white/[0.025] text-white">
+                        <Button type="button" variant="outline" onClick={onCancel} disabled={deleting} className="flex-1 border-[#2B3139] bg-[#1E2329] text-white">
                             Cancelar
                         </Button>
                         <Button type="button" onClick={onConfirm} disabled={deleting || !password} className="flex-1 bg-red-500 text-white hover:bg-red-600">
@@ -989,7 +989,7 @@ function AttentionSummary({
             "flex items-center justify-between border p-4",
             tone === "red" && "border-red-500/20 bg-red-500/10 text-red-400",
             tone === "gold" && "border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 text-[var(--color-accent)]",
-            tone === "muted" && "border-white/[0.08] bg-white/[0.025] text-white/55",
+            tone === "muted" && "border-[#2B3139] bg-[#1E2329] text-white/55",
         )}>
             <div className="flex items-center gap-3">
                 <Icon className="h-4 w-4" />
@@ -1022,7 +1022,7 @@ function LeadKanban({
                     <a
                         key={status.value}
                         href={`#lead-column-${status.value}`}
-                        className="shrink-0 border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white/62"
+                        className="shrink-0 border border-[#2B3139] bg-[#1E2329] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white/62"
                     >
                         {status.label}
                         <span className="ml-2 text-[var(--color-accent)] text-caption">{items.length}</span>
@@ -1035,7 +1035,7 @@ function LeadKanban({
                 const items = leads.filter((lead) => lead.status === status.value);
                 return (
                     <section id={`lead-column-${status.value}`} key={status.value} className={`${adminCardClass} min-h-[360px] overflow-hidden [scroll-snap-align:start]`}>
-                        <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
+                        <div className="flex items-center justify-between border-b border-[#2B3139] px-4 py-3">
                             <div className="flex items-center gap-2">
                                 <span className={cn("h-2.5 w-2.5", status.dot)} />
                                 <h2 className="text-caption text-white/70">{status.label}</h2>
@@ -1046,7 +1046,7 @@ function LeadKanban({
                             {items.map((lead) => {
                                 const assigned = agents.find((agent) => agent.id === lead.assigned_agent_id);
                                 return (
-                                    <article key={lead.id} onClick={() => onEdit(lead)} className="cursor-pointer border border-white/[0.08] bg-white/[0.025] p-3 transition-colors hover:border-[var(--color-accent)]/30">
+                                    <article key={lead.id} onClick={() => onEdit(lead)} className="cursor-pointer border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/30">
                                         <div className="flex items-start justify-between gap-2">
                                             <button type="button" className="block text-left font-semibold text-white hover:text-[var(--color-accent)]">
                                                 {lead.full_name}
@@ -1083,8 +1083,8 @@ function LeadAttentionBadges({ lead }: { lead: Lead }) {
     const badges: Array<{ label: string; className: string }> = [];
     if (attention.isOverdue) badges.push({ label: "Vencido", className: "border-red-500/20 bg-red-500/10 text-red-400" });
     if (attention.dueToday) badges.push({ label: "Hoy", className: "border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 text-[var(--color-accent)]" });
-    if (!lead.assigned_agent_id) badges.push({ label: "Sin asignar", className: "border-white/[0.08] bg-white/[0.04] text-white/55" });
-    if (attention.stale) badges.push({ label: `${attention.daysWithoutFollowUp}d sin seguimiento`, className: "border-white/[0.08] bg-white/[0.04] text-white/55" });
+    if (!lead.assigned_agent_id) badges.push({ label: "Sin asignar", className: "border-[#2B3139] bg-[#1E2329] text-white/55" });
+    if (attention.stale) badges.push({ label: `${attention.daysWithoutFollowUp}d sin seguimiento`, className: "border-[#2B3139] bg-[#1E2329] text-white/55" });
     if (badges.length === 0) return null;
     return (
         <div className="mt-3 flex flex-wrap gap-1.5">

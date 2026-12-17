@@ -127,7 +127,7 @@ export function DataTable<TData extends object>({
     return (
         <div>
             {/* Search + Filters Bar */}
-            <div className="flex flex-wrap items-center gap-3 border-b border-white/[0.08] p-4">
+            <div className="flex flex-wrap items-center gap-3 border-b border-[#2B3139] p-4">
                 {/* Search */}
                 <div className="relative flex-1 min-w-[200px] max-w-sm">
                     <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50" />
@@ -138,7 +138,7 @@ export function DataTable<TData extends object>({
                             setGlobalSearch(e.target.value);
                             setPagination(prev => ({ ...prev, pageIndex: 0 }));
                         }}
-                        className="h-10 border-white/[0.08] bg-background/70 pl-9 text-sm text-white placeholder:text-white/35 focus-visible:border-[var(--color-accent)] focus-visible:ring-0"
+                        className="h-10 border-[#2B3139] bg-background/70 pl-9 text-sm text-white placeholder:text-white/35 focus-visible:border-[var(--color-accent)] focus-visible:ring-0"
                     />
                     {globalSearch && (
                         <button
@@ -192,7 +192,7 @@ export function DataTable<TData extends object>({
                 <Table>
                     <TableHeader>
                         {table.getHeaderGroups().map((headerGroup) => (
-                            <TableRow key={headerGroup.id} className="border-white/[0.08] hover:bg-transparent">
+                            <TableRow key={headerGroup.id} className="border-[#2B3139] hover:bg-transparent">
                             {headerGroup.headers.map((header) => (
                                 <TableHead key={header.id} className="text-caption text-white/42">
                                     {header.isPlaceholder
@@ -209,7 +209,7 @@ export function DataTable<TData extends object>({
                                 <TableRow
                                     key={row.id}
                                     data-state={row.getIsSelected() && "selected"}
-                                    className="border-white/[0.06] hover:bg-white/[0.025]"
+                                    className="border-[#2B3139] hover:bg-[#1E2329]"
                                 >
                                     {row.getVisibleCells().map((cell) => (
                                         <TableCell key={cell.id}>
@@ -234,7 +234,7 @@ export function DataTable<TData extends object>({
             </div>
 
             {/* Footer: Count + Pagination */}
-            <div className="flex items-center justify-between border-t border-white/[0.08] px-4 py-3">
+            <div className="flex items-center justify-between border-t border-[#2B3139] px-4 py-3">
                 <span className="text-xs text-white/45">
                     {filteredData.length} registro{filteredData.length !== 1 ? "s" : ""}
                     {filteredData.length !== data.length && (
@@ -247,7 +247,7 @@ export function DataTable<TData extends object>({
                         size="sm"
                         onClick={() => table.previousPage()}
                         disabled={!table.getCanPreviousPage()}
-                        className="h-8 border-white/[0.1] bg-white/[0.02] px-3 text-caption text-white/65"
+                        className="h-8 border-[#2B3139] bg-[#1E2329] px-3 text-caption text-white/65"
                     >
                         Anterior
                     </Button>
@@ -259,7 +259,7 @@ export function DataTable<TData extends object>({
                         size="sm"
                         onClick={() => table.nextPage()}
                         disabled={!table.getCanNextPage()}
-                        className="h-8 border-white/[0.1] bg-white/[0.02] px-3 text-caption text-white/65"
+                        className="h-8 border-[#2B3139] bg-[#1E2329] px-3 text-caption text-white/65"
                     >
                         Siguiente
                     </Button>
@@ -292,7 +292,7 @@ function FilterDropdown({
                     "flex items-center gap-1.5 border px-3 py-2 text-caption transition-all",
                     current
                         ? "gold-gradient border-[var(--color-accent)]/35 text-black"
-                        : "border-white/[0.08] bg-white/[0.025] text-white/55 hover:border-white/[0.16] hover:text-white"
+                        : "border-[#2B3139] bg-[#1E2329] text-white/55 hover:border-[#2B3139] hover:text-white"
                 )}
             >
                 {filter.label}
@@ -302,7 +302,7 @@ function FilterDropdown({
             {isOpen && (
                 <>
                     <div className="fixed inset-0 z-10" onClick={onToggle} />
-                    <div className="absolute left-0 top-full z-20 mt-1 min-w-[170px] overflow-hidden border border-white/[0.08] bg-[#0b0b0b] py-1 shadow-2xl shadow-black/40">
+                    <div className="absolute left-0 top-full z-20 mt-1 min-w-[170px] overflow-hidden border border-[#2B3139] bg-[#0B0E11] py-1 shadow-2xl shadow-black/40">
                         <button
                             onClick={() => onSelect(null)}
                             className={cn(
@@ -312,7 +312,7 @@ function FilterDropdown({
                         >
                             Tod{filter.label.toLowerCase().endsWith("s") ? "os" : "as"}
                         </button>
-                        <div className="border-t border-white/[0.06]" />
+                        <div className="border-t border-[#2B3139]" />
                         {filter.options.map((opt) => (
                             <button
                                 key={opt}
@@ -320,8 +320,8 @@ function FilterDropdown({
                                 className={cn(
                                     "w-full text-left px-3 py-2 text-xs transition-colors",
                                     current === opt
-                                        ? "bg-white/[0.04] font-medium gold-ink"
-                                        : "text-white/70 hover:bg-white/[0.04]"
+                                        ? "bg-[#1E2329] font-medium gold-ink"
+                                        : "text-white/70 hover:bg-[#1E2329]"
                                 )}
                             >
                                 {opt}

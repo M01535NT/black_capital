@@ -58,8 +58,8 @@ export function AgentDeleteButton({ agentId, agentName, compact = false }: Agent
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md border border-red-500/20 bg-[#0b0b0b] shadow-2xl">
-            <div className="flex items-start justify-between border-b border-white/[0.08] p-5">
+          <div className="w-full max-w-md border border-red-500/20 bg-[#0B0E11] shadow-2xl">
+            <div className="flex items-start justify-between border-b border-[#2B3139] p-5">
               <div className="flex gap-3">
                 <span className="flex h-10 w-10 items-center justify-center border border-red-500/20 bg-red-500/10 text-red-300">
                   <ShieldAlert className="h-5 w-5" />
@@ -83,12 +83,12 @@ export function AgentDeleteButton({ agentId, agentName, compact = false }: Agent
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Confirma tu contraseña"
-                  className="border-white/[0.1] bg-background/70 text-white"
+                  className="border-[#2B3139] bg-background/70 text-white"
                 />
               </label>
               {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
               <div className="flex gap-2">
-                <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={deleting} className="flex-1 border-white/[0.12] bg-white/[0.025] text-white">
+                <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={deleting} className="flex-1 border-[#2B3139] bg-[#1E2329] text-white">
                   Cancelar
                 </Button>
                 <Button type="button" onClick={deleteAgent} disabled={deleting || !password} className="flex-1 bg-red-500 text-white hover:bg-red-600">

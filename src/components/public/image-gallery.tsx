@@ -174,7 +174,7 @@ export function ImageGallery({
   return (
     <>
       {/* ── Main Carousel ── */}
-      <div className="relative w-full max-w-full overflow-hidden border border-white/[0.08] bg-black shadow-2xl shadow-black/40">
+      <div className="relative w-full max-w-full overflow-hidden border border-[#2B3139] bg-black shadow-2xl shadow-black/40">
         <div
           className={cn(
             "relative w-full overflow-hidden cursor-pointer group",
@@ -235,14 +235,14 @@ export function ImageGallery({
 
           {/* Expand icon hint */}
           <div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <div className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-black/50 backdrop-blur-md">
+            <div className="flex size-10 items-center justify-center rounded-full border border-[#2B3139] bg-black/50 backdrop-blur-md">
               <ZoomIn className="size-4 text-white/80" />
             </div>
           </div>
 
           {/* Counter */}
           <div className="absolute left-4 top-4 z-20">
-              <span className="rounded-full border border-white/10 bg-black/60 px-3 py-1.5 property-metadata-type text-white/90 backdrop-blur-md">
+              <span className="rounded-full border border-[#2B3139] bg-black/60 px-3 py-1.5 property-metadata-type text-white/90 backdrop-blur-md">
                 {displayIndex + 1} / {allImages.length}
               </span>
           </div>
@@ -255,7 +255,7 @@ export function ImageGallery({
                   e.stopPropagation();
                   prev();
                 }}
-                className="absolute left-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/50 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-black focus-visible:opacity-100 active:scale-95 group-hover:opacity-100 sm:left-3 sm:flex sm:size-10"
+                className="absolute left-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#2B3139] bg-black/50 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-black focus-visible:opacity-100 active:scale-95 group-hover:opacity-100 sm:left-3 sm:flex sm:size-10"
                 aria-label="Imagen anterior"
               >
                 <ChevronLeft className="size-4 sm:size-5" />
@@ -265,7 +265,7 @@ export function ImageGallery({
                   e.stopPropagation();
                   next();
                 }}
-                className="absolute right-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/50 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-black focus-visible:opacity-100 active:scale-95 group-hover:opacity-100 sm:right-3 sm:flex sm:size-10"
+                className="absolute right-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#2B3139] bg-black/50 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-black focus-visible:opacity-100 active:scale-95 group-hover:opacity-100 sm:right-3 sm:flex sm:size-10"
                 aria-label="Imagen siguiente"
               >
                 <ChevronRight className="size-4 sm:size-5" />
@@ -276,7 +276,7 @@ export function ImageGallery({
 
         {/* ── Thumbnail strip ── */}
         {allImages.length > 1 && (
-          <div className="w-full bg-black/80 backdrop-blur-sm border-t border-white/5 px-3 sm:px-4 py-2.5 sm:py-3">
+          <div className="w-full bg-black/80 backdrop-blur-sm border-t border-[#2B3139] px-3 sm:px-4 py-2.5 sm:py-3">
             <div
               ref={thumbContainerRef}
               className="scrollbar-none flex max-w-full snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-px-3 sm:gap-3 sm:scroll-px-4"
@@ -293,7 +293,7 @@ export function ImageGallery({
                     "lg:h-[72px] lg:w-[72px]",
                     idx === activeIndex
                       ? "border-[var(--color-accent)] shadow-[0_0_12px_rgba(210,167,60,0.35)]"
-                      : "border-transparent opacity-50 hover:opacity-80 hover:border-white/20",
+                      : "border-transparent opacity-50 hover:opacity-80 hover:border-[#2B3139]",
                   )}
                   aria-label={`Ver imagen ${idx + 1}`}
                 >
@@ -335,14 +335,14 @@ export function ImageGallery({
             <button
               ref={closeButtonRef}
               onClick={closeLightbox}
-              className="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95"
+              className="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full border border-[#2B3139] bg-[#1E2329] text-white backdrop-blur-md transition-all hover:bg-[#2B3139] active:scale-95"
               aria-label="Cerrar galería"
             >
               <X className="size-5" />
             </button>
 
             <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10">
-                <span className="rounded-full border border-white/10 bg-white/10 px-4 py-2 property-metadata-type text-white backdrop-blur-md">
+                <span className="rounded-full border border-[#2B3139] bg-[#1E2329] px-4 py-2 property-metadata-type text-white backdrop-blur-md">
                   {lightboxIndex + 1} / {allImages.length}
                 </span>
             </div>
@@ -380,7 +380,7 @@ export function ImageGallery({
                     e.stopPropagation();
                     prev();
                   }}
-                  className="absolute left-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95 sm:flex"
+                  className="absolute left-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#2B3139] bg-[#1E2329] text-white backdrop-blur-md transition-all hover:bg-[#2B3139] active:scale-95 sm:flex"
                   aria-label="Imagen anterior"
                 >
                   <ChevronLeft className="size-5" />
@@ -390,7 +390,7 @@ export function ImageGallery({
                     e.stopPropagation();
                     next();
                   }}
-                  className="absolute right-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95 sm:flex"
+                  className="absolute right-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#2B3139] bg-[#1E2329] text-white backdrop-blur-md transition-all hover:bg-[#2B3139] active:scale-95 sm:flex"
                   aria-label="Imagen siguiente"
                 >
                   <ChevronRight className="size-5" />
@@ -400,7 +400,7 @@ export function ImageGallery({
 
             {/* Lightbox thumbnails */}
             {allImages.length > 1 && (
-              <div className="scrollbar-none absolute bottom-6 left-1/2 z-10 flex max-w-[90vw] -translate-x-1/2 gap-2 overflow-x-auto border border-white/10 bg-black/60 p-2 backdrop-blur-md">
+              <div className="scrollbar-none absolute bottom-6 left-1/2 z-10 flex max-w-[90vw] -translate-x-1/2 gap-2 overflow-x-auto border border-[#2B3139] bg-black/60 p-2 backdrop-blur-md">
                 {allImages.map((src, idx) => (
                   <button
                     key={idx}

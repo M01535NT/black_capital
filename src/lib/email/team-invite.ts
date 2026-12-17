@@ -39,21 +39,21 @@ function renderTeamInviteEmail(input: TeamInviteEmailInput) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bienvenido a Black Capital</title>
   </head>
-  <body style="margin:0;background:#050505;padding:0;font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#ffffff;">
+  <body style="margin:0;background:#0B0E11;padding:0;font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#ffffff;">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
       Configura tu contraseña y entra al panel interno de Black Capital.
     </div>
 
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#050505;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0B0E11;">
       <tr>
         <td align="center" style="padding:36px 16px;">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;border:1px solid rgba(227,187,63,.26);background:#0b0b0b;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;border:1px solid rgba(227,187,63,.26);background:#0B0E11;">
             <tr>
-              <td style="padding:34px 34px 26px;border-bottom:1px solid rgba(255,255,255,.08);background:#080808;">
+              <td style="padding:34px 34px 26px;border-bottom:1px solid rgba(255,255,255,.08);background:#0B0E11;">
                 <div style="font-size:2rem;font-weight:800;line-height:0.94;letter-spacing:0.045em;word-spacing:0.08em;text-transform:uppercase;color:#ffffff;">
                   Black Capital
                 </div>
-                <div style="margin-top:10px;color:#e3bb3f;font-size:0.75rem;font-weight:700;line-height:1;letter-spacing:0.1em;word-spacing:0.08em;text-transform:uppercase;">
+                <div style="margin-top:10px;color:#F0B90B;font-size:0.75rem;font-weight:700;line-height:1;letter-spacing:0.1em;word-spacing:0.08em;text-transform:uppercase;">
                   Panel interno
                 </div>
               </td>
@@ -61,7 +61,7 @@ function renderTeamInviteEmail(input: TeamInviteEmailInput) {
 
             <tr>
               <td style="padding:36px 34px 10px;">
-                <p style="margin:0 0 14px;color:#e3bb3f;font-size:0.75rem;font-weight:700;line-height:1;letter-spacing:0.1em;word-spacing:0.08em;text-transform:uppercase;">
+                <p style="margin:0 0 14px;color:#F0B90B;font-size:0.75rem;font-weight:700;line-height:1;letter-spacing:0.1em;word-spacing:0.08em;text-transform:uppercase;">
                   Acceso de ${roleLabel}
                 </p>
                 <h1 style="margin:0;color:#ffffff;font-size:clamp(1.125rem, 1.6vw, 1.5rem);line-height:1.18;letter-spacing:-0.01em;word-spacing:0.02em;font-weight:700;">
@@ -81,7 +81,7 @@ function renderTeamInviteEmail(input: TeamInviteEmailInput) {
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);">
                   ${capabilityItems.map((item) => `
                     <tr>
-                      <td style="width:34px;padding:14px 0 14px 18px;color:#e3bb3f;font-size:1rem;line-height:1.45;letter-spacing:0;word-spacing:0.03em;font-weight:500;">
+                      <td style="width:34px;padding:14px 0 14px 18px;color:#F0B90B;font-size:1rem;line-height:1.45;letter-spacing:0;word-spacing:0.03em;font-weight:500;">
                         •
                       </td>
                       <td style="padding:14px 18px 14px 0;color:rgba(255,255,255,.72);font-size:0.95rem;line-height:1.45;letter-spacing:0;word-spacing:0.03em;font-weight:500;">
@@ -95,7 +95,7 @@ function renderTeamInviteEmail(input: TeamInviteEmailInput) {
 
             <tr>
               <td style="padding:28px 34px 10px;">
-                <a href="${input.actionLink}" style="display:inline-block;background:#e3bb3f;color:#080808;text-decoration:none;padding:14px 24px;border-radius:999px;font-size:0.8125rem;font-weight:700;line-height:1;letter-spacing:0.08em;word-spacing:0.1em;text-transform:uppercase;">
+                <a href="${input.actionLink}" style="display:inline-block;background:#F0B90B;color:#0B0E11;text-decoration:none;padding:14px 24px;border-radius:999px;font-size:0.8125rem;font-weight:700;line-height:1;letter-spacing:0.08em;word-spacing:0.1em;text-transform:uppercase;">
                   Configurar contraseña
                 </a>
               </td>
@@ -106,7 +106,7 @@ function renderTeamInviteEmail(input: TeamInviteEmailInput) {
                 <p style="margin:0;color:rgba(255,255,255,.52);font-size:0.8125rem;line-height:1.3;letter-spacing:0.02em;word-spacing:0.04em;">
                   Después de configurar tu contraseña, entra al panel desde:
                   <br />
-                  <a href="${panelUrl}" style="color:#e3bb3f;text-decoration:none;">${panelUrl}</a>
+                  <a href="${panelUrl}" style="color:#F0B90B;text-decoration:none;">${panelUrl}</a>
                 </p>
                 <p style="margin:18px 0 0;color:rgba(255,255,255,.38);font-size:0.75rem;line-height:1.5;letter-spacing:0.01em;word-spacing:0.03em;">
                   Si no esperabas este correo, puedes ignorarlo. Este enlace fue generado para configurar tu acceso interno.

@@ -151,7 +151,7 @@ export function SubBrandHero({
         <label className="flex min-w-0 flex-col gap-3">
             <span className="property-tag-type text-white/60">{label}</span>
             <span className="relative">
-                <select value={value} onChange={(event) => onChange(event.target.value)} className="min-h-12 w-full min-w-0 appearance-none rounded-xl border border-white/20 bg-white/[0.04] px-4 pr-9 text-body-sm text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]">
+                <select value={value} onChange={(event) => onChange(event.target.value)} className="min-h-12 w-full min-w-0 appearance-none rounded-xl border border-[#2B3139] bg-[#1E2329] px-4 pr-9 text-body-sm text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]">
                     <option value="" className="bg-background">{placeholder}</option>
                     {options.map((option) => <option key={option.value} value={option.value} className="bg-background">{option.label}</option>)}
                 </select>
@@ -171,15 +171,15 @@ export function SubBrandHero({
                     <h1 className="text-display-1 max-w-[960px] text-balance text-white [text-shadow:0_2px_28px_rgba(0,0,0,.15)]">{headline}</h1>
                     <p className="mt-6 max-w-[440px] text-body text-white/80">{subtitle}</p>
                     <div className="mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
-                        <Link href={primaryCta.href} className="group inline-flex min-h-12 items-center gap-5 rounded-full bg-white px-6 py-3 text-body-sm font-medium text-black transition-colors hover:bg-[var(--color-accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                        <Link href={primaryCta.href} className="group inline-flex min-h-12 items-center gap-5 rounded-lg bg-[#F0B90B] px-6 py-3 text-[15px] font-semibold text-[#1E2329] transition-colors hover:bg-[#FCD535] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                             {primaryCta.label}<ArrowUpRight className="size-4 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
                         </Link>
                         <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
                             <DialogTrigger asChild>
-                                <button type="button" className="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/45 bg-black/10 px-5 text-body-sm text-white backdrop-blur-sm transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><Search className="size-4" aria-hidden="true" />Buscar</button>
+                                <button type="button" className="inline-flex min-h-12 items-center gap-3 rounded-lg border border-[#2B3139] bg-[#1E2329]/90 px-5 text-sm font-medium text-[#EAECEF] transition-colors hover:bg-[#2B3139] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><Search className="size-4" aria-hidden="true" />Buscar</button>
                             </DialogTrigger>
-                            <DialogContent showCloseButton={false} className="max-h-[90svh] overflow-y-auto rounded-3xl border-white/15 bg-[#10100f] p-6 text-white motion-reduce:animate-none sm:max-w-2xl sm:p-10">
-                                <DialogClose className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10" aria-label="Cerrar búsqueda"><X className="size-4" /></DialogClose>
+                            <DialogContent showCloseButton={false} className="max-h-[90svh] overflow-y-auto rounded-3xl border-[#2B3139] bg-[#0B0E11] p-6 text-white motion-reduce:animate-none sm:max-w-2xl sm:p-10">
+                                <DialogClose className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full border border-[#2B3139] text-white hover:bg-[#1E2329]" aria-label="Cerrar búsqueda"><X className="size-4" /></DialogClose>
                                 <motion.div initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
                                     <p className="mb-5 text-caption gold-ink">{brand}</p>
                                     <DialogTitle className="pr-6 text-display-3 text-white">Encuentra tu próximo espacio.</DialogTitle>
@@ -189,7 +189,7 @@ export function SubBrandHero({
                                         {filter(quickSearch.zoneLabel, zone, setZone, quickSearch.zonePlaceholder, quickSearch.zoneOptions)}
                                         {filter("Tipo", operation, setOperation, "Venta o renta", [{ label: "Venta", value: "Venta" }, { label: "Renta", value: "Renta" }])}
                                         {filter(quickSearch.areaLabel, minArea, setMinArea, "Sin mínimo", quickSearch.areaOptions)}
-                                        <button type="submit" className="mt-2 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[var(--color-accent)] px-6 text-body-sm font-medium text-black sm:col-span-2">Ver resultados<ArrowUpRight className="size-4" aria-hidden="true" /></button>
+                                        <button type="submit" className="mt-2 inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#F0B90B] px-6 text-[15px] font-semibold text-[#1E2329] transition-colors hover:bg-[#FCD535] sm:col-span-2">Ver resultados<ArrowUpRight className="size-4" aria-hidden="true" /></button>
                                     </form>
                                 </motion.div>
                             </DialogContent>

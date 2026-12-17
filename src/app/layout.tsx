@@ -1,27 +1,17 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site-url";
-import { Archivo, Public_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeGuard } from "@/components/theme-guard";
 import "./globals.css";
 
-// Display / headings — heavy geometric grotesque (uppercase, tight tracking).
-const archivo = Archivo({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-// Body / UI — humanist sans with excellent legibility at small sizes.
-const publicSans = Public_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+// IBM Plex Sans autoalojada (Fontsource): sans neutra tipo Binance Plex,
+// sin depender de Google Fonts en build ni en runtime.
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -82,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es-MX" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#050505" />
+        <meta name="theme-color" content="#0B0E11" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black" />
         <meta name="apple-mobile-web-app-title" content="Black Capital" />
@@ -118,7 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${archivo.variable} ${publicSans.variable} antialiased min-h-screen flex flex-col bg-black text-white`}
+        className="font-sans antialiased min-h-screen flex flex-col bg-[#0B0E11] text-[#EAECEF]"
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <ThemeGuard />

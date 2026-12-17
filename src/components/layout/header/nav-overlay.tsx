@@ -102,7 +102,7 @@ export function NavOverlay({ onClose, isActive }: NavOverlayProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Navegación principal"
-      className={`${brandFont.className} fixed inset-0 z-[60] overflow-y-auto bg-[#080808]`}
+      className={`${brandFont.className} fixed inset-0 z-[60] overflow-y-auto bg-[#0B0E11]`}
       variants={reduce ? undefined : backdrop}
       initial={reduce ? { opacity: 1 } : "hidden"}
       animate={reduce ? { opacity: 1 } : "show"}
@@ -110,13 +110,13 @@ export function NavOverlay({ onClose, isActive }: NavOverlayProps) {
     >
       <div className="relative mx-auto flex min-h-[100dvh] max-w-[90rem] flex-col px-6 pb-10 pt-5 sm:px-10 lg:px-16">
         {/* Barra superior del overlay */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#080808] py-3">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#2B3139] bg-[#0B0E11] py-3">
           <span className="property-tag-type gold-ink">Menú</span>
           <button
             ref={closeRef}
             onClick={onClose}
             aria-label="Cerrar navegación"
-            className="group flex h-11 w-11 items-center justify-center border border-white/12 text-white/70 transition-colors duration-300 hover:border-[var(--color-accent)]/55 hover:text-[var(--color-accent)]"
+            className="group flex h-11 w-11 items-center justify-center border border-[#2B3139] text-white/70 transition-colors duration-300 hover:border-[var(--color-accent)]/55 hover:text-[var(--color-accent)]"
           >
             <X className="h-5 w-5 transition-transform duration-300 group-hover:rotate-90" />
           </button>
@@ -137,11 +137,11 @@ export function NavOverlay({ onClose, isActive }: NavOverlayProps) {
                   href={link.href}
                   onClick={onClose}
                   className={cn(
-                    "group flex items-center gap-4 border-b border-white/[0.08] py-4 transition-colors duration-300 sm:py-5",
+                    "group flex items-center gap-4 border-b border-[#2B3139] py-4 transition-colors duration-300 sm:py-5",
                     isActive(link.href) ? "text-white" : "text-white/70 hover:text-white",
                   )}
                 >
-                  <span className="w-7 shrink-0 text-xs tracking-[0.15em] text-[#d2a73c]">
+                  <span className="w-7 shrink-0 text-xs tracking-[0.04em] text-[#F0B90B]">
                     0{i + 1}
                   </span>
                   <span className="min-w-0 flex-1 text-[clamp(1.75rem,6vw,4rem)] font-semibold uppercase leading-[1.05] tracking-[0.015em]">
@@ -162,7 +162,7 @@ export function NavOverlay({ onClose, isActive }: NavOverlayProps) {
                   key={op.name}
                   href={op.href}
                   onClick={onClose}
-                  className="inline-flex min-h-11 items-center gap-1.5 border border-white/[0.12] px-4 py-2 property-tag-type text-white/75 transition-colors duration-300 hover:border-[var(--color-accent)]/45 hover:text-[var(--color-accent)]"
+                  className="inline-flex min-h-11 items-center gap-1.5 border border-[#2B3139] px-4 py-2 property-tag-type text-white/75 transition-colors duration-300 hover:border-[var(--color-accent)]/45 hover:text-[var(--color-accent)]"
                 >
                   {op.name}
                 </Link>
@@ -180,7 +180,7 @@ export function NavOverlay({ onClose, isActive }: NavOverlayProps) {
                     key={line.name}
                     href={line.href}
                     onClick={onClose}
-                    className="group relative aspect-[3/4] overflow-hidden border border-white/[0.08]"
+                    className="group relative aspect-[3/4] overflow-hidden border border-[#2B3139]"
                   >
                     <Image
                       src={lineImages[line.name] ?? "/brand-luxury.webp"}
@@ -200,7 +200,7 @@ export function NavOverlay({ onClose, isActive }: NavOverlayProps) {
 
             <motion.div
               variants={reduce ? undefined : item}
-              className="flex flex-col gap-3 border-t border-white/[0.08] pt-6"
+              className="flex flex-col gap-3 border-t border-[#2B3139] pt-6"
             >
               <a
                 href={`tel:${CONTACT_CONFIG.phoneRaw}`}

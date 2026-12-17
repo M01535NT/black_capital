@@ -41,7 +41,7 @@ export function MediaShowcase({
             <div
                 role="tablist"
                 aria-label="Tipo de medio"
-                className="flex shrink-0 flex-row gap-1 self-start border border-white/[0.12] p-1"
+                className="flex shrink-0 flex-row gap-1 self-start border border-[#2B3139] p-1"
             >
                 {availableTabs.map(({ key, label, icon: Icon }, index) => {
                     const active = tab === key;

@@ -26,7 +26,7 @@ export function StickyContactBar({ propertyId, propertyTitle, brand, priceLabel,
 
   if (footerVisible) return null
   return (
-    <section aria-label="Contacto de la propiedad" className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/[0.08] bg-[#0A0A0A]/95 shadow-2xl backdrop-blur-xl lg:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+    <section aria-label="Contacto de la propiedad" className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#2B3139] bg-[#0B0E11]/95 shadow-2xl backdrop-blur-xl lg:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-4 py-2.5 sm:px-10 sm:py-3">
         <div className="min-w-0">
           {priceLabel && <p className="truncate font-display text-lg font-extrabold leading-tight tabular-nums gold-ink sm:text-xl">{priceLabel}</p>}

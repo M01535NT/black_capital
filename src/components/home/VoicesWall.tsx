@@ -134,7 +134,7 @@ export function VoicesWall() {
                 type="button"
                 onClick={() => paginate(-1)}
                 aria-label="Testimonio anterior"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 text-white/70 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-95"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#2B3139] text-white/70 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-95"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -142,7 +142,7 @@ export function VoicesWall() {
                 type="button"
                 onClick={() => paginate(1)}
                 aria-label="Siguiente testimonio"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/12 text-white/70 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-95"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#2B3139] text-white/70 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-95"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>

@@ -53,7 +53,7 @@ export function AccountEmailForm({ currentEmail }: { currentEmail: string }) {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="email"
-            className="border-white/[0.1] bg-background/70 text-white"
+            className="border-[#2B3139] bg-background/70 text-white"
           />
         </label>
         <label className="block space-y-2">
@@ -64,7 +64,7 @@ export function AccountEmailForm({ currentEmail }: { currentEmail: string }) {
             onChange={(event) => setPassword(event.target.value)}
             autoComplete="current-password"
             placeholder="Confirma tu contraseña"
-            className="border-white/[0.1] bg-background/70 text-white"
+            className="border-[#2B3139] bg-background/70 text-white"
           />
         </label>
       </div>
@@ -72,8 +72,8 @@ export function AccountEmailForm({ currentEmail }: { currentEmail: string }) {
       {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-body-sm text-red-400">{error}</p>}
       {message && <p className={adminNoticeClass}>{message}</p>}
 
-      <div className="flex justify-end border-t border-white/[0.06] pt-5">
-        <Button disabled={saving || !email || !password || email === currentEmail} className="brushed-gold rounded-full px-6 font-bold">
+      <div className="flex justify-end border-t border-[#2B3139] pt-5">
+        <Button disabled={saving || !email || !password || email === currentEmail} className="brushed-gold rounded-lg px-6 font-bold">
           {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Mail className="mr-2 h-4 w-4" />}
           Actualizar correo
         </Button>

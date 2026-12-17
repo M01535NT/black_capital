@@ -68,22 +68,21 @@ export function Logo({
 }: LogoProps) {
   const height = sizeMap[size];
 
-  const capitalGradientId = "black-capital-logo-gold-ink";
 
   // Color tokens per tone.
   const colors = (() => {
     switch (tone) {
       case "gold":
         return {
-          bar: "#c89625",
-          black: "#F5F5F5",
-          capital: "#f1e292",
+          bar: "#F0B90B",
+          black: "#EAECEF",
+          capital: "#F0B90B",
         };
       case "light":
         return {
-          bar: "#d2a73c",
+          bar: "#F0B90B",
           black: "#FFFFFF",
-          capital: "#f1e292",
+          capital: "#F0B90B",
         };
       case "mono":
       default:
@@ -113,15 +112,6 @@ export function Logo({
       width={width}
       className={cn("flex-shrink-0", className)}
     >
-      <defs>
-        <linearGradient id={capitalGradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#c89625" />
-          <stop offset="24%" stopColor="#d2a73c" />
-          <stop offset="58%" stopColor="#f1e292" />
-          <stop offset="72%" stopColor="#e4c76a" />
-          <stop offset="100%" stopColor="#d0a539" />
-        </linearGradient>
-      </defs>
       {/* Vertical accent bar — 1:12 aspect, vertically centered. */}
       <rect
         x="2"
@@ -149,9 +139,9 @@ export function Logo({
         y="62"
         fontFamily="var(--font-display)"
         fontSize={capitalSize}
-        fontWeight="400"
-        letterSpacing="3"
-        fill={tone === "mono" ? colors.capital : `url(#${capitalGradientId})`}
+        fontWeight="600"
+        letterSpacing="1.5"
+        fill={colors.capital}
       >
         CAPITAL
       </text>

@@ -20,10 +20,10 @@ export function FeaturedTrack({ properties }: { properties: PropertyCardData[] }
   return (
     <div>
       <div className="mb-7 flex items-center justify-end gap-3 px-6 sm:px-10 lg:px-16">
-        <button type="button" aria-label="Propiedades anteriores" aria-controls={trackId} onClick={() => move(-1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-white/12 text-white/70 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-95">
+        <button type="button" aria-label="Propiedades anteriores" aria-controls={trackId} onClick={() => move(-1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#2B3139] text-white/70 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-95">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </button>
-        <button type="button" aria-label="Siguientes propiedades" aria-controls={trackId} onClick={() => move(1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-white/12 text-white/70 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-95">
+        <button type="button" aria-label="Siguientes propiedades" aria-controls={trackId} onClick={() => move(1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#2B3139] text-white/70 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-95">
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>

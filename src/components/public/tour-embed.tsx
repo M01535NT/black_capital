@@ -39,7 +39,7 @@ export function TourEmbed({ urls, bare = false }: TourEmbedProps) {
                 {validUrls.map((embedUrl, i) => (
                     <div
                         key={i}
-                        className="aspect-video w-full overflow-hidden border border-white/[0.08] bg-white/[0.025]"
+                        className="aspect-video w-full overflow-hidden border border-[#2B3139] bg-[#1E2329]"
                     >
                         <iframe
                             src={embedUrl}

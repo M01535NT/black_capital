@@ -52,7 +52,7 @@ export function AgentStatusToggle({ agentId, initialActive, compact = false }: A
       onClick={toggleStatus}
       disabled={saving}
       className={cn(
-        "gap-2 border-white/[0.12] bg-white/[0.025] text-white hover:border-[var(--color-accent)]/40",
+        "gap-2 border-[#2B3139] bg-[#1E2329] text-white hover:border-[var(--color-accent)]/40",
         compact && "h-8 rounded-full px-3 text-xs",
       )}
     >

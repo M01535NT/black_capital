@@ -52,7 +52,7 @@ export function Header() {
   return (
     <>
       <header
-        className={cn("fixed inset-x-0 top-0 z-50 border-b border-white/10 transition-colors duration-300", scrolled ? "bg-[#080808]/95 backdrop-blur-xl" : "bg-[#080808]")}
+        className={cn("fixed inset-x-0 top-0 z-50 border-b border-[#2B3139] transition-colors duration-300", scrolled ? "bg-[#0B0E11]/95 backdrop-blur-xl" : "bg-[#0B0E11]")}
         role="banner"
       >
         <div className={`${brandFont.className} mx-auto flex h-16 max-w-[100rem] items-center justify-between gap-3 px-5 sm:px-8 lg:grid lg:h-20 lg:grid-cols-[1fr_auto_1fr] lg:gap-6 lg:px-10`}>
@@ -63,13 +63,13 @@ export function Header() {
               { name: "Residencial", href: "/black-luxury" },
               { name: "Comercial", href: "/black-business" },
               { name: "Industrial", href: "/black-industrial" },
-            ].map(link => <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? "page" : undefined} className="inline-flex min-h-11 items-center text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 transition-colors hover:text-[#e4c078] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e4c078] aria-[current=page]:text-[#e4c078]">{link.name}</Link>)}
+            ].map(link => <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? "page" : undefined} className="inline-flex min-h-11 items-center text-sm font-medium text-[#EAECEF] transition-colors hover:text-[#F0B90B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B] aria-[current=page]:text-[#F0B90B]">{link.name}</Link>)}
           </nav>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:col-start-3 lg:row-start-1 lg:justify-self-end">
-            <Link href="/herramientas" className="hidden min-h-11 items-center text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 transition-colors hover:text-[#e4c078] xl:inline-flex">Herramientas</Link>
-            <Link href="/contacto" className="hidden min-h-11 items-center px-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 transition-colors hover:text-[#e4c078] sm:inline-flex">Contacto</Link>
+            <Link href="/herramientas" className="hidden min-h-11 items-center text-sm font-medium text-[#EAECEF] transition-colors hover:text-[#F0B90B] xl:inline-flex">Herramientas</Link>
+            <Link href="/contacto" className="hidden min-h-11 items-center px-2 text-sm font-medium text-[#EAECEF] transition-colors hover:text-[#F0B90B] sm:inline-flex">Contacto</Link>
             <SavedProperties compact />
-            <button type="button" onClick={() => setOpen(true)} aria-label="Abrir navegación" aria-expanded={open} aria-controls="primary-navigation-dialog" className="flex h-11 w-11 items-center justify-center border border-white/20 text-[#f5f2eb] transition-colors hover:border-[#d2a73c] hover:text-[#e4c078] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e4c078]">
+            <button type="button" onClick={() => setOpen(true)} aria-label="Abrir navegación" aria-expanded={open} aria-controls="primary-navigation-dialog" className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#2B3139] bg-[#1E2329] text-[#EAECEF] transition-colors hover:border-[#F0B90B] hover:text-[#F0B90B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B]">
               <Grid3X3 className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>

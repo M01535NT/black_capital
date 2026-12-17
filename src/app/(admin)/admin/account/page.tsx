@@ -29,7 +29,7 @@ export default async function AccountPage() {
       />
 
       <section className={`${adminCardClass} p-5 sm:p-6`}>
-        <div className="border-b border-white/[0.06] pb-5">
+        <div className="border-b border-[#2B3139] pb-5">
           <p className="text-caption text-[var(--color-accent)]">
             Perfil público
           </p>
@@ -39,7 +39,7 @@ export default async function AccountPage() {
           </p>
         </div>
         <div className="mt-6">
-          <div className="mb-6 border border-white/[0.08] bg-white/[0.025] p-4">
+          <div className="mb-6 border border-[#2B3139] bg-[#1E2329] p-4">
             <div className="flex items-start gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10 text-xl font-bold text-[var(--color-accent)]">
                 {agent?.photo_url ? (
@@ -72,7 +72,7 @@ export default async function AccountPage() {
       </section>
 
       <section className={`${adminCardClass} p-5 sm:p-6`}>
-        <div className="border-b border-white/[0.06] pb-5">
+        <div className="border-b border-[#2B3139] pb-5">
           <p className="text-caption text-white/48">
             Acceso
           </p>
@@ -81,13 +81,13 @@ export default async function AccountPage() {
         </div>
 
         <AccountEmailForm currentEmail={profile.email} />
-        <div className="mt-8 border-t border-white/[0.06] pt-2">
+        <div className="mt-8 border-t border-[#2B3139] pt-2">
           <AccountPasswordForm />
         </div>
       </section>
 
       <section className={`${adminCardClass} p-5 sm:p-6`}>
-        <div className="border-b border-white/[0.06] pb-5">
+        <div className="border-b border-[#2B3139] pb-5">
           <p className="text-caption text-white/48">
             Preferencias
           </p>

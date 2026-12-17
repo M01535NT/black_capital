@@ -51,7 +51,7 @@ const contactChannels = [
           <div className="mb-9 flex flex-wrap items-end justify-between gap-3"><h2 className="text-display-3 text-white">También estamos aquí.</h2><p className="property-tag-type text-white/40">Elige cómo conversar</p></div>
           <div className="grid gap-x-9 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {contactChannels.map(({ icon: Icon, title, lines, ...channel }) => (
-              <div key={title} className="min-w-0 border-t border-white/15 pt-5">
+              <div key={title} className="min-w-0 border-t border-[#2B3139] pt-5">
                 <h3 className="mb-3 flex items-center gap-3 text-body-lg text-white"><Icon className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />{title}</h3>
                 {lines.map((line) => <p key={line} className="break-words text-body-sm leading-relaxed text-white/60">{line}</p>)}
                 {"href" in channel && <a href={channel.href} {...(channel.href?.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-2 inline-flex min-h-11 items-center text-body-sm text-[var(--color-accent)] underline underline-offset-4">{channel.label}</a>}

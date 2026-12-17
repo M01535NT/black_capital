@@ -154,7 +154,7 @@ export function DocumentCard({ doc, propertyId, propertyTitle }: DocumentCardPro
                 type="button"
                 onClick={startRequestFromSession}
                 aria-label={`Solicitar documento: ${doc.label}`}
-                className="group flex w-full items-center gap-3 border border-white/[0.08] bg-white/[0.025] p-3 text-left transition-all hover:border-[var(--color-accent)]/25 hover:bg-[var(--color-accent)]/[0.04]"
+                className="group flex w-full items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 text-left transition-all hover:border-[var(--color-accent)]/25 hover:bg-[var(--color-accent)]/[0.04]"
             >
                 <span className="flex size-9 shrink-0 items-center justify-center border border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10">
                     <FileText className="size-4 text-[var(--color-accent)]" />
@@ -174,7 +174,7 @@ export function DocumentCard({ doc, propertyId, propertyTitle }: DocumentCardPro
             </button>
 
             <Dialog open={open} onOpenChange={handleOpenChange}>
-                <DialogContent className="border-white/[0.08] bg-[#080808] text-white sm:max-w-xl">
+                <DialogContent className="border-[#2B3139] bg-[#0B0E11] text-white sm:max-w-xl">
                     <DialogHeader>
                         <DialogTitle className="text-display-3 leading-tight text-white">
                             Solicitar documento
@@ -194,7 +194,7 @@ export function DocumentCard({ doc, propertyId, propertyTitle }: DocumentCardPro
                     {step === "error" && (
                         <div className="space-y-4">
                             <p role="alert" className="border border-red-400/20 bg-red-400/10 p-3 text-body-sm text-red-100">{error}</p>
-                            <Button type="button" onClick={() => setStep("form")} className="brushed-gold rounded-full px-5 text-black">
+                            <Button type="button" onClick={() => setStep("form")} className="brushed-gold rounded-lg px-5 text-black">
                                 Intentar de nuevo
                             </Button>
                         </div>
@@ -206,18 +206,18 @@ export function DocumentCard({ doc, propertyId, propertyTitle }: DocumentCardPro
                             <div className="grid gap-3 sm:grid-cols-2">
                                 <label className="space-y-2 text-body-sm text-white/62">
                                     Nombre completo
-                                    <Input name="fullName" required minLength={2} autoComplete="name" className="border-white/[0.1] bg-white/[0.04] text-white" />
+                                    <Input name="fullName" required minLength={2} autoComplete="name" className="border-[#2B3139] bg-[#1E2329] text-white" />
                                 </label>
                                 <label className="space-y-2 text-body-sm text-white/62">
                                     WhatsApp
-                                    <Input name="phone" required inputMode="tel" autoComplete="tel" placeholder="+52 664 000 0000" className="border-white/[0.1] bg-white/[0.04] text-white" />
+                                    <Input name="phone" required inputMode="tel" autoComplete="tel" placeholder="+52 664 000 0000" className="border-[#2B3139] bg-[#1E2329] text-white" />
                                 </label>
                             </div>
                             <label className="block space-y-2 text-body-sm text-white/62">
                                 Correo opcional
-                                <Input name="email" type="email" autoComplete="email" className="border-white/[0.1] bg-white/[0.04] text-white" />
+                                <Input name="email" type="email" autoComplete="email" className="border-[#2B3139] bg-[#1E2329] text-white" />
                             </label>
-                            <div className="space-y-3 border border-white/[0.08] bg-white/[0.025] p-3">
+                            <div className="space-y-3 border border-[#2B3139] bg-[#1E2329] p-3">
                                 <label className="flex items-start gap-3 text-body-sm leading-5 text-white/66">
                                     <input name="acceptedNda" type="checkbox" required className="mt-1 accent-[var(--color-accent)]" />
                                     Acepto el NDA para consultar documentos privados de esta propiedad.
@@ -227,7 +227,7 @@ export function DocumentCard({ doc, propertyId, propertyTitle }: DocumentCardPro
                                     Acepto el aviso de privacidad y el uso de mis datos para seguimiento inmobiliario.
                                 </label>
                             </div>
-                            <Button type="submit" className="brushed-gold min-h-11 w-full rounded-full px-5 text-black">
+                            <Button type="submit" className="brushed-gold min-h-11 w-full rounded-lg px-5 text-black">
                                 Solicitar documento
                             </Button>
                         </form>
@@ -245,15 +245,15 @@ export function DocumentCard({ doc, propertyId, propertyTitle }: DocumentCardPro
                                 </div>
                             </div>
                             {devCode && (
-                                <p className="border border-white/[0.08] bg-white/[0.025] p-3 text-body-sm text-white/62">
+                                <p className="border border-[#2B3139] bg-[#1E2329] p-3 text-body-sm text-white/62">
                                     Código de prueba local: <span className="font-semibold text-[var(--color-accent)]">{devCode}</span>
                                 </p>
                             )}
                             <label className="block space-y-2 text-body-sm text-white/62">
                                 Código de verificación
-                                <Input name="code" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} className="border-white/[0.1] bg-white/[0.04] text-white" />
+                                <Input name="code" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} className="border-[#2B3139] bg-[#1E2329] text-white" />
                             </label>
-                            <Button type="submit" className="brushed-gold min-h-11 w-full rounded-full px-5 text-black">
+                            <Button type="submit" className="brushed-gold min-h-11 w-full rounded-lg px-5 text-black">
                                 Validar WhatsApp
                             </Button>
                         </form>
@@ -272,7 +272,7 @@ export function DocumentCard({ doc, propertyId, propertyTitle }: DocumentCardPro
                                     </div>
                                 </div>
                             </div>
-                            <Button asChild className="brushed-gold min-h-11 w-full rounded-full px-5 text-black">
+                            <Button asChild className="brushed-gold min-h-11 w-full rounded-lg px-5 text-black">
                                 <a href={downloadUrl} target="_blank" rel="noopener noreferrer">
                                     Abrir documento
                                 </a>

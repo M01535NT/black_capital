@@ -5,7 +5,7 @@ export function LuxuryManifesto() {
   return (
     <section
       aria-label="Manifiesto residencial Black Luxury"
-      className="relative overflow-hidden border-y border-white/[0.06]"
+      className="relative overflow-hidden border-y border-[#2B3139]"
     >
       <div className="relative min-h-[72svh]">
         <Image

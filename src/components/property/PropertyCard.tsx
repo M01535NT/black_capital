@@ -83,7 +83,7 @@ export function PropertyCard({
                 href={href}
                 aria-label={`Ver detalles de ${property.title}`}
                 className={cn(
-                    "relative block overflow-hidden rounded-[1.25rem] bg-white/5",
+                    "relative block overflow-hidden rounded-[1.25rem] bg-[#1E2329]",
                     isFeatured ? "aspect-[4/3] max-h-[42svh] sm:aspect-[3/2]" : "aspect-[4/5] sm:aspect-[5/4]",
                 )}
             >
@@ -153,7 +153,7 @@ export function PropertyCard({
                     title={property.title}
                     description={property.address || undefined}
                     variant="icon"
-                    className="h-11 w-11 rounded-full! border-white/10 bg-black/50 text-white backdrop-blur-md hover:bg-black/75"
+                    className="h-11 w-11 rounded-full! border-[#2B3139] bg-black/50 text-white backdrop-blur-md hover:bg-black/75"
                 />
             </div>
         </article>

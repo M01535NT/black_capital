@@ -84,9 +84,9 @@ export function AssignPropertiesButton({ agentId, assignedIds }: AssignPropertie
 
             {open && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-                    <div className="flex max-h-[80vh] w-full max-w-lg flex-col border border-white/[0.08] bg-[#050505] shadow-2xl">
+                    <div className="flex max-h-[80vh] w-full max-w-lg flex-col border border-[#2B3139] bg-[#0B0E11] shadow-2xl">
                         {/* Header */}
-                        <div className="flex items-center justify-between border-b border-white/[0.08] p-4">
+                        <div className="flex items-center justify-between border-b border-[#2B3139] p-4">
                             <h3 className="text-lg font-bold text-white">Asignar Inventario</h3>
                             <button onClick={() => setOpen(false)} className="p-1 text-white/55 hover:text-white">
                                 <X className="w-5 h-5" />
@@ -94,7 +94,7 @@ export function AssignPropertiesButton({ agentId, assignedIds }: AssignPropertie
                         </div>
 
                         {/* Search */}
-                        <div className="border-b border-white/[0.06] p-3">
+                        <div className="border-b border-[#2B3139] p-3">
                             <div className="relative">
                                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50" />
                                 <input
@@ -102,7 +102,7 @@ export function AssignPropertiesButton({ agentId, assignedIds }: AssignPropertie
                                     placeholder="Buscar propiedad..."
                                     value={search}
                                     onChange={e => setSearch(e.target.value)}
-                                    className="w-full border border-white/[0.1] bg-background/70 py-2 pl-9 pr-3 text-sm text-white placeholder:text-white/35 focus:border-[var(--color-accent)]/50 focus:outline-none"
+                                    className="w-full border border-[#2B3139] bg-background/70 py-2 pl-9 pr-3 text-sm text-white placeholder:text-white/35 focus:border-[var(--color-accent)]/50 focus:outline-none"
                                 />
                             </div>
                         </div>
@@ -131,14 +131,14 @@ export function AssignPropertiesButton({ agentId, assignedIds }: AssignPropertie
                                                 "flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm transition-colors",
                                                 isSelected
                                                     ? "bg-[var(--color-accent)]/10 text-white"
-                                                    : "text-white/80 hover:bg-white/[0.04]"
+                                                    : "text-white/80 hover:bg-[#1E2329]"
                                             )}
                                         >
                                             <div className={cn(
                                                 "flex h-5 w-5 shrink-0 items-center justify-center border-2 transition-colors",
                                                 isSelected
                                                     ? "bg-[var(--color-accent)] border-[var(--color-accent)]"
-                                                    : "border-white/20"
+                                                    : "border-[#2B3139]"
                                             )}>
                                                 {isSelected && <Check className="w-3 h-3 text-black" />}
                                             </div>
@@ -162,7 +162,7 @@ export function AssignPropertiesButton({ agentId, assignedIds }: AssignPropertie
                         </div>
 
                         {/* Footer */}
-                        <div className="flex items-center justify-between border-t border-white/[0.08] p-4">
+                        <div className="flex items-center justify-between border-t border-[#2B3139] p-4">
                             <span className="text-sm text-white/50">
                                 {selected.length} seleccionada{selected.length !== 1 ? "s" : ""}
                             </span>

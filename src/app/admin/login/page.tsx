@@ -64,7 +64,7 @@ function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 border border-white/[0.08] bg-white/[0.025] p-6">
+    <form onSubmit={handleSubmit} className="space-y-4 border border-[#2B3139] bg-[#1E2329] p-6">
       <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10">
         <Lock className="h-5 w-5 text-[var(--color-accent)]" />
       </div>
@@ -82,7 +82,7 @@ function LoginForm() {
             autoComplete="email"
             autoFocus
             disabled={loading}
-            className="h-11 border-white/[0.1] bg-background/70 pl-10 text-white sm:h-9"
+            className="h-11 border-[#2B3139] bg-background/70 pl-10 text-white sm:h-9"
           />
         </div>
       </div>
@@ -98,7 +98,7 @@ function LoginForm() {
             placeholder="••••••••"
             autoComplete="current-password"
             disabled={loading}
-            className="h-11 border-white/[0.1] bg-background/70 pr-12 text-white sm:h-9"
+            className="h-11 border-[#2B3139] bg-background/70 pr-12 text-white sm:h-9"
           />
           <button
             type="button"
@@ -114,7 +114,7 @@ function LoginForm() {
 
       {error && <p role="alert" className="bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>}
 
-      <Button type="submit" disabled={loading || !email || !password} className="brushed-gold min-h-11 w-full rounded-full font-bold sm:min-h-9">
+      <Button type="submit" disabled={loading || !email || !password} className="brushed-gold min-h-11 w-full rounded-lg font-bold sm:min-h-9">
         {loading ? "Verificando..." : "Acceder"}
       </Button>
 
@@ -135,12 +135,12 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <h1 className="mb-2 font-display text-4xl font-bold uppercase leading-none tracking-wide text-white">
-            BLACK <span className="block text-lg tracking-[0.2em] text-[var(--color-accent)]">CAPITAL</span>
+            BLACK <span className="block text-lg tracking-[0.04em] text-[var(--color-accent)]">CAPITAL</span>
           </h1>
           <p className="text-sm text-white/50">Panel de administración</p>
         </div>
 
-        <Suspense fallback={<div className="border border-white/[0.08] bg-white/[0.025] p-6 text-center text-white/50">Cargando...</div>}>
+        <Suspense fallback={<div className="border border-[#2B3139] bg-[#1E2329] p-6 text-center text-white/50">Cargando...</div>}>
           <LoginForm />
         </Suspense>
       </div>

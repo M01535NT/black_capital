@@ -67,24 +67,24 @@ export function UsersClient({ initialUsers }: {
           <p className="text-caption text-[var(--color-accent)]">Invitar administrador</p>
           <p className="mt-2 text-body-sm text-white/50">Para agentes usa la sección Agentes. Aquí solo se gestiona acceso administrativo.</p>
         </div>
-        <Input value={form.full_name} onChange={(e) => setForm((prev) => ({ ...prev, full_name: e.target.value }))} placeholder="Nombre completo" className="border-white/[0.1] bg-background/70 text-white" />
-        <Input type="email" value={form.email} onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))} placeholder="correo@empresa.com" className="border-white/[0.1] bg-background/70 text-white" />
+        <Input value={form.full_name} onChange={(e) => setForm((prev) => ({ ...prev, full_name: e.target.value }))} placeholder="Nombre completo" className="border-[#2B3139] bg-background/70 text-white" />
+        <Input type="email" value={form.email} onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))} placeholder="correo@empresa.com" className="border-[#2B3139] bg-background/70 text-white" />
         {error && <p className="bg-red-500/10 px-3 py-2 text-body-sm text-red-400">{error}</p>}
-        <Button disabled={saving || !form.email || !form.full_name} className="brushed-gold w-full rounded-full font-bold">
+        <Button disabled={saving || !form.email || !form.full_name} className="brushed-gold w-full rounded-lg font-bold">
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <><MailPlus className="mr-2 h-4 w-4" /> Invitar administrador</>}
         </Button>
       </form>
 
       <div className={`${adminCardClass} overflow-hidden`}>
-        <div className="hidden grid-cols-[1fr_120px_120px] border-b border-white/[0.08] px-4 py-3 text-caption text-white/42 sm:grid">
+        <div className="hidden grid-cols-[1fr_120px_120px] border-b border-[#2B3139] px-4 py-3 text-caption text-white/42 sm:grid">
           <span>Usuario</span>
           <span>Rol</span>
           <span>Acceso</span>
         </div>
         {users.map((user) => (
-          <div key={user.id} className="grid gap-3 border-b border-white/[0.06] px-4 py-4 sm:grid-cols-[1fr_120px_120px] sm:items-center">
+          <div key={user.id} className="grid gap-3 border-b border-[#2B3139] px-4 py-4 sm:grid-cols-[1fr_120px_120px] sm:items-center">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center border border-white/[0.08] bg-white/[0.025] text-white/60">
+              <div className="flex h-10 w-10 items-center justify-center border border-[#2B3139] bg-[#1E2329] text-white/60">
                 <Shield className="h-4 w-4 text-[var(--color-accent)]" />
               </div>
               <div className="min-w-0">

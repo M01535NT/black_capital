@@ -10,14 +10,14 @@ export default async function Image() {
         (
             <div
                 style={{
-                    background: "linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%)",
+                    background: "linear-gradient(135deg, #0B0E11 0%, #1E2329 100%)",
                     width: "100%",
                     height: "100%",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontFamily: "Manrope, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+                    fontFamily: "IBM Plex Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
                 }}
             >
                 <div
@@ -41,7 +41,7 @@ export default async function Image() {
                         }}
                     >
                         <span>BLACK</span>
-                        <span style={{ color: "#CFB155" }}>CAPITAL</span>
+                        <span style={{ color: "#F0B90B" }}>CAPITAL</span>
                     </div>
                     <div
                         style={{
@@ -68,15 +68,15 @@ export default async function Image() {
                                 key={brand}
                                 style={{
                                     padding: "12px 24px",
-                                    border: "1px solid #CFB155",
+                                    border: "1px solid #F0B90B",
                                     borderRadius: "8px",
-                                    color: "#CFB155",
+                                    color: "#F0B90B",
                                     fontSize: "0.95rem",
                                     fontWeight: "500",
                                     letterSpacing: "0.02em",
                                     lineHeight: "1.5",
                                     fontFamily:
-                                        "Manrope, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+                                        "IBM Plex Sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
                                 }}
                             >
                                 {brand}

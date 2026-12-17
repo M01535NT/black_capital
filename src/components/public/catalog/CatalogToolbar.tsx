@@ -33,7 +33,7 @@ export function CatalogToolbar({
   const searchRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="sticky top-16 z-30 border-b border-white/[0.08] bg-background/85 backdrop-blur-xl lg:top-[4.5rem]">
+    <div className="sticky top-16 z-30 border-b border-[#2B3139] bg-background/85 backdrop-blur-xl lg:top-[4.5rem]">
       <div className="mx-auto flex max-w-[90rem] flex-col gap-3 px-6 py-3.5 sm:px-10 lg:flex-row lg:items-center lg:px-16">
         {/* Buscar */}
         <div className="relative flex-1">
@@ -48,7 +48,7 @@ export function CatalogToolbar({
             placeholder="Buscar por título, tipo o ubicación..."
             value={filters.q}
             onChange={(e) => onSearch(e.target.value)}
-            className="h-11 w-full border border-white/[0.1] bg-background/70 pl-11 pr-11 text-body-sm text-white outline-none transition-colors duration-200 ease-out placeholder:text-white/35 focus:border-[var(--color-accent)]"
+            className="h-11 w-full border border-[#2B3139] bg-background/70 pl-11 pr-11 text-body-sm text-white outline-none transition-colors duration-200 ease-out placeholder:text-white/35 focus:border-[var(--color-accent)]"
           />
           {filters.q && (
             <button
@@ -84,7 +84,7 @@ export function CatalogToolbar({
               id="catalog-sort"
               value={filters.orden}
               onChange={(e) => onSort(e.target.value)}
-              className="h-10 w-full appearance-none border border-white/[0.1] bg-background/70 pl-4 pr-9 property-tag-type text-white/70 outline-none transition-colors duration-200 ease-out focus:border-[var(--color-accent)] sm:w-auto"
+              className="h-10 w-full appearance-none border border-[#2B3139] bg-background/70 pl-4 pr-9 property-tag-type text-white/70 outline-none transition-colors duration-200 ease-out focus:border-[var(--color-accent)] sm:w-auto"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option disabled={!filters.moneda && opt.value.startsWith("price_")} key={opt.value} value={opt.value} className="bg-background text-white">
@@ -100,7 +100,7 @@ export function CatalogToolbar({
             type="button"
             ref={filterButtonRef}
             onClick={onOpenFilters}
-            className="inline-flex h-10 shrink-0 items-center gap-2 border border-white/[0.1] bg-background/70 px-4 property-tag-type text-white/80 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-[0.98]"
+            className="inline-flex h-10 shrink-0 items-center gap-2 border border-[#2B3139] bg-background/70 px-4 property-tag-type text-white/80 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)] active:scale-[0.98]"
           >
             <SlidersHorizontal className="size-4" aria-hidden="true" />
             <span>Filtros</span>
@@ -112,7 +112,7 @@ export function CatalogToolbar({
           </button>
 
           {/* Toggle vista */}
-          <div className="hidden shrink-0 items-center border border-white/[0.1] sm:inline-flex">
+          <div className="hidden shrink-0 items-center border border-[#2B3139] sm:inline-flex">
             {(
               [
                 { v: "grid" as const, Icon: LayoutGrid, label: "Cuadrícula" },

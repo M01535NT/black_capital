@@ -64,19 +64,19 @@ export function LeadTasks({ leadId, initialTasks }: { leadId: string; initialTas
   return (
     <div className="space-y-3">
       <form onSubmit={createTask} className="space-y-2">
-        <Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Nueva tarea" className="border-white/[0.1] bg-background/70 text-body-sm text-white" />
-        <Textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Detalle opcional" className="h-16 border-white/[0.1] bg-background/70 text-body-sm text-white" />
+        <Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Nueva tarea" className="border-[#2B3139] bg-background/70 text-body-sm text-white" />
+        <Textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Detalle opcional" className="h-16 border-[#2B3139] bg-background/70 text-body-sm text-white" />
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <select
             value={priority}
             onChange={(event) => setPriority(event.target.value as Task["priority"])}
-            className="h-10 border border-white/[0.1] bg-background/70 px-3 text-body-sm text-white"
+            className="h-10 border border-[#2B3139] bg-background/70 px-3 text-body-sm text-white"
           >
             <option value="low">Baja prioridad</option>
             <option value="normal">Prioridad normal</option>
             <option value="high">Alta prioridad</option>
           </select>
-        <Input type="datetime-local" value={dueAt} onChange={(event) => setDueAt(event.target.value)} className="border-white/[0.1] bg-background/70 text-body-sm text-white" />
+        <Input type="datetime-local" value={dueAt} onChange={(event) => setDueAt(event.target.value)} className="border-[#2B3139] bg-background/70 text-body-sm text-white" />
         </div>
         <Button size="sm" disabled={saving || !title.trim()} className="w-full bg-[var(--color-accent)] text-black hover:bg-[var(--color-gold-dark)]">
           {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <Plus className="h-3 w-3" />}
@@ -102,7 +102,7 @@ function TaskCard({ task, onComplete }: { task: Task; onComplete: (taskId: strin
   const priorityClass = task.priority === "high" ? "text-[var(--color-accent)]" : task.priority === "low" ? "text-white/40" : "text-white/60";
 
   return (
-    <div className={`border p-3 ${isOverdue ? "border-red-500/25 bg-red-500/10" : isDueToday ? "border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10" : "border-white/[0.08] bg-white/[0.025]"}`}>
+    <div className={`border p-3 ${isOverdue ? "border-red-500/25 bg-red-500/10" : isDueToday ? "border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10" : "border-[#2B3139] bg-[#1E2329]"}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">

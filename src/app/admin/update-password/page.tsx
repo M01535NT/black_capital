@@ -113,12 +113,12 @@ export default function UpdatePasswordPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 border border-white/[0.08] bg-white/[0.025] p-6">
+      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 border border-[#2B3139] bg-[#1E2329] p-6">
         <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10">
           <Lock className="h-5 w-5 text-[var(--color-accent)]" />
         </div>
         <div className="text-center">
-          <h1 className="font-display text-xl font-bold uppercase tracking-[0.16em] text-white">Nueva contraseña</h1>
+          <h1 className="font-display text-xl font-bold uppercase tracking-[0.04em] text-white">Nueva contraseña</h1>
           <p className="mt-2 text-sm text-white/50">Define una contraseña segura para tu cuenta.</p>
         </div>
         <div className="relative">
@@ -127,7 +127,7 @@ export default function UpdatePasswordPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Mínimo 8 caracteres"
-            className="border-white/[0.1] bg-background/70 pr-12 text-white"
+            className="border-[#2B3139] bg-background/70 pr-12 text-white"
           />
           <button
             type="button"
@@ -140,7 +140,7 @@ export default function UpdatePasswordPage() {
           </button>
         </div>
         {error && <p className="bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>}
-        <Button disabled={checkingSession || loading || !password || !sessionReady} className="brushed-gold w-full rounded-full font-bold">
+        <Button disabled={checkingSession || loading || !password || !sessionReady} className="brushed-gold w-full rounded-lg font-bold">
           {checkingSession ? "Validando enlace..." : loading ? "Guardando..." : "Actualizar contraseña"}
         </Button>
         <Link href="/admin/login" className="block text-center text-xs text-white/45 hover:text-[var(--color-accent)]">Volver al login</Link>

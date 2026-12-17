@@ -29,7 +29,7 @@ export function PropertyRow({ property }: { property: PropertyCardData }) {
   const imageAlt = hasCover ? `Fotografía de ${property.title}` : fallback.alt;
 
   return (
-    <article className="group relative flex flex-col border border-white/[0.09] bg-white/[0.02] transition-[border-color] duration-200 ease-out hover:border-[var(--color-accent)]/45 sm:flex-row">
+    <article className="group relative flex flex-col border border-[#2B3139] bg-[#1E2329] transition-[border-color] duration-200 ease-out hover:border-[var(--color-accent)]/45 sm:flex-row">
       <Link
         href={href}
         aria-label={`Ver detalles de ${property.title}`}
@@ -91,7 +91,7 @@ export function PropertyRow({ property }: { property: PropertyCardData }) {
 
         <Link
           href={href}
-          className="flex shrink-0 items-end justify-between gap-4 border-t border-white/[0.07] pt-4 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 sm:text-right"
+          className="flex shrink-0 items-end justify-between gap-4 border-t border-[#2B3139] pt-4 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 sm:text-right"
         >
           <p className="property-price-type gold-ink">
             {property.isPlaceholder

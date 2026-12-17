@@ -94,7 +94,7 @@ export default async function LeadDetailPage({
             <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                     <Link href="/admin/leads">
-                            <Button variant="outline" size="icon" className="h-8 w-8 border-white/[0.12] bg-white/[0.025] text-white/70 hover:text-[var(--color-accent)]">
+                            <Button variant="outline" size="icon" className="h-8 w-8 border-[#2B3139] bg-[#1E2329] text-white/70 hover:text-[var(--color-accent)]">
                                 <ChevronLeft className="h-4 w-4" />
                             </Button>
                     </Link>
@@ -117,7 +117,7 @@ export default async function LeadDetailPage({
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {hasEmail ? (
                                 <a href={`mailto:${lead.email}`}
-                                    className="group flex items-center gap-3 border border-white/[0.06] bg-white/[0.025] p-3 transition-colors hover:border-[var(--color-accent)]/25"
+                                    className="group flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25"
                                 >
                                     <Mail className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
                                     <div>
@@ -126,7 +126,7 @@ export default async function LeadDetailPage({
                                     </div>
                                 </a>
                             ) : (
-                                <div className="flex items-center gap-3 border border-white/[0.06] bg-white/[0.025] p-3">
+                                <div className="flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3">
                                 <Mail className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
                                 <div>
                                 <p className="text-caption text-white/50">Correo</p>
@@ -137,7 +137,7 @@ export default async function LeadDetailPage({
                             {whatsappHref ? (
                                 <a href={whatsappHref}
                                     target="_blank" rel="noopener noreferrer"
-                                    className="group flex items-center gap-3 border border-white/[0.06] bg-white/[0.025] p-3 transition-colors hover:border-[var(--color-accent)]/25"
+                                    className="group flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25"
                                 >
                                     <Phone className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
                                     <div>
@@ -146,7 +146,7 @@ export default async function LeadDetailPage({
                                     </div>
                                 </a>
                             ) : (
-                                <div className="flex items-center gap-3 border border-white/[0.06] bg-white/[0.025] p-3">
+                                <div className="flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3">
                                 <Phone className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
                                 <div>
                                 <p className="text-caption text-white/50">Teléfono / WhatsApp</p>
@@ -202,7 +202,7 @@ export default async function LeadDetailPage({
                         <div className={`${adminCardClass} space-y-3 p-6`}>
                             <h3 className="text-caption text-white/50">Propiedad de Interés</h3>
                             <Link href={`/admin/properties/${lead.property_id}`}
-                                className="group flex items-center gap-3 border border-white/[0.06] bg-white/[0.025] p-3 transition-colors hover:border-[var(--color-accent)]/25"
+                                className="group flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25"
                             >
                                 <FileText className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
                                 <span className="text-body-sm font-medium group-hover:text-[var(--color-accent)] transition-colors">{propertyTitle}</span>
@@ -216,7 +216,7 @@ export default async function LeadDetailPage({
                             <h3 className="text-caption text-white/50">Acceso Documental</h3>
                         </div>
                         <div className="grid gap-3 sm:grid-cols-3">
-                            <div className="border border-white/[0.06] bg-white/[0.025] p-3">
+                            <div className="border border-[#2B3139] bg-[#1E2329] p-3">
                                 <p className="text-caption text-white/45">WhatsApp</p>
                                 <p className="mt-2 text-body-sm text-white">
                                     {lead.whatsapp_verified_at ? "Verificado" : "Pendiente"}
@@ -227,14 +227,14 @@ export default async function LeadDetailPage({
                                     </p>
                                 )}
                             </div>
-                            <div className="border border-white/[0.06] bg-white/[0.025] p-3">
+                            <div className="border border-[#2B3139] bg-[#1E2329] p-3">
                                 <p className="text-caption text-white/45">NDA</p>
                                 <p className="mt-2 text-body-sm text-white">
                                     {lead.nda_accepted_at ? "Aceptado" : "Sin aceptación"}
                                 </p>
                                 {lead.nda_version && <p className="mt-1 text-xs text-white/42">{lead.nda_version}</p>}
                             </div>
-                            <div className="border border-white/[0.06] bg-white/[0.025] p-3">
+                            <div className="border border-[#2B3139] bg-[#1E2329] p-3">
                                 <p className="text-caption text-white/45">Aviso</p>
                                 <p className="mt-2 text-body-sm text-white">
                                     {lead.privacy_accepted ? "Aceptado" : "Sin aceptación"}
@@ -258,7 +258,7 @@ export default async function LeadDetailPage({
                                     const requestPropertyTitle = requestProperty?.title || "Propiedad";
 
                                     return (
-                                        <div key={request.id} className="border border-white/[0.06] bg-white/[0.025] p-4">
+                                        <div key={request.id} className="border border-[#2B3139] bg-[#1E2329] p-4">
                                             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                                 <div className="min-w-0">
                                                     <p className="text-body-sm font-medium text-white">{request.document_label}</p>
@@ -292,7 +292,7 @@ export default async function LeadDetailPage({
                     <div className={`${adminCardClass} space-y-4 p-6`}>
                         <h3 className="text-caption text-white/50">Notas Internas</h3>
                         {lead.notes ? (
-                                <div className="whitespace-pre-wrap border border-white/[0.06] bg-white/[0.025] p-4 text-body leading-relaxed text-white/70">
+                                <div className="whitespace-pre-wrap border border-[#2B3139] bg-[#1E2329] p-4 text-body leading-relaxed text-white/70">
                                 {lead.notes}
                             </div>
                         ) : (
@@ -330,7 +330,7 @@ export default async function LeadDetailPage({
                         <h3 className="text-caption text-white/50">Acciones Rápidas</h3>
                         {hasEmail && (
                             <a href={`mailto:${lead.email}`}
-                                className="flex w-full items-center justify-center gap-2 border border-white/[0.1] px-4 py-2.5 text-body-sm font-medium transition-colors hover:border-[var(--color-accent)]/25"
+                                className="flex w-full items-center justify-center gap-2 border border-[#2B3139] px-4 py-2.5 text-body-sm font-medium transition-colors hover:border-[var(--color-accent)]/25"
                             >
                                 <Mail className="w-4 h-4" /> Enviar Correo
                             </a>

@@ -89,14 +89,14 @@ export function AdminSidebar({ userRole }: AdminSidebarProps) {
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             className={cn(
-                "fixed inset-y-0 left-0 z-40 hidden h-screen shrink-0 overflow-visible border-r border-white/[0.08] bg-[#070707] transition-[width] duration-200 md:block",
+                "fixed inset-y-0 left-0 z-40 hidden h-screen shrink-0 overflow-visible border-r border-[#2B3139] bg-[#0B0E11] transition-[width] duration-200 md:block",
                 expanded ? "w-64" : "w-[72px]"
             )}
         >
-            <div className={cn("flex h-16 items-center justify-between gap-3 border-b border-white/[0.08]", expanded ? "px-5" : "justify-center px-0")}>
+            <div className={cn("flex h-16 items-center justify-between gap-3 border-b border-[#2B3139]", expanded ? "px-5" : "justify-center px-0")}>
                 <Link href="/" className={cn("min-w-0 font-display font-bold uppercase leading-none tracking-wide text-white", expanded ? "text-xl" : "flex h-10 w-10 items-center justify-center border border-[var(--color-accent)]/25 text-sm")}>
                     {expanded ? (
-                        <>Black <span className="gold-ink block text-sm tracking-[0.18em]">Capital</span></>
+                        <>Black <span className="gold-ink block text-sm tracking-[0.04em]">Capital</span></>
                     ) : (
                         <span className="gold-ink">BC</span>
                     )}
@@ -126,11 +126,11 @@ export function AdminSidebar({ userRole }: AdminSidebarProps) {
                                 href={item.href}
                                 aria-label={title}
                                 className={cn(
-                                    "mb-1 flex items-center gap-3 border border-transparent px-3 py-3 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 transition-colors",
+                                    "mb-1 flex items-center gap-3 border border-transparent px-3 py-3 font-display text-[11px] font-semibold uppercase tracking-[0.04em] text-white/55 transition-colors",
                                         !expanded && "h-11 w-11 justify-center px-0",
                                     active
                                         ? "gold-gradient border-[var(--color-accent)]/30 text-black"
-                                        : "hover:border-white/[0.08] hover:bg-white/[0.025] hover:text-white"
+                                        : "hover:border-[#2B3139] hover:bg-[#1E2329] hover:text-white"
                                 )}
                             >
                                 <item.icon className={cn("h-4 w-4", active ? "text-black" : "text-white/38")} />
@@ -174,7 +174,7 @@ function SidebarModeControl({
     ];
 
     return (
-        <div className={cn("flex items-center gap-1 border border-white/[0.08] bg-white/[0.025] p-1", compact && "w-11 flex-col border-transparent bg-transparent p-0")}>
+        <div className={cn("flex items-center gap-1 border border-[#2B3139] bg-[#1E2329] p-1", compact && "w-11 flex-col border-transparent bg-transparent p-0")}>
             {options.map((option) => {
                 const Icon = option.icon;
                 return (
@@ -184,7 +184,7 @@ function SidebarModeControl({
                             onClick={() => onModeChange(option.value)}
                             aria-label={option.label}
                             className={cn(
-                                "flex h-7 w-7 items-center justify-center border border-transparent text-white/45 transition-colors hover:border-white/[0.08] hover:bg-white/[0.025] hover:text-white",
+                                "flex h-7 w-7 items-center justify-center border border-transparent text-white/45 transition-colors hover:border-[#2B3139] hover:bg-[#1E2329] hover:text-white",
                                 compact && "h-9 w-9",
                                 mode === option.value && "gold-gradient text-black hover:text-black"
                             )}

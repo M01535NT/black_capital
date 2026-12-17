@@ -12,7 +12,7 @@ export default function GlobalError({
 }) {
     return (
         <html lang="es">
-            <body className="bg-[#0A0A0A] text-[#FAFAFA] font-sans min-h-screen flex items-center justify-center px-4">
+            <body className="bg-[#0B0E11] text-[#FAFAFA] font-sans min-h-screen flex items-center justify-center px-4">
                 <div className="text-center max-w-lg">
                     <AlertTriangle className="w-20 h-20 text-[var(--color-accent)] mx-auto mb-8" aria-hidden="true" />
                     <h1 className="text-3xl md:text-4xl font-bold mb-4">
@@ -31,7 +31,7 @@ export default function GlobalError({
                         </button>
                         <Link
                             href="/"
-                            className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-lg border border-white/20 text-white font-semibold hover:border-[var(--color-accent)]/50 transition-colors"
+                            className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-lg border border-[#2B3139] text-white font-semibold hover:border-[var(--color-accent)]/50 transition-colors"
                         >
                             <Home className="w-4 h-4" />
                             Ir al inicio

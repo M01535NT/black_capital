@@ -145,4 +145,4 @@ export const pillBase =
   "inline-flex min-h-10 items-center justify-center px-4 property-tag-type transition-colors duration-200 ease-out";
 export const pillActive = "gold-gradient text-black";
 export const pillInactive =
-  "border border-white/[0.1] bg-white/[0.02] text-white/62 hover:border-white/25 hover:text-white active:scale-[0.98]";
+  "border border-[#2B3139] bg-[#1E2329] text-white/62 hover:border-white/25 hover:text-white active:scale-[0.98]";

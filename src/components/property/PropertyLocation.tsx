@@ -15,8 +15,8 @@ export function PropertyLocation({
     const mapsSearch = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
     return (
-        <div className="border border-white/[0.1] bg-white/[0.02]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5">
+        <div className="border border-[#2B3139] bg-[#1E2329]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2B3139] px-5 py-3.5">
                 <span className="inline-flex items-center gap-2 property-location-type text-white/80">
                     <MapPin className="size-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
                     {address}
@@ -31,7 +31,7 @@ export function PropertyLocation({
                     <ExternalLink className="size-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </a>
             </div>
-            <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.02] sm:aspect-[16/7]">
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#1E2329] sm:aspect-[16/7]">
                 <iframe
                     title={`Mapa de ${title}`}
                     width="100%"

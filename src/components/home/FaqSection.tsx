@@ -37,7 +37,7 @@ export function FaqSection() {
   const [open, setOpen] = useState(-1);
 
   return (
-    <section className="relative border-t border-white/[0.08]">
+    <section className="relative border-t border-[#2B3139]">
       <div className="mx-auto max-w-[90rem] px-6 py-16 sm:px-10 lg:grid lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:px-16 lg:py-24">
         <Reveal className="mb-10 lg:mb-0">
           <h2 className="text-display-2 leading-display tracking-headline text-white">
@@ -60,12 +60,12 @@ export function FaqSection() {
           </Link>
         </Reveal>
 
-        <Reveal y={18} className="border-b border-white/[0.08]">
+        <Reveal y={18} className="border-b border-[#2B3139]">
           {FAQS.map((faq, index) => {
             const isOpen = open === index;
             const panelId = `faq-panel-${index}`;
             return (
-              <div key={faq.q} className="border-t border-white/[0.08]">
+              <div key={faq.q} className="border-t border-[#2B3139]">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? -1 : index)}

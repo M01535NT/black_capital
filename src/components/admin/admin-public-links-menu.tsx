@@ -46,7 +46,7 @@ export function AdminPublicLinksMenu() {
           aria-haspopup="menu"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((current) => !current)}
-          className="flex h-10 cursor-pointer items-center gap-2 border border-white/[0.08] bg-white/[0.025] px-4 text-[11px] font-bold uppercase tracking-[0.16em] text-white/55 transition-colors hover:border-white/[0.16] hover:bg-white/[0.04] hover:text-white focus:border-white/[0.16] focus:bg-white/[0.04] focus:text-white focus:outline-none"
+          className="flex h-10 cursor-pointer items-center gap-2 border border-[#2B3139] bg-[#1E2329] px-4 text-[11px] font-bold uppercase tracking-[0.04em] text-white/55 transition-colors hover:border-[#2B3139] hover:bg-[#1E2329] hover:text-white focus:border-[#2B3139] focus:bg-[#1E2329] focus:text-white focus:outline-none"
         >
           Ir al sitio
           <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
@@ -56,7 +56,7 @@ export function AdminPublicLinksMenu() {
       {isOpen ? (
         <div
           role="menu"
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-64 border border-white/[0.08] bg-[#050505] text-white shadow-2xl shadow-black/60"
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-64 border border-[#2B3139] bg-[#0B0E11] text-white shadow-2xl shadow-black/60"
         >
           {PUBLIC_SITE_ITEMS.map((item) => (
             <Link
@@ -64,7 +64,7 @@ export function AdminPublicLinksMenu() {
               href={item.href}
               role="menuitem"
               onClick={() => setIsOpen(false)}
-              className="flex w-full items-center justify-between border-b border-white/[0.06] px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white/58 transition-colors last:border-b-0 hover:bg-white/[0.04] hover:text-white focus:bg-white/[0.04] focus:text-white focus:outline-none"
+              className="flex w-full items-center justify-between border-b border-[#2B3139] px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white/58 transition-colors last:border-b-0 hover:bg-[#1E2329] hover:text-white focus:bg-[#1E2329] focus:text-white focus:outline-none"
             >
               {item.title}
               <ExternalLink className="h-3.5 w-3.5 text-white/35" />

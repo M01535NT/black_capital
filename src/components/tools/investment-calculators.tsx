@@ -40,7 +40,7 @@ function Field({
   return (
     <label className="block">
       <span className="property-tag-type text-white/48">{label}</span>
-      <span className="mt-2 flex items-center gap-2 border border-white/[0.1] bg-white/[0.03] focus-within:border-[var(--color-accent)]">
+      <span className="mt-2 flex items-center gap-2 border border-[#2B3139] bg-[#1E2329] focus-within:border-[var(--color-accent)]">
         <input
           type="text"
           inputMode="decimal"
@@ -67,7 +67,7 @@ function ResultRow({
   highlight?: boolean;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-t border-white/[0.06] py-3 first:border-t-0">
+    <div className="flex items-baseline justify-between gap-4 border-t border-[#2B3139] py-3 first:border-t-0">
       <span className="property-tag-type text-white/48">{label}</span>
       <span
         className={
@@ -102,9 +102,9 @@ function ToolShell({
   return (
     <article
       id={id}
-      className="scroll-mt-28 border border-white/[0.08] bg-black/25"
+      className="scroll-mt-28 border border-[#2B3139] bg-black/25"
     >
-      <header className="flex items-start justify-between gap-4 border-b border-white/[0.08] p-5 sm:p-6">
+      <header className="flex items-start justify-between gap-4 border-b border-[#2B3139] p-5 sm:p-6">
         <div>
           <p className="property-tag-type text-[var(--color-accent)]">{category}</p>
           <h3 className="mt-2 text-display-3 text-white">{title}</h3>
@@ -115,7 +115,7 @@ function ToolShell({
         </span>
       </header>
       <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-2">{children}</div>
-      <p className="border-t border-white/[0.08] p-5 text-body-sm leading-relaxed text-white/45 sm:p-6">{assumptions}</p>
+      <p className="border-t border-[#2B3139] p-5 text-body-sm leading-relaxed text-white/45 sm:p-6">{assumptions}</p>
     </article>
   );
 }

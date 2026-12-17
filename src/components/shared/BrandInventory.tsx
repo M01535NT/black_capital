@@ -248,8 +248,8 @@ export async function BrandInventory({
                             delay={index * 0.08}
                             className="min-w-[82vw] snap-center sm:min-w-[62vw] lg:min-w-0"
                         >
-                            <article className="group relative flex h-full flex-col overflow-hidden border border-white/[0.08] bg-white/[0.025] transition-colors duration-500 hover:border-[var(--color-accent)]/35">
-                                <div className="relative aspect-[4/3] overflow-hidden bg-white/[0.02]">
+                            <article className="group relative flex h-full flex-col overflow-hidden border border-[#2B3139] bg-[#1E2329] transition-colors duration-500 hover:border-[var(--color-accent)]/35">
+                                <div className="relative aspect-[4/3] overflow-hidden bg-[#1E2329]">
                                     <Image
                                         src={imageSrc}
                                         alt={imageAlt}
@@ -297,7 +297,7 @@ export async function BrandInventory({
                                         </Link>
                                         <Link
                                             href={href}
-                                            className="inline-flex flex-1 items-center justify-center gap-2 border border-white/10 px-4 py-2.5 property-tag-type text-white/75 transition-colors hover:border-[var(--color-accent)]/30 hover:text-white"
+                                            className="inline-flex flex-1 items-center justify-center gap-2 border border-[#2B3139] px-4 py-2.5 property-tag-type text-white/75 transition-colors hover:border-[var(--color-accent)]/30 hover:text-white"
                                         >
                                             Pedir detalles
                                         </Link>

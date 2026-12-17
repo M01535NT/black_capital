@@ -69,7 +69,7 @@ export function AdminTopbarActions() {
             variant="outline"
             size="icon"
             onClick={() => setOpen((current) => !current)}
-            className="relative h-9 w-9 rounded-full border-white/[0.12] bg-white/[0.025] text-white"
+            className="relative h-9 w-9 rounded-full border-[#2B3139] bg-[#1E2329] text-white"
           >
             <Bell className="h-4 w-4" />
             {unread > 0 && (
@@ -82,9 +82,9 @@ export function AdminTopbarActions() {
         {open && (
           <>
             <button className="fixed inset-0 z-20 cursor-default" onClick={() => setOpen(false)} aria-label="Cerrar notificaciones" />
-            <div className="fixed left-3 right-3 top-16 z-30 border border-white/[0.08] bg-[#0b0b0b] shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80">
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
-                <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-white">Notificaciones</p>
+            <div className="fixed left-3 right-3 top-16 z-30 border border-[#2B3139] bg-[#0B0E11] shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80">
+              <div className="flex items-center justify-between border-b border-[#2B3139] px-4 py-3">
+                <p className="font-display text-xs font-bold uppercase tracking-[0.04em] text-white">Notificaciones</p>
                 {unread > 0 && (
                   <button onClick={markAllRead} className="gold-ink text-xs hover:text-white">
                     Marcar leídas
@@ -98,7 +98,7 @@ export function AdminTopbarActions() {
                   items.map((item) => {
                     const body = item.body;
                     const content = (
-                      <div className={`border-b border-white/[0.06] px-4 py-3 ${item.read_at ? "bg-transparent" : "bg-[var(--color-accent)]/5"}`}>
+                      <div className={`border-b border-[#2B3139] px-4 py-3 ${item.read_at ? "bg-transparent" : "bg-[var(--color-accent)]/5"}`}>
                         <p className="text-sm font-medium text-white">{item.title}</p>
                         {body && (
                           body.includes("<")

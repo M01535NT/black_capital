@@ -82,7 +82,7 @@ export function BusinessLines() {
     <div className="mx-auto mb-10 flex max-w-[100rem] flex-col justify-between gap-6 px-6 sm:px-10 lg:flex-row lg:items-end lg:px-16">
       <Reveal><p className="mb-4 property-tag-type gold-ink">Tres maneras de avanzar</p><h2 className="max-w-2xl text-display-2 leading-display tracking-headline text-white">Encuentra tu lugar.</h2></Reveal>
       <nav aria-label="Líneas de negocio" className="flex flex-wrap gap-5">
-        {LINES.map((line, i) => <button key={line.category} data-scene-control type="button" onClick={() => jump(i)} className="min-h-11 border-b border-white/20 property-tag-type text-white/55 transition-colors hover:text-[var(--color-accent)] aria-pressed:border-[var(--color-accent)] aria-pressed:text-[var(--color-accent)]">0{i + 1} · {line.category}</button>)}
+        {LINES.map((line, i) => <button key={line.category} data-scene-control type="button" onClick={() => jump(i)} className="min-h-11 border-b border-[#2B3139] property-tag-type text-white/55 transition-colors hover:text-[var(--color-accent)] aria-pressed:border-[var(--color-accent)] aria-pressed:text-[var(--color-accent)]">0{i + 1} · {line.category}</button>)}
       </nav>
     </div>
     <div className="mx-auto max-w-[100rem] px-3 sm:px-6 lg:px-10">

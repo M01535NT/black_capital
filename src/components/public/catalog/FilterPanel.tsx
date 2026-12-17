@@ -24,7 +24,7 @@ interface FilterPanelProps {
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-t border-white/[0.07] py-5 first:border-t-0 first:pt-0">
+    <div className="border-t border-[#2B3139] py-5 first:border-t-0 first:pt-0">
       <p className="mb-3 property-tag-type text-white/40">{label}</p>
       {children}
     </div>
@@ -74,7 +74,7 @@ function PillGroup({
 }
 
 const numberInput =
-  "h-11 w-full border border-white/[0.1] bg-background/70 px-4 text-body-sm text-white outline-none transition-colors duration-200 ease-out placeholder:text-white/35 focus:border-[var(--color-accent)]";
+  "h-11 w-full border border-[#2B3139] bg-background/70 px-4 text-body-sm text-white outline-none transition-colors duration-200 ease-out placeholder:text-white/35 focus:border-[var(--color-accent)]";
 
 export function FilterPanel({
   filters,
@@ -88,13 +88,13 @@ export function FilterPanel({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+      <div className="flex items-center justify-between border-b border-[#2B3139] px-5 py-4">
         <p className="property-tag-type gold-ink">Filtros</p>
         <button
           type="button"
           onClick={onClose}
           aria-label="Cerrar filtros"
-          className="flex h-9 w-9 items-center justify-center border border-white/12 text-white/65 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
+          className="flex h-9 w-9 items-center justify-center border border-[#2B3139] text-white/65 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/50 hover:text-[var(--color-accent)]"
         >
           <X className="size-4" />
         </button>
@@ -196,7 +196,7 @@ export function FilterPanel({
         </Section>
       </div>
 
-      <div className="flex items-center gap-3 border-t border-white/[0.08] p-4">
+      <div className="flex items-center gap-3 border-t border-[#2B3139] p-4">
         {hasAnyFilter(filters) && (
           <button
             type="button"
@@ -212,7 +212,7 @@ export function FilterPanel({
         <button
           type="button"
           onClick={onClose}
-          className="brushed-gold premium-cta ml-auto inline-flex min-h-11 flex-1 items-center justify-center rounded-none active:scale-[0.98]"
+          className="brushed-gold premium-cta ml-auto inline-flex min-h-11 flex-1 items-center justify-center rounded-lg active:scale-[0.98]"
         >
           Ver {resultCount} {resultCount === 1 ? "propiedad" : "propiedades"}
         </button>

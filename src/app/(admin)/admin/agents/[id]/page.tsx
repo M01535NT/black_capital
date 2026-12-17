@@ -62,7 +62,7 @@ export default async function AgentDetailPage({
             <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                     <Link href="/admin/agents">
-                        <Button variant="outline" size="icon" className="h-8 w-8 border-white/[0.12] bg-white/[0.025] text-white/70 hover:text-[var(--color-accent)]">
+                        <Button variant="outline" size="icon" className="h-8 w-8 border-[#2B3139] bg-[#1E2329] text-white/70 hover:text-[var(--color-accent)]">
                             <ChevronLeft className="h-4 w-4" />
                         </Button>
                     </Link>
@@ -79,7 +79,7 @@ export default async function AgentDetailPage({
                         <AgentDeleteButton agentId={id} agentName={agent.full_name} />
                     )}
                     <Link href={`/admin/agents/${id}/edit`}>
-                        <Button variant="outline" className="gap-2 border-white/[0.12] bg-white/[0.025] text-white hover:text-[var(--color-accent)]">
+                        <Button variant="outline" className="gap-2 border-[#2B3139] bg-[#1E2329] text-white hover:text-[var(--color-accent)]">
                             <Edit className="w-4 h-4" /> Editar Datos
                         </Button>
                     </Link>
@@ -115,7 +115,7 @@ export default async function AgentDetailPage({
                         </div>
 
                         {/* Contact */}
-                        <div className="space-y-3 border-t border-white/[0.06] pt-3">
+                        <div className="space-y-3 border-t border-[#2B3139] pt-3">
                             {agent.email && (
                                 <a href={`mailto:${agent.email}`}
                                     className="flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-[var(--color-accent)]"
@@ -143,7 +143,7 @@ export default async function AgentDetailPage({
 
                         {/* Bio */}
                         {agent.bio && (
-                            <div className="border-t border-white/[0.06] pt-3">
+                            <div className="border-t border-[#2B3139] pt-3">
                                 <p className="text-sm leading-relaxed text-white/60">{agent.bio}</p>
                             </div>
                         )}
@@ -177,10 +177,10 @@ export default async function AgentDetailPage({
                                     key={prop.id}
                                     href={`/inventario/${prop.slug || prop.id}`}
                                     target="_blank"
-                                    className="group flex items-center gap-4 border border-white/[0.08] bg-white/[0.025] p-4 transition-colors hover:border-[var(--color-accent)]/25"
+                                    className="group flex items-center gap-4 border border-[#2B3139] bg-[#1E2329] p-4 transition-colors hover:border-[var(--color-accent)]/25"
                                 >
                                     {/* Thumbnail */}
-                                    <div className="h-16 w-16 shrink-0 overflow-hidden border border-white/[0.06] bg-white/[0.035]">
+                                    <div className="h-16 w-16 shrink-0 overflow-hidden border border-[#2B3139] bg-[#1E2329]">
                                         {prop.cover_image ? (
                                             <Image
                                                 src={prop.cover_image}
@@ -202,10 +202,10 @@ export default async function AgentDetailPage({
                                             {prop.title}
                                         </p>
                                         <div className="mt-1 flex items-center gap-2 text-xs text-white/50">
-                                            <Badge variant="outline" className="h-auto border-white/[0.08] bg-white/[0.025] px-1.5 py-0 text-caption text-white/60">
+                                            <Badge variant="outline" className="h-auto border-[#2B3139] bg-[#1E2329] px-1.5 py-0 text-caption text-white/60">
                                                 {prop.business_type}
                                             </Badge>
-                                            <Badge variant="outline" className="h-auto border-white/[0.08] bg-white/[0.025] px-1.5 py-0 text-caption text-white/60">
+                                            <Badge variant="outline" className="h-auto border-[#2B3139] bg-[#1E2329] px-1.5 py-0 text-caption text-white/60">
                                                 {prop.property_use}
                                             </Badge>
                                             <span className="text-[var(--color-accent)] font-numerics font-bold">

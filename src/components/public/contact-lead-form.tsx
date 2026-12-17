@@ -21,8 +21,8 @@ const goals: Record<string, string> = {
   "poner-en-renta": "Rentar", "consultar-propiedad": "Consultar una propiedad",
   "solicitar-visita": "Solicitar una visita", asesoria: "Asesoría", invertir: "Asesoría",
 };
-const fieldClass = "h-11 w-full rounded-none border border-white/12 bg-[#0b0b0b] px-3 text-body-sm text-white outline-none focus:border-[var(--color-accent)] sm:h-12 sm:text-body";
-const inputClass = "h-11 rounded-none border-white/12 bg-white/[0.035] sm:h-12";
+const fieldClass = "h-11 w-full rounded-lg border border-[#2B3139] bg-[#1E2329] px-3 text-body-sm text-white outline-none focus:border-[var(--color-accent)] sm:h-12 sm:text-body";
+const inputClass = "h-11 rounded-lg border-[#2B3139] bg-[#1E2329] sm:h-12";
 const labelClass = "block space-y-2 text-body-sm text-white/75";
 
 export function ContactLeadForm({ ownerGoal, onOwnerGoalChange }: {
@@ -104,7 +104,7 @@ export function ContactLeadForm({ ownerGoal, onOwnerGoalChange }: {
   }
 
   if (status === "success") return (
-    <div className="border border-[var(--color-accent)]/30 bg-white/[0.03] p-6 sm:p-8" role="status">
+    <div className="border border-[var(--color-accent)]/30 bg-[#1E2329] p-6 sm:p-8" role="status">
       <CheckCircle2 className="mb-5 h-9 w-9 text-[var(--color-accent)]" aria-hidden="true" />
       <h3 className="mb-3 text-display-3 text-white">Solicitud registrada</h3>
       <p className="text-body leading-relaxed text-white/65">
@@ -116,7 +116,7 @@ export function ContactLeadForm({ ownerGoal, onOwnerGoalChange }: {
   return (
     <form onSubmit={onSubmit} className="space-y-5" aria-label={isOwner ? "Solicitud para propietarios" : "Solicitud de contacto"}>
       <input type="text" name="company_honeypot" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      {hasProperty && <div className="flex items-start justify-between gap-4 border border-[var(--color-accent)]/30 bg-white/[0.03] p-4">
+      {hasProperty && <div className="flex items-start justify-between gap-4 border border-[var(--color-accent)]/30 bg-[#1E2329] p-4">
         <div className="min-w-0"><p className="property-tag-type text-[var(--color-accent)]">Tu consulta sobre</p><p className="mt-2 break-words text-body text-white">{title}</p></div>
         <button type="button" onClick={() => setPropertyRemoved(true)} aria-label="Quitar inmueble" className="shrink-0 p-2 text-white/70 hover:text-white focus-visible:outline focus-visible:outline-[var(--color-accent)]"><X className="h-5 w-5" /></button>
         {propertyId && <input type="hidden" name="property_id" value={propertyId} />}
@@ -134,14 +134,14 @@ export function ContactLeadForm({ ownerGoal, onOwnerGoalChange }: {
         <label className={labelClass}>Correo electrónico<Input name="email" required type="email" autoComplete="email" className={inputClass} /></label>
       </div>
       <label className={labelClass}>WhatsApp o teléfono <span className="text-white/45">(opcional)</span><Input name="phone" type="tel" autoComplete="tel" aria-label="WhatsApp o teléfono" className={inputClass} /></label>
-      {!isOwner && <label className={labelClass}>Cuéntanos qué necesitas <span className="text-white/45">(opcional)</span><textarea name="message" rows={3} maxLength={4000} placeholder="Zona, tipo de propiedad y qué quieres hacer." className="w-full resize-y border border-white/12 bg-white/[0.035] px-3 py-3 text-body-sm text-white outline-none focus:border-[var(--color-accent)] sm:text-body" /></label>}
+      {!isOwner && <label className={labelClass}>Cuéntanos qué necesitas <span className="text-white/45">(opcional)</span><textarea name="message" rows={3} maxLength={4000} placeholder="Zona, tipo de propiedad y qué quieres hacer." className="w-full resize-y rounded-lg border border-[#2B3139] bg-[#1E2329] px-3 py-3 text-body-sm text-white outline-none focus:border-[var(--color-accent)] sm:text-body" /></label>}
       <label className="flex items-start gap-3 text-[0.68rem] font-semibold uppercase leading-snug tracking-[0.08em] text-white/58 sm:text-caption">
         <input name="privacy_accepted" type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-accent)]" />
         <span>Acepto el <Link href="/legal/aviso-privacidad" className="underline underline-offset-4">aviso de privacidad</Link> y autorizo que me contacten sobre este mensaje.</span>
       </label>
       {readOnly && <p role="status" className="text-body-sm text-white/65">Los envíos están desactivados en esta vista previa.</p>}
       {status === "error" && <p role="alert" className="text-body text-red-400">{errorMessage} Tus datos se conservan.</p>}
-      <Button type="submit" disabled={readOnly || status === "submitting"} className="brushed-gold min-h-11 w-full rounded-full px-7 text-body-sm font-bold sm:min-h-[48px] sm:w-auto sm:text-body">
+      <Button type="submit" disabled={readOnly || status === "submitting"} className="brushed-gold min-h-11 w-full rounded-lg px-7 text-body-sm font-bold sm:min-h-[48px] sm:w-auto sm:text-body">
         {status === "submitting" ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : null}
         {status === "submitting" ? "Enviando" : isOwner ? "Solicitar orientación" : "Enviar mensaje"}
         {status !== "submitting" && <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />}

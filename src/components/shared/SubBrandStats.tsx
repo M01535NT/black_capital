@@ -39,7 +39,7 @@ export function SubBrandStats({
         <section
             id={`${brand}-stats`}
             aria-label={`Indicadores de ${brand}`}
-            className={`relative border-y border-white/[0.06] bg-white/[0.02] ${SPACING[spacing]}`}
+            className={`relative border-y border-[#2B3139] bg-[#1E2329] ${SPACING[spacing]}`}
         >
             <div
                 aria-hidden="true"
@@ -60,7 +60,7 @@ export function SubBrandStats({
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7 lg:gap-5">
                     {stats.map((stat, index) => (
                         <ScrollReveal key={stat.label} delay={index * 0.07} className="h-full">
-                            <article className="group flex h-full min-h-[180px] flex-col justify-between border border-white/[0.08] bg-background/60 p-6 transition-colors duration-500 hover:border-[var(--color-accent)]/35">
+                            <article className="group flex h-full min-h-[180px] flex-col justify-between border border-[#2B3139] bg-background/60 p-6 transition-colors duration-500 hover:border-[var(--color-accent)]/35">
                                 <span className="property-tag-type gold-ink">
                                     {String(index + 1).padStart(2, "0")}
                                 </span>

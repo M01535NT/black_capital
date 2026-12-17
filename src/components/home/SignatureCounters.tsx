@@ -73,7 +73,7 @@ function CounterItem({
   return (
     <div
       ref={counterRef}
-      className={`relative min-w-0 border-white/[0.08] px-6 py-10 sm:px-8 lg:py-14 ${
+      className={`relative min-w-0 border-[#2B3139] px-6 py-10 sm:px-8 lg:py-14 ${
         index % 2 === 0 ? "border-r" : ""
       } ${index < 2 ? "border-b lg:border-b-0" : ""} lg:border-r lg:last:border-r-0`}
     >
@@ -96,7 +96,7 @@ export function SignatureCounters() {
   return (
     <section
       aria-label="Indicadores comerciales Black Capital"
-      className="relative border-b border-white/[0.08] bg-white/[0.015]"
+      className="relative border-b border-[#2B3139] bg-[#1E2329]"
     >
       <div
         aria-hidden="true"

@@ -4,16 +4,16 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const adminCardClass =
-    "min-w-0 max-w-full border border-white/[0.08] bg-white/[0.025] shadow-[0_18px_70px_rgba(0,0,0,0.24)]";
+    "min-w-0 max-w-full border border-[#2B3139] bg-[#1E2329] shadow-[0_18px_70px_rgba(0,0,0,0.24)]";
 
 export const adminBadgeClass =
-    "border border-white/[0.08] bg-white/[0.035] text-white/62";
+    "border border-[#2B3139] bg-[#1E2329] text-white/62";
 
 export const adminBadgeAccentClass =
     "border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10 text-[var(--color-accent)]";
 
 export const adminBadgeMutedClass =
-    "border border-white/[0.06] bg-white/[0.025] text-white/45";
+    "border border-[#2B3139] bg-[#1E2329] text-white/45";
 
 export const adminNoticeClass =
     "border border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 px-3 py-2 text-body-sm text-[var(--color-accent)]";
@@ -32,10 +32,10 @@ export function AdminPageHeader({
     const Icon = action?.icon;
 
     return (
-        <div className="flex min-w-0 flex-col gap-5 border-b border-white/[0.06] pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex min-w-0 flex-col gap-5 border-b border-[#2B3139] pb-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0">
                 {eyebrow && (
-                    <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] gold-ink">
+                    <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.04em] gold-ink">
                         {eyebrow}
                     </p>
                 )}
@@ -51,7 +51,7 @@ export function AdminPageHeader({
             {action && (
                 <Link
                     href={action.href}
-                    className="brushed-gold inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold"
+                    className="brushed-gold inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 text-sm font-bold"
                 >
                     {Icon && <Icon className="h-4 w-4" aria-hidden="true" />}
                     {action.label}
@@ -83,7 +83,7 @@ export function AdminStatCard({
                     className={cn(
                         "flex h-10 w-10 items-center justify-center border",
                         accent === "gold" && "gold-gradient border-[var(--color-accent)]/25 text-black",
-                        accent === "muted" && "border-white/[0.08] bg-white/[0.035] text-white/60",
+                        accent === "muted" && "border-[#2B3139] bg-[#1E2329] text-white/60",
                     )}
                 >
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function AdminStatCard({
                 {href && <ArrowRight className="h-4 w-4 text-white/20 transition-all group-hover:translate-x-1 group-hover:text-[var(--color-accent)]" />}
             </div>
             <p className="text-4xl leading-none text-white">{value}</p>
-            <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white/42">{label}</p>
+            <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.04em] text-white/42">{label}</p>
             {note && <p className="mt-2 text-xs leading-5 text-white/50">{note}</p>}
         </div>
     );
@@ -113,7 +113,7 @@ export function AdminSectionCard({
     return (
         <section className={cn(adminCardClass, "p-5", className)}>
             <div className="mb-5 flex min-w-0 items-center justify-between gap-4">
-                <h2 className="min-w-0 text-[11px] font-bold uppercase tracking-[0.18em] text-white/48">{title}</h2>
+                <h2 className="min-w-0 text-[11px] font-bold uppercase tracking-[0.04em] text-white/48">{title}</h2>
                 {action && (
                     <Link href={action.href} className="text-[11px] font-bold uppercase tracking-[0.14em] gold-ink">
                         {action.label}
@@ -144,7 +144,7 @@ export function AdminEmptyState({
             <h3 className="text-xl text-white">{title}</h3>
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-white/55">{description}</p>
             {action && (
-                <Link href={action.href} className="brushed-gold mt-6 inline-flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-bold">
+                <Link href={action.href} className="brushed-gold mt-6 inline-flex min-h-11 items-center justify-center rounded-lg px-6 text-sm font-bold">
                     {action.label}
                 </Link>
             )}

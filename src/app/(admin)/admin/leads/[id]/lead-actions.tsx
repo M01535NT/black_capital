@@ -92,7 +92,7 @@ export function LeadActions({ leadId, currentStatus, showInline }: LeadActionsPr
                                 "border px-3 py-1.5 text-xs font-medium transition-all",
                                 opt.value === status
                                     ? opt.color
-                                    : "border-white/[0.08] bg-transparent text-white/50 hover:border-white/[0.18] hover:text-white"
+                                    : "border-[#2B3139] bg-transparent text-white/50 hover:border-[#2B3139] hover:text-white"
                             )}
                         >
                             {opt.label}
@@ -100,7 +100,7 @@ export function LeadActions({ leadId, currentStatus, showInline }: LeadActionsPr
                     ))}
                 </div>
 
-                <div className="space-y-2 border-t border-white/[0.06] pt-2">
+                <div className="space-y-2 border-t border-[#2B3139] pt-2">
                     <Textarea
                         placeholder="Agregar nota de seguimiento..."
                         value={notes}
@@ -135,7 +135,7 @@ export function LeadActions({ leadId, currentStatus, showInline }: LeadActionsPr
             {open && (
                 <>
                     <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-                    <div className="absolute top-full mt-1 right-0 z-20 min-w-[180px] overflow-hidden border border-white/[0.08] bg-[#050505] py-1 shadow-2xl">
+                    <div className="absolute top-full mt-1 right-0 z-20 min-w-[180px] overflow-hidden border border-[#2B3139] bg-[#0B0E11] py-1 shadow-2xl">
                         {STATUS_OPTIONS.map((opt) => (
                             <button
                                 key={opt.value}
@@ -145,7 +145,7 @@ export function LeadActions({ leadId, currentStatus, showInline }: LeadActionsPr
                                     "w-full text-left px-3 py-2 text-sm transition-colors flex items-center gap-2",
                                     opt.value === status
                                         ? "text-[var(--color-accent)] font-medium bg-[var(--color-accent)]/5"
-                                        : "text-white/70 hover:bg-white/[0.04]"
+                                        : "text-white/70 hover:bg-[#1E2329]"
                                 )}
                             >
                                 <span className={cn("h-2 w-2", opt.dot)} />

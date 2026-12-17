@@ -47,12 +47,12 @@ export function PropertyFAQ({
     const [open, setOpen] = useState<number | null>(0);
 
     return (
-        <div className="border-b border-white/[0.1]">
+        <div className="border-b border-[#2B3139]">
             {faqs.map((faq, index) => {
                 const isOpen = open === index;
                 const panelId = `prop-faq-${index}`;
                 return (
-                    <div key={faq.q} className="border-t border-white/[0.1]">
+                    <div key={faq.q} className="border-t border-[#2B3139]">
                         <button
                             type="button"
                             onClick={() => setOpen(isOpen ? null : index)}

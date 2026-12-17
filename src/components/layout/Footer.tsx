@@ -47,7 +47,7 @@ export async function Footer() {
         <footer
             role="contentinfo"
             aria-label="Pie de página"
-            className={`${brandFont.className} relative mt-auto w-full overflow-hidden border-t border-[#d2a73c]/30 bg-[#080808]`}
+            className={`${brandFont.className} relative mt-auto w-full overflow-hidden border-t border-[#2B3139] bg-[#0B0E11]`}
         >
             <div className="relative mx-auto max-w-[90rem] px-6 pb-8 pt-16 sm:px-10 sm:pt-20 lg:px-16">
                 <div
@@ -75,7 +75,7 @@ export async function Footer() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         title={`${social.name} · ${handle}`}
-                                        className="flex h-11 w-11 items-center justify-center border border-white/15 text-white/50 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)] focus-visible:border-[var(--color-accent)]/40 focus-visible:text-[var(--color-accent)] focus-visible:outline-none sm:h-11 sm:w-11"
+                                        className="flex h-11 w-11 items-center justify-center border border-[#2B3139] text-white/50 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)] focus-visible:border-[var(--color-accent)]/40 focus-visible:text-[var(--color-accent)] focus-visible:outline-none sm:h-11 sm:w-11"
                                         aria-label={`${social.name} (${handle})`}
                                     >
                                         <social.icon className="h-4 w-4" aria-hidden="true" />
@@ -87,7 +87,7 @@ export async function Footer() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 title={`WhatsApp · ${CONTACT_CONFIG.phone}`}
-                                className="flex h-11 w-11 items-center justify-center border border-white/15 text-white/50 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)] focus-visible:border-[var(--color-accent)]/40 focus-visible:text-[var(--color-accent)] focus-visible:outline-none sm:h-11 sm:w-11"
+                                className="flex h-11 w-11 items-center justify-center border border-[#2B3139] text-white/50 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)] focus-visible:border-[var(--color-accent)]/40 focus-visible:text-[var(--color-accent)] focus-visible:outline-none sm:h-11 sm:w-11"
                                 aria-label="WhatsApp"
                             >
                                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -97,12 +97,12 @@ export async function Footer() {
 
                     {/* Marcas */}
                     <div className="col-span-1 space-y-5 md:col-span-3">
-                        <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d2a73c]">Marcas</h4>
+                        <h4 className="text-sm font-semibold text-[#EAECEF]">Marcas</h4>
                         <ul className="space-y-3">
                             {brandLinks.map((link) => (
                                 <li key={link.name}>
                                     <Link href={link.href} className="group flex min-h-11 flex-col justify-center">
-                                        <span className="text-lg font-semibold uppercase tracking-[0.04em] text-[#f5f2eb] transition-colors group-hover:text-[var(--color-accent)]">
+                                        <span className="text-lg font-semibold uppercase tracking-[0.04em] text-[#EAECEF] transition-colors group-hover:text-[var(--color-accent)]">
                                             {link.name}
                                         </span>
                                         <span className="mt-0.5 text-xs uppercase tracking-[0.14em] text-white/45">{link.desc}</span>
@@ -114,7 +114,7 @@ export async function Footer() {
 
                     {/* Corporativo */}
                     <div className="col-span-1 space-y-5 md:col-span-2">
-                        <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d2a73c]">Corporativo</h4>
+                        <h4 className="text-sm font-semibold text-[#EAECEF]">Corporativo</h4>
                         <ul className="space-y-3">
                             {corpLinks.map((link) => (
                                 <li key={link.name}>
@@ -131,7 +131,7 @@ export async function Footer() {
 
                     {/* Contacto */}
                     <div className="col-span-2 space-y-5 md:col-span-3">
-                        <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d2a73c]">Contacto</h4>
+                        <h4 className="text-sm font-semibold text-[#EAECEF]">Contacto</h4>
                         <ul className="space-y-3 text-sm leading-relaxed text-white/65">
                             <li>
                                 <a
@@ -177,7 +177,7 @@ export async function Footer() {
                 </p>
 
                 {/* Bottom bar */}
-                <div className="flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-6 md:flex-row">
+                <div className="flex flex-col items-center justify-between gap-4 border-t border-[#2B3139] pt-6 md:flex-row">
                     <p className="text-xs tracking-[0.02em] text-white/50">
                         © {new Date().getFullYear()} Black Capital. Todos los derechos reservados.
                     </p>

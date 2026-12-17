@@ -50,7 +50,7 @@ export default function NosotrosPage() {
           <p className="mb-4 property-tag-type text-[var(--color-accent)]">Nuestro equipo</p>
           <h2 id="equipo-title" className="max-w-xl text-display-2 text-white leading-display tracking-headline">Personas, antes que propiedades.</h2>
           <div className="mt-10 space-y-8">
-            {miembros.map((miembro, index) => <article key={miembro.nombre} className="flex gap-5 border-t border-white/15 pt-6"><span className="pt-1 text-caption text-[var(--color-accent)]">0{index + 1}</span><div><p className="mb-2 property-tag-type text-white/45">{miembro.cargo}</p><h3 className="text-display-3 text-white">{miembro.nombre}</h3><p className="mt-3 max-w-md text-body leading-relaxed text-white/60">{miembro.descripcion}</p></div></article>)}
+            {miembros.map((miembro, index) => <article key={miembro.nombre} className="flex gap-5 border-t border-[#2B3139] pt-6"><span className="pt-1 text-caption text-[var(--color-accent)]">0{index + 1}</span><div><p className="mb-2 property-tag-type text-white/45">{miembro.cargo}</p><h3 className="text-display-3 text-white">{miembro.nombre}</h3><p className="mt-3 max-w-md text-body leading-relaxed text-white/60">{miembro.descripcion}</p></div></article>)}
           </div>
         </div>
         <figure className="lg:col-span-5 lg:pt-20">
@@ -72,11 +72,11 @@ export default function NosotrosPage() {
       <section id="historia" aria-labelledby="historia-title" className="mx-auto max-w-[90rem] scroll-mt-28 px-6 py-20 sm:px-10 lg:px-16 lg:py-32">
         <p className="mb-4 property-tag-type text-[var(--color-accent)]">Nuestra trayectoria</p>
         <h2 id="historia-title" className="max-w-2xl text-display-2 text-white leading-display tracking-headline">Hecha en Tijuana.<br />En constante evolución.</h2>
-        <ol className="mt-12 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">{hitos.map((hito) => <li key={hito.anio} className="border-t border-white/20 pt-6"><span className="text-display-2 tabular-nums text-[var(--color-accent)]">{hito.anio}</span><h3 className="mb-3 mt-5 text-body-lg text-white">{hito.titulo}</h3><p className="max-w-xs text-body-sm leading-relaxed text-white/55">{hito.descripcion}</p></li>)}</ol>
+        <ol className="mt-12 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">{hitos.map((hito) => <li key={hito.anio} className="border-t border-[#2B3139] pt-6"><span className="text-display-2 tabular-nums text-[var(--color-accent)]">{hito.anio}</span><h3 className="mb-3 mt-5 text-body-lg text-white">{hito.titulo}</h3><p className="max-w-xs text-body-sm leading-relaxed text-white/55">{hito.descripcion}</p></li>)}</ol>
       </section>
 
       <section id="contacto" aria-labelledby="contacto-title" className="mx-auto max-w-[90rem] scroll-mt-28 px-6 pb-20 sm:px-10 lg:px-16 lg:pb-28">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-[1.5rem] bg-white/[0.04] px-6 py-10 sm:p-12 lg:flex-row lg:items-center"><div><p className="mb-3 property-tag-type text-[var(--color-accent)]">Contacto directo</p><h2 id="contacto-title" className="text-display-2 leading-display tracking-headline text-white">Conversemos.</h2></div><Link href="/contacto" className="brushed-gold inline-flex min-h-14 items-center gap-8 rounded-full px-8 text-body-sm font-semibold text-black">Hablar con el equipo<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
+        <div className="flex flex-col items-start justify-between gap-8 rounded-[1.5rem] bg-[#1E2329] px-6 py-10 sm:p-12 lg:flex-row lg:items-center"><div><p className="mb-3 property-tag-type text-[var(--color-accent)]">Contacto directo</p><h2 id="contacto-title" className="text-display-2 leading-display tracking-headline text-white">Conversemos.</h2></div><Link href="/contacto" className="brushed-gold inline-flex min-h-14 items-center gap-8 rounded-lg px-8 text-body-sm font-semibold text-black">Hablar con el equipo<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
       </section>
     </div>
   );

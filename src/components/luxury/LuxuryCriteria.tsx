@@ -63,7 +63,7 @@ export function LuxuryCriteria() {
     <section
       id="luxury-stats"
       aria-label="Criterios residenciales Black Luxury"
-      className="relative overflow-hidden border-y border-white/[0.06] bg-white/[0.02]"
+      className="relative overflow-hidden border-y border-[#2B3139] bg-[#1E2329]"
     >
       <div
         aria-hidden="true"
@@ -85,7 +85,7 @@ export function LuxuryCriteria() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="hidden lg:col-span-7 lg:block">
             <div className="sticky top-28">
-              <div className="relative aspect-[4/5] overflow-hidden border border-white/[0.08] bg-white/[0.02]">
+              <div className="relative aspect-[4/5] overflow-hidden border border-[#2B3139] bg-[#1E2329]">
                 <AnimatePresence initial={false}>
                   <motion.div
                     key={`${active.image}-${active.position}`}
@@ -124,9 +124,9 @@ export function LuxuryCriteria() {
                   ref={(node) => {
                     itemRefs.current[index] = node;
                   }}
-                  className="group border-b border-white/[0.08] py-7 first:pt-0 last:border-b-0"
+                  className="group border-b border-[#2B3139] py-7 first:pt-0 last:border-b-0"
                 >
-                  <div className="relative mb-5 aspect-[16/10] overflow-hidden border border-white/[0.08] lg:hidden">
+                  <div className="relative mb-5 aspect-[16/10] overflow-hidden border border-[#2B3139] lg:hidden">
                     <Image
                       src={item.image}
                       alt={`${item.value} residencial Black Luxury`}
@@ -143,7 +143,7 @@ export function LuxuryCriteria() {
                     <span
                       aria-hidden="true"
                       className={`h-px flex-1 origin-left transition-transform duration-700 ${
-                        isActive ? "scale-x-100 bg-[var(--color-accent)]/45" : "scale-x-75 bg-white/[0.08]"
+                        isActive ? "scale-x-100 bg-[var(--color-accent)]/45" : "scale-x-75 bg-[#1E2329]"
                       }`}
                     />
                   </div>

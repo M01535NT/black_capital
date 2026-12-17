@@ -44,7 +44,7 @@ function Slider({
         aria-label={ariaLabel}
         aria-valuetext={valueLabel}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="slider-gold h-1 w-full cursor-pointer appearance-none bg-white/[0.14]"
+        className="slider-gold h-1 w-full cursor-pointer appearance-none bg-[#1E2329]"
       />
     </div>
   );
@@ -78,7 +78,7 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
     }).format(amount);
 
   return (
-    <div className="border border-white/[0.08] bg-white/[0.02]">
+    <div className="border border-[#2B3139] bg-[#1E2329]">
       <div className="grid grid-cols-1 gap-8 p-5 sm:p-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
         {/* Resultado protagonista */}
         <div>
@@ -90,7 +90,7 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
             {fmt(monthlyPayment)}
           </p>
           <div
-            className="mt-5 flex h-1.5 overflow-hidden bg-white/[0.12]"
+            className="mt-5 flex h-1.5 overflow-hidden bg-[#1E2329]"
             role="img"
             aria-label={`Enganche ${downPayment} por ciento del precio`}
           >
@@ -109,7 +109,7 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
         </div>
 
         {/* Controles */}
-        <div className="flex flex-col gap-6 border-t border-white/[0.08] pt-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+        <div className="flex flex-col gap-6 border-t border-[#2B3139] pt-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
           <Slider
             label="Enganche"
             valueLabel={`${downPayment}% · ${fmt(downAmount)}`}

@@ -35,7 +35,7 @@ export function OwnerJourney() {
             <h1 className="max-w-4xl text-display-1 leading-hero tracking-tight text-white text-balance">Tu inmueble.<br />Su siguiente capítulo.</h1>
             <p className="mt-6 max-w-md text-body-fluid leading-relaxed text-white/75">Una estrategia para vender o rentar, desde el primer paso.</p>
             <div className="mt-8 flex flex-wrap gap-3" role="group" aria-label="Qué quieres hacer con tu inmueble">
-              {["Vender", "Poner en renta"].map((option) => <button key={option} type="button" onClick={() => setGoal(option)} aria-pressed={goal === option} className={`inline-flex min-h-12 items-center gap-2 rounded-full border px-6 text-body font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] ${goal === option ? "brushed-gold border-[var(--color-accent)] text-black" : "border-white/35 bg-black/20 text-white backdrop-blur-sm hover:border-[var(--color-accent)]"}`}>{goal === option && <Check className="h-4 w-4" aria-hidden="true" />}{option}</button>)}
+              {["Vender", "Poner en renta"].map((option) => <button key={option} type="button" onClick={() => setGoal(option)} aria-pressed={goal === option} className={`inline-flex min-h-12 items-center gap-2 rounded-lg border px-6 text-body font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] ${goal === option ? "brushed-gold border-[var(--color-accent)] text-black" : "border-white/35 bg-black/20 text-white backdrop-blur-sm hover:border-[var(--color-accent)]"}`}>{goal === option && <Check className="h-4 w-4" aria-hidden="true" />}{option}</button>)}
             </div>
             <a href="#solicitud" className="mt-5 inline-flex min-h-11 w-fit items-center gap-3 text-body-sm text-white/85">Hablar de mi inmueble<ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
           </div>
@@ -48,7 +48,7 @@ export function OwnerJourney() {
           <p className="mb-4 property-tag-type text-[var(--color-accent)]">A la medida de tu inmueble</p>
           <h2 id="servicios-title" className="max-w-xl text-display-2 leading-display tracking-headline text-white">Cada propiedad pide una estrategia.</h2>
           <p className="mt-5 max-w-md text-body leading-relaxed text-white/60">Acordamos contigo los servicios y su alcance.</p>
-          <div className="mt-9">{services.map((service, index) => <details key={service.service} className="group border-b border-white/15 py-1">
+          <div className="mt-9">{services.map((service, index) => <details key={service.service} className="group border-b border-[#2B3139] py-1">
             <summary className="flex min-h-20 cursor-pointer list-none items-center gap-4 py-5 text-body-lg font-medium text-white/90 transition-colors hover:text-[var(--color-accent)] focus-visible:outline focus-visible:outline-[var(--color-accent)] [&::-webkit-details-marker]:hidden"><span className="text-caption text-white/35">0{index + 1}</span><span className="flex-1">{service.title}</span><Plus className="h-4 w-4 shrink-0 text-[var(--color-accent)] transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true" /></summary>
             <div className="pb-6 pl-8"><p className="max-w-md text-body leading-relaxed text-white/60">{service.body}</p><Link href={`/contacto?servicio=${service.service}&objetivo=${goalParam}`} className="mt-3 inline-flex min-h-11 items-center gap-2 text-body-sm text-[var(--color-accent)]">Consultar servicio<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
           </details>)}</div>
@@ -67,7 +67,7 @@ export function OwnerJourney() {
 
       <section id="solicitud" aria-labelledby="owner-form-title" className="mx-auto grid max-w-[90rem] scroll-mt-28 items-start gap-10 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-24 lg:px-16 lg:py-32">
         <div><p className="mb-4 property-tag-type text-[var(--color-accent)]">Comencemos</p><h2 id="owner-form-title" className="max-w-lg text-display-2 leading-display tracking-headline text-white">Cuéntanos sobre tu inmueble.</h2><p className="mt-5 max-w-md text-body leading-relaxed text-white/60">Tipo de propiedad, zona y objetivo. Lo demás lo conversamos contigo.</p><p className="mt-6 text-body-sm text-white/45">Sin documentos en este primer paso.</p></div>
-        <div className="min-w-0 rounded-[1.5rem] bg-white/[0.035] p-5 sm:p-8"><ContactLeadForm ownerGoal={goal} onOwnerGoalChange={setGoal} /></div>
+        <div className="min-w-0 rounded-[1.5rem] bg-[#1E2329] p-5 sm:p-8"><ContactLeadForm ownerGoal={goal} onOwnerGoalChange={setGoal} /></div>
       </section>
     </div>
   );

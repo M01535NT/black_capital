@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function HerramientasPage() {
     return (
-        <div className="min-h-screen bg-[#050505] text-white">
+        <div className="min-h-screen bg-[#0B0E11] text-white">
             <section className="mx-auto max-w-[94rem] px-4 pb-12 pt-24 sm:px-6 sm:pt-32 lg:px-10 lg:pt-36">
                 <header className="mb-6 max-w-4xl lg:mb-10">
                     <p className="text-body-sm property-tag-type text-[var(--color-accent)]">Black tools</p>

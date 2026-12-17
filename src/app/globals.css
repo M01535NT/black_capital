@@ -5,84 +5,87 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-background: #050505;
-  --color-foreground: #FFFFFF;
+  --color-background: #0B0E11;
+  --color-foreground: #EAECEF;
 
-  /* Single brand gold system. Change this token set once; every page follows. */
-  --color-gold-dark: #c89625;
-  --color-gold-base: #d2a73c;
-  --color-gold-soft: #e4c363;
-  --color-gold-light: #f1e292;
-  --color-gold-pale: #f3e899;
-  --color-gold-bottom: #d0a539;
+  /* Sistema tipo Binance aplicado a Black Capital: superficies planas,
+     amarillo plano, sin gradientes metálicos. Los alias gold/accent se
+     conservan por compatibilidad y apuntan al primario plano. */
+  --color-surface: #1E2329;
+  --color-surface-elevated: #2B3139;
+  --color-surface-hover: #474D57;
+  --color-primary: #F0B90B;
+  --color-primary-hover: #FCD535;
+  --color-on-primary: #1E2329;
+  --color-text-secondary: #848E9C;
+  --color-text-tertiary: #5E6673;
+  --color-success: #0ECB81;
+  --color-error: #F6465D;
 
-  --color-accent: #d2a73c;
-  --color-accent-end: var(--color-gold-dark);
-  --color-accent-light: var(--color-accent);
-  --color-accent-dark: var(--color-gold-dark);
-  --color-accent-deep: var(--color-gold-dark);
-  --color-accent-mid: var(--color-accent);
-  --color-gold-solid: var(--color-accent);
-  --color-gold-300: var(--color-gold-pale);
-  --color-gold-400: var(--color-accent);
-  --color-gold-500: var(--color-accent);
-  --color-gold-600: var(--color-gold-dark);
-  --color-gold-700: var(--color-gold-dark);
-  --color-gold: var(--color-accent);
-  --color-gold-rich: var(--color-accent);
-  --color-gold-mid: var(--color-accent);
+  --color-gold-dark: #F0B90B;
+  --color-gold-base: #F0B90B;
+  --color-gold-soft: #FCD535;
+  --color-gold-light: #FCD535;
+  --color-gold-pale: #FCD535;
+  --color-gold-bottom: #F0B90B;
 
-  --color-steel-400: oklch(0.55 0.03 250);
-  --color-steel-500: oklch(0.45 0.02 250);
-  --color-steel-600: oklch(0.35 0.02 250);
-  --color-steel-700: oklch(0.25 0.01 250);
+  --color-accent: #F0B90B;
+  --color-accent-end: #F0B90B;
+  --color-accent-light: #FCD535;
+  --color-accent-dark: #F0B90B;
+  --color-accent-deep: #F0B90B;
+  --color-accent-mid: #F0B90B;
+  --color-gold-solid: #F0B90B;
+  --color-gold-300: #FCD535;
+  --color-gold-400: #F0B90B;
+  --color-gold-500: #F0B90B;
+  --color-gold-600: #F0B90B;
+  --color-gold-700: #F0B90B;
+  --color-gold: #F0B90B;
+  --color-gold-rich: #F0B90B;
+  --color-gold-mid: #F0B90B;
 
-  --font-sans: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Archivo", ui-monospace, monospace;
+  --color-steel-400: #848E9C;
+  --color-steel-500: #5E6673;
+  --color-steel-600: #474D57;
+  --color-steel-700: #2B3139;
 
-  /* ── Display scale (fluid) ── */
-  /* Mínimo 2rem: con 2.75rem, "REPRESENTACIÓN" (14 chars uppercase) e
-     "Inmobiliaria" se cortaban en viewports de 375px. */
-  --text-display-1: clamp(2rem, 6vw, 5.75rem);          /* hero h1 */
-  --text-display-2: clamp(1.75rem, 3.8vw, 3.5rem);      /* section h2 */
-  --text-display-3: clamp(1.125rem, 1.6vw, 1.5rem);     /* h3 / subheading */
-  --text-display-4: clamp(1.125rem, 1.6vw, 1.5rem);     /* h3 alias */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "IBM Plex Mono", monospace;
 
-  /* ── Stat scale (numbers / counters) ── */
-  --text-stat-lg: clamp(2.5rem, 5vw, 4rem);              /* Home counters */
-
-  /* ── Body scale ── */
-  --text-body-xl: 1.125rem;                              /* legacy fixed (kept) */
-  --text-body-lg: clamp(1.05rem, 1.6vw, 1.375rem);       /* subtítulo */
-  --text-body: clamp(1rem, 1vw, 1.0625rem);              /* cuerpo */
-  --text-body-sm: 0.8125rem;                             /* labels / cta metadata */
+  --text-display-1: clamp(2.25rem, 6vw, 5rem);
+  --text-display-2: clamp(1.75rem, 3.8vw, 3rem);
+  --text-display-3: clamp(1.125rem, 1.6vw, 1.5rem);
+  --text-display-4: clamp(1.125rem, 1.6vw, 1.5rem);
+  --text-stat-lg: clamp(2.5rem, 5vw, 4rem);
+  --text-body-xl: 1.125rem;
+  --text-body-lg: clamp(1.05rem, 1.6vw, 1.375rem);
+  --text-body: clamp(1rem, 1vw, 1.0625rem);
+  --text-body-sm: 0.8125rem;
   --text-caption: 0.75rem;
-  /* Fluid variants used by the new Home system */
-  --text-body-fluid: clamp(1.05rem, 1.6vw, 1.375rem);    /* subtítulo */
+  --text-body-fluid: clamp(1.05rem, 1.6vw, 1.375rem);
   --text-body-fluid-sm: 1rem;
 
-  /* ── Leading ── */
-  --leading-hero: 0.94;
-  --leading-display: 1;
+  --leading-hero: 1.05;
+  --leading-display: 1.1;
   --leading-snug: 1.2;
-  --leading-body: 1.65;
+  --leading-body: 1.6;
   --leading-relaxed: 1.75;
-  --leading-stat: 0.95;
+  --leading-stat: 1;
 
-  /* ── Tracking ── */
-  --tracking-tight: 0.045em;       /* hero / h1 */
-  --tracking-headline: 0.04em;     /* h2 */
+  --tracking-tight: -0.02em;
+  --tracking-headline: -0.02em;
   --tracking-snug: -0.01em;
   --tracking-display: -0.02em;
-  --tracking-card: 0.08em;
-  --tracking-overline: 0.12em;
-  --tracking-eyebrow: 0.18em;
-  --tracking-mega: 0.15em;
-  --tracking-hero: 0.06em;
-  --tracking-wide-display: 0.12em;
+  --tracking-card: 0em;
+  --tracking-overline: 0.04em;
+  --tracking-eyebrow: 0.04em;
+  --tracking-mega: 0.04em;
+  --tracking-hero: -0.02em;
+  --tracking-wide-display: 0.02em;
 
-  --radius: 1rem;
+  --radius: 0.5rem;
 
   --color-border: var(--border);
   --color-ring: var(--ring);
@@ -93,10 +96,7 @@
 
 :root {
   color-scheme: dark;
-  --gradient-gold:
-    radial-gradient(circle at 72% 48%, #f3e899 0%, #f1e292 18%, transparent 42%),
-    radial-gradient(circle at 35% 52%, #e4c76a 0%, transparent 38%),
-    linear-gradient(165deg, #c89625 0%, #d2a73c 24%, #e4c363 44%, #f1e292 58%, #e4c76a 72%, #d0a539 100%);
+  --gradient-gold: linear-gradient(#F0B90B, #F0B90B);
   --gradient-gold-premium: var(--gradient-gold);
   --gradient-gold-premium-text: var(--gradient-gold);
   --gradient-gold-premium-overlay: var(--gradient-gold);
@@ -106,13 +106,32 @@ html {
   scroll-behavior: smooth;
 }
 
+::selection {
+  background: #F0B90B;
+  color: #1E2329;
+}
+
+input, textarea, select {
+  caret-color: #F0B90B;
+}
+
+* {
+  scrollbar-color: #474D57 #0B0E11;
+}
+
 /* Fuera de @layer a propósito: Tailwind v4 reordena las reglas dentro de
    @layer utilities y el override móvil quedaba antes que la regla base.
    Sin capa, este bloque siempre gana. Tracking reducido para que palabras
    largas ("REPRESENTACIÓN") quepan en 375px. */
 @media (max-width: 640px) {
   .text-display-1 {
-    letter-spacing: 0.02em;
+    font-family: var(--font-display);
+    font-size: var(--text-display-1);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    text-wrap: balance;
   }
 }
 
@@ -129,7 +148,7 @@ html {
   height: 16px;
   border-radius: 50%;
   background: var(--color-accent);
-  border: 3px solid #050505;
+  border: 3px solid #0B0E11;
   box-shadow: 0 0 0 1px var(--color-accent);
   cursor: pointer;
 }
@@ -138,7 +157,7 @@ html {
   height: 14px;
   border-radius: 50%;
   background: var(--color-accent);
-  border: 3px solid #050505;
+  border: 3px solid #0B0E11;
   cursor: pointer;
 }
 .slider-gold:focus-visible {
@@ -156,8 +175,9 @@ html {
 }
 
 body {
-  background-color: #050505;
-  color: #FFFFFF;
+  background-color: #0B0E11;
+  color: #EAECEF;
+  font-variant-numeric: tabular-nums;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -185,11 +205,11 @@ body {
   .text-display-2 {
     font-family: var(--font-display);
     font-size: var(--text-display-2);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: 0.04em;
-    word-spacing: 0.06em;
-    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    text-wrap: balance;
     margin-bottom: clamp(1rem, 2vw, 1.5rem);
   }
 
@@ -197,8 +217,8 @@ body {
   .text-display-4 {
     font-family: var(--font-display);
     font-size: clamp(1.125rem, 1.6vw, 1.5rem);
-    font-weight: 700;
-    line-height: 1.18;
+    font-weight: 600;
+    line-height: 1.25;
     letter-spacing: -0.01em;
     word-spacing: 0.02em;
   }
@@ -245,29 +265,26 @@ body {
     font-size: 0.75rem;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: 0.1em;
-    word-spacing: 0.08em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
   .nav-link-type {
-    font-family: var(--font-display);
-    font-size: 0.8125rem;
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: 0.075em;
-    word-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   .hero-mobile-main-link {
     font-family: var(--font-sans);
     font-size: clamp(1.75rem, 8vw, 3rem);
     font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: 0.035em;
-    word-spacing: 0.06em;
-    text-transform: uppercase;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: none;
   }
 
   .hero-mobile-secondary-link {
@@ -281,13 +298,13 @@ body {
 
   .premium-cta {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 700;
+    font-size: 0.9375rem;
+    font-weight: 600;
     line-height: 1;
-    letter-spacing: 0.08em;
-    word-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 1rem 1.35rem;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
   }
 
   .footer-heading-type {
@@ -295,8 +312,7 @@ body {
     font-size: 0.75rem;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: 0.1em;
-    word-spacing: 0.08em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
@@ -350,7 +366,7 @@ body {
     font-size: 0.6875rem;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: 0.11em;
+    letter-spacing: 0.04em;
     word-spacing: 0.1em;
     text-transform: uppercase;
   }
@@ -439,52 +455,31 @@ body {
   }
 }
 
-  /* ── Premium gold treatment — all brand accents come from the same token set. */
+  /* Acento plano (antes dorado metálico): amarillo sólido, sin gradiente ni brillo. */
   .metallic-gold,
   .metallic-gold-static,
   .gold-text,
   .gold-ink {
-    background: var(--gradient-gold-premium-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-  /* Animación sutil de brillo (mismo gradiente, solo se desplaza) */
-  .metallic-gold {
-    background-size: 200% auto;
-    animation: gold-shimmer-text 8s linear infinite;
-  }
-  @keyframes gold-shimmer-text {
-    from { background-position: 200% center; }
-    to { background-position: -200% center; }
+    color: #F0B90B;
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
 
-  /* ── Brushed Champagne Gold CTA (filled button) ── */
   .brushed-gold,
   .gold-gradient {
-    background: var(--gradient-gold-premium);
-    background-size: 220% 220%;
-    color: #050505;
-    position: relative;
-    overflow: hidden;
-    transition: filter 0.4s ease;
+    background: #F0B90B;
+    color: #1E2329;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
   }
   .brushed-gold:hover,
   .gold-gradient:hover {
-    filter: brightness(1.08);
-    animation: gold-surface-sweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes gold-surface-sweep {
-    from { background-position: 100% 45%; }
-    to { background-position: 0% 55%; }
+    background: #FCD535;
   }
 
   /* ── Gold glow (text-shadow ambient para palabras clave) ── */
   .gold-glow {
-    text-shadow:
-      0 0 30px rgba(210, 167, 60, 0.28),
-      0 0 60px rgba(228, 195, 99, 0.12);
+    text-shadow: none;
   }
   @media (prefers-contrast: more) {
     .gold-glow { text-shadow: none; }
@@ -506,7 +501,7 @@ body {
   .shimmer {
     background: linear-gradient(90deg,
         rgba(255,255,255,0.02) 0%,
-        rgba(228,195,99,0.05) 50%,
+        rgba(240,185,11,0.06) 50%,
         rgba(255,255,255,0.02) 100%);
     background-size: 200% 100%;
     animation: shimmer 1.8s ease-in-out infinite;
@@ -519,22 +514,22 @@ body {
     left: 0;
     z-index: 100;
     height: 1px;
-    background: var(--gradient-gold);
+    background: #F0B90B;
     transition: width 0.1s linear;
   }
 
   /* ── Glass morphism (real) ── */
   .glass {
-    background: rgba(10, 10, 10, 0.55);
-    backdrop-filter: blur(20px) saturate(1.4);
-    -webkit-backdrop-filter: blur(20px) saturate(1.4);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(30, 35, 41, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #2B3139;
   }
 
   /* ── Edge-safe backdrop-filter fallback ── */
   @supports not (backdrop-filter: blur(20px)) {
     .glass {
-      background: rgba(18, 18, 18, 0.92);
+      background: rgba(30, 35, 41, 0.96);
     }
   }
 
@@ -586,9 +581,7 @@ body {
     100% { background-position: 200% 0; }
   }
   .animate-gold-shimmer {
-    background: var(--gradient-gold);
-    background-size: 200% 100%;
-    animation: gold-shimmer 3.5s ease-in-out infinite;
+    background: #F0B90B;
   }
 
   /* ── Premium film grain (Hero visual, overlays) ── */
@@ -604,21 +597,20 @@ body {
   /* ── Hairline gold divider (1px) — single color, varying opacity ── */
   .gold-divider {
     height: 1px;
-    background: var(--gradient-gold);
+    background: #2B3139;
   }
   .gold-divider-solid {
     height: 1px;
-    background: var(--gradient-gold);
-    opacity: 0.25;
+    background: #2B3139;
   }
   .gold-vline {
     width: 1px;
     align-self: stretch;
-    background: var(--gradient-gold);
+    background: #2B3139;
   }
 
   .gold-premium-overlay {
-    background: var(--gradient-gold);
+    background: #F0B90B;
   }
 
   .whatsapp-float {
@@ -642,11 +634,7 @@ body {
     [class^="text-[var(--color-accent)]/"],
     [class*=" text-[var(--color-accent)]/"]
   ):not(svg) {
-    background: var(--gradient-gold);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent !important;
+    color: #F0B90B !important;
   }
 
   .admin-gold-scope svg:where(
@@ -654,14 +642,11 @@ body {
     [class^="text-[var(--color-accent)]/"],
     [class*=" text-[var(--color-accent)]/"]
   ) {
-    color: var(--color-gold-light) !important;
-    stroke: url("#admin-gold-icon-gradient") !important;
-    background: none !important;
-    -webkit-text-fill-color: currentColor;
+    color: #F0B90B !important;
   }
 
   .admin-gold-scope :where([class~="bg-[var(--color-accent)]"]) {
-    background: var(--gradient-gold) !important;
+    background: #F0B90B !important;
   }
 
   /* ── Champagne shimmer button (hover fill) ── */
@@ -675,14 +660,14 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--gradient-gold-premium);
+    background: #F0B90B;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 0;
   }
   .btn-ghost-gold:hover::before { transform: scaleX(1); }
-  .btn-ghost-gold:hover > span { color: #050505; }
+  .btn-ghost-gold:hover > span { color: #1E2329; }
 
   /* ── Floating orbs (brand value sections) ── */
   @keyframes float {
@@ -713,41 +698,41 @@ body {
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 3px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
   --radius-3xl: calc(var(--radius) + 14px);
   --radius-4xl: calc(var(--radius) + 20px);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
+  --background: #0B0E11;
+  --foreground: #EAECEF;
+  --card: #1E2329;
+  --card-foreground: #EAECEF;
+  --popover: #1E2329;
+  --popover-foreground: #EAECEF;
+  --primary: #F0B90B;
+  --primary-foreground: #1E2329;
+  --secondary: #2B3139;
+  --secondary-foreground: #EAECEF;
+  --muted: #1E2329;
+  --muted-foreground: #848E9C;
+  --accent: #2B3139;
+  --accent-foreground: #EAECEF;
+  --destructive: #F6465D;
+  --border: #2B3139;
+  --input: #2B3139;
+  --ring: #F0B90B;
+  --chart-1: #F0B90B;
+  --chart-2: #0ECB81;
+  --chart-3: #F6465D;
+  --chart-4: #848E9C;
+  --chart-5: #FCD535;
+  --sidebar: #1E2329;
+  --sidebar-foreground: #EAECEF;
 }
 
 @layer base {
