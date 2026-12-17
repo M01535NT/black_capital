@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ArrowRightLeft, Percent, ReceiptText } from "lucide-react";
 import { NumberTicker } from "@/components/magicui/number-ticker";
 import { RoiProjectionChart } from "@/components/tools/charts/RoiProjectionChart";
 import { FlippingWaterfallChart } from "@/components/tools/charts/FlippingWaterfallChart";
@@ -9,9 +8,7 @@ import { IsaiSensitivityChart } from "@/components/tools/charts/IsaiSensitivityC
 
 /**
  * Calculadoras funcionales de /herramientas.
- * Los ids #roi, #flipping e #isai son destinos directos del selector y enlaces
- * heredados (/herramientas#roi, etc.). Resultados orientativos; el disclaimer
- * general vive en la página.
+ * Los ids #roi, #flipping e #isai son destinos directos del selector y enlaces heredados.
  */
 
 const mxn = new Intl.NumberFormat("es-MX", {
@@ -21,7 +18,7 @@ const mxn = new Intl.NumberFormat("es-MX", {
 });
 
 const pct = (value: number) =>
-  Number.isFinite(value) ? `${(value * 100).toFixed(1)}%` : "—";
+  Number.isFinite(value) ? `${(value * 100).toFixed(1)}%` : "-";
 
 function parseAmount(raw: string) {
   const n = Number(raw.replace(/[^0-9.]/g, ""));
@@ -42,19 +39,19 @@ function Field({
   placeholder?: string;
 }) {
   return (
-    <label className="block">
-      <span className="property-tag-type text-[#9E9E9E]">{label}</span>
-      <span className="mt-2 flex items-center gap-2 rounded-xl border border-[#212121] bg-[#090909] transition-colors focus-within:border-[var(--color-accent)]">
+    <label className="block space-y-2">
+      <span className="block text-xs font-medium text-muted-foreground">{label}</span>
+      <span className="flex items-center gap-2 rounded-xl border border-border bg-background transition-[border-color,box-shadow] duration-150 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30">
         <input
           type="text"
           inputMode="decimal"
           value={value}
           placeholder={placeholder}
           onChange={(e) => onChange(e.target.value)}
-          className="h-11 w-full min-w-0 bg-transparent px-3.5 text-body text-[#F5F5F5] outline-none placeholder:text-[#757575]"
+          className="h-11 w-full min-w-0 bg-transparent px-3.5 text-base tabular-nums text-foreground placeholder:text-ink-tertiary focus-visible:outline-none"
         />
         {suffix ? (
-          <span className="pr-3.5 font-mono text-xs text-[#757575]">{suffix}</span>
+          <span className="pr-3.5 text-xs font-medium text-ink-tertiary">{suffix}</span>
         ) : null}
       </span>
     </label>
@@ -71,13 +68,13 @@ function ResultRow({
   highlight?: boolean;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-t border-[#212121] py-3.5 first:border-t-0">
-      <span className="property-tag-type text-[#9E9E9E]">{label}</span>
+    <div className="flex items-baseline justify-between gap-4 border-t border-border py-3.5 first:border-t-0">
+      <span className="text-xs font-medium text-muted-foreground">{label}</span>
       <span
         className={
           highlight
-            ? "property-price-type gold-ink"
-            : "text-body font-medium tabular-nums text-[#F5F5F5]"
+            ? "property-price-type text-primary"
+            : "text-base font-medium tabular-nums text-foreground"
         }
       >
         {value}
@@ -88,48 +85,58 @@ function ResultRow({
 
 function ToolShell({
   id,
-  icon: Icon,
-  category,
   title,
   description,
   children,
   chart,
   assumptions,
+  embedded = false,
 }: {
   assumptions: string;
   id: string;
-  icon: typeof Percent;
-  category: string;
   title: string;
   description: string;
   children: ReactNode;
   chart?: ReactNode;
+  embedded?: boolean;
 }) {
   return (
     <article
       id={id}
-      className="scroll-mt-28 overflow-hidden rounded-2xl border border-[#212121] bg-[#141414]"
+      className={
+        embedded
+          ? "scroll-mt-28"
+          : "scroll-mt-28 overflow-hidden rounded-2xl border border-border bg-card"
+      }
     >
-      <header className="flex items-start justify-between gap-4 border-b border-[#212121] p-5 sm:p-6">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#F0B90B]">{category}</p>
-          <h3 className="mt-2 text-display-3 text-[#F5F5F5]">{title}</h3>
-          <p className="mt-2 max-w-md text-body-sm text-[#9E9E9E]">{description}</p>
-        </div>
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#2A2A2A] bg-[#181818]">
-          <Icon className="size-4 text-[#F0B90B]" strokeWidth={1.6} aria-hidden="true" />
-        </span>
+      <header className={embedded ? "border-b border-border pb-6" : "border-b border-border p-5 sm:p-6"}>
+        <h3 className="text-xl font-medium tracking-[-0.02em] text-foreground sm:text-2xl">{title}</h3>
+        <p className="mt-1.5 max-w-lg text-body-sm text-muted-foreground">{description}</p>
       </header>
-      <div className="grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-2">{children}</div>
+      <div
+        className={
+          embedded
+            ? "grid grid-cols-1 gap-8 py-6 lg:grid-cols-2"
+            : "grid grid-cols-1 gap-6 p-5 sm:p-6 lg:grid-cols-2"
+        }
+      >
+        {children}
+      </div>
       {chart}
-      <p className="border-t border-[#212121] p-5 text-body-sm leading-relaxed text-[#757575] sm:p-6">
+      <p
+        className={
+          embedded
+            ? "border-t border-border pt-5 text-xs leading-relaxed text-ink-tertiary"
+            : "border-t border-border p-5 text-xs leading-relaxed text-ink-tertiary sm:p-6"
+        }
+      >
         {assumptions}
       </p>
     </article>
   );
 }
 
-export function RoiCalculator() {
+export function RoiCalculator({ embedded = false }: { embedded?: boolean }) {
   const [price, setPrice] = useState("1700000");
   const [rent, setRent] = useState("14000");
   const [expenses, setExpenses] = useState("28000");
@@ -143,8 +150,7 @@ export function RoiCalculator() {
   return (
     <ToolShell
       id="roi"
-      icon={Percent}
-      category="Inversión"
+      embedded={embedded}
       title="Rendimiento de renta"
       assumptions="Supuestos: 12 meses de renta; rendimiento sin plusvalía, financiamiento ni impuestos personales. Incluye en los gastos los periodos sin inquilino y demás costos que correspondan."
       description="Retorno anual estimado de una propiedad en renta: bruto y neto de gastos."
@@ -153,11 +159,12 @@ export function RoiCalculator() {
           purchasePrice={p}
           annualRent={annualRent}
           annualExpenses={annualExpenses}
+          embedded={embedded}
         />
       }
     >
       <div className="space-y-4">
-        <p className="property-tag-type text-white/48">Datos · MXN</p>
+        <p className="text-xs font-medium text-ink-tertiary">Datos en MXN</p>
         <Field label="Precio de compra" value={price} onChange={setPrice} suffix="MXN" />
         <Field label="Renta mensual" value={rent} onChange={setRent} suffix="MXN" />
         <Field
@@ -168,7 +175,7 @@ export function RoiCalculator() {
         />
       </div>
       <div aria-live="polite">
-        <p className="mb-3 property-tag-type text-white/48">Resultados estimados</p>
+        <p className="mb-3 text-xs font-medium text-ink-tertiary">Resultados estimados</p>
         <ResultRow label="Renta anual" value={mxn.format(annualRent)} />
         <ResultRow label="ROI bruto" value={pct(gross)} />
         <ResultRow
@@ -177,7 +184,7 @@ export function RoiCalculator() {
             Number.isFinite(net) ? (
               <NumberTicker value={net * 100} format="percent" decimalPlaces={1} reactive />
             ) : (
-              "—"
+              "-"
             )
           }
           highlight
@@ -187,7 +194,7 @@ export function RoiCalculator() {
   );
 }
 
-export function FlippingSimulator() {
+export function FlippingSimulator({ embedded = false }: { embedded?: boolean }) {
   const [buy, setBuy] = useState("1500000");
   const [rehab, setRehab] = useState("250000");
   const [sale, setSale] = useState("2300000");
@@ -207,8 +214,7 @@ export function FlippingSimulator() {
   return (
     <ToolShell
       id="flipping"
-      icon={ArrowRightLeft}
-      category="Inversión"
+      embedded={embedded}
       title="Compra y remodelación"
       assumptions="Supuestos: compra, remodelación y cierre según los importes capturados; costos de venta como porcentaje del precio de salida. El retorno anualizado es una proyección simple, sin reinversión. Agrega todos los gastos e impuestos aplicables antes de decidir."
       description="Utilidad estimada al comprar, remodelar y vender."
@@ -219,11 +225,12 @@ export function FlippingSimulator() {
           sellCosts={sellCosts}
           sale={saleN}
           profit={profit}
+          embedded={embedded}
         />
       }
     >
       <div className="space-y-4">
-        <p className="property-tag-type text-white/48">Datos · MXN</p>
+        <p className="text-xs font-medium text-ink-tertiary">Datos en MXN</p>
         <Field label="Precio de compra" value={buy} onChange={setBuy} suffix="MXN" />
         <Field label="Remodelación y cierre" value={rehab} onChange={setRehab} suffix="MXN" />
         <Field label="Precio estimado de venta" value={sale} onChange={setSale} suffix="MXN" />
@@ -233,7 +240,7 @@ export function FlippingSimulator() {
         </div>
       </div>
       <div aria-live="polite">
-        <p className="mb-3 property-tag-type text-white/48">Resultados estimados</p>
+        <p className="mb-3 text-xs font-medium text-ink-tertiary">Resultados estimados</p>
         <ResultRow label="Inversión total" value={mxn.format(totalIn)} />
         <ResultRow label="Costos de venta" value={mxn.format(sellCosts)} />
         <ResultRow
@@ -248,7 +255,7 @@ export function FlippingSimulator() {
   );
 }
 
-export function IsaiCalculator() {
+export function IsaiCalculator({ embedded = false }: { embedded?: boolean }) {
   const [value, setValue] = useState("1700000");
   const [rate, setRate] = useState("2");
 
@@ -259,25 +266,24 @@ export function IsaiCalculator() {
   return (
     <ToolShell
       id="isai"
-      icon={ReceiptText}
-      category="Impuestos"
-      title="Impuestos · ISAI"
+      embedded={embedded}
+      title="Impuestos (ISAI)"
       assumptions="Supuestos: base capturada por tasa capturada. El 2% inicial es un ejemplo editable, no una tarifa vigente verificada. No incluye ISR, honorarios notariales ni otros gastos de cierre."
       description="Estimación inicial del impuesto de adquisición al comprar en Tijuana."
-      chart={<IsaiSensitivityChart value={v} currentRate={rateN} />}
+      chart={<IsaiSensitivityChart value={v} currentRate={rateN} embedded={embedded} />}
     >
       <div className="space-y-4">
-        <p className="property-tag-type text-white/48">Datos · MXN</p>
+        <p className="text-xs font-medium text-ink-tertiary">Datos en MXN</p>
         <Field label="Valor de compra" value={value} onChange={setValue} suffix="MXN" />
         <Field label="Tasa aplicable" value={rate} onChange={setRate} suffix="%" />
-        <p className="text-body-sm leading-relaxed text-white/45">
+        <p className="text-xs leading-relaxed text-ink-tertiary">
           Confirma con tu notaría la base gravable y la tasa aplicable a tu
           operación. El precio de compra por sí solo puede no ser la base
           definitiva; también pueden intervenir el valor catastral y el avalúo.
         </p>
       </div>
       <div aria-live="polite">
-        <p className="mb-3 property-tag-type text-white/48">Resultados estimados</p>
+        <p className="mb-3 text-xs font-medium text-ink-tertiary">Resultados estimados</p>
         <ResultRow label="Base gravable" value={mxn.format(v)} />
         <ResultRow
           label="ISAI estimado"

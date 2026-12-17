@@ -89,72 +89,72 @@ export default async function AgentsPage() {
                         return (
                             <div
                                 key={agent.id}
-                                className={`group flex flex-col p-5 transition-colors hover:border-[var(--color-accent)]/30 ${adminCardClass}`}
+                                className={`group flex flex-col p-5 transition-colors hover:border-border-hover ${adminCardClass}`}
                             >
-                                <div className="flex items-center gap-4 mb-4">
-                                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10 text-xl font-bold text-[var(--color-accent)] transition-colors group-hover:border-[var(--color-accent)]/50">
+                                <div className="mb-4 flex items-center gap-4">
+                                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary/25 bg-primary/10 text-xl font-semibold text-primary transition-colors group-hover:border-primary/50">
                                         {agent.photo_url ? (
                                             <Image
                                                 src={agent.photo_url}
                                                 alt={agent.full_name}
                                                 width={56}
                                                 height={56}
-                                                className="w-full h-full object-cover"
+                                                className="h-full w-full object-cover"
                                             />
                                         ) : (
                                             agent.full_name.charAt(0).toUpperCase()
                                         )}
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                        <Link href={`/admin/agents/${agent.id}`} className="block truncate text-base font-semibold text-white transition-colors group-hover:text-[var(--color-accent)]">
+                                        <Link href={`/admin/agents/${agent.id}`} className="block truncate text-base font-medium text-foreground transition-colors group-hover:text-primary">
                                             {agent.full_name}
                                         </Link>
                                         {agent.license_number && (
-                                            <p className="mt-0.5 flex items-center gap-1 text-xs text-white/45">
-                                                <Shield className="w-3 h-3" /> Céd. {agent.license_number}
+                                            <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                                                <Shield className="h-3 w-3" /> Céd. {agent.license_number}
                                             </p>
                                         )}
                                     </div>
                                 </div>
-                                <div className="space-y-1.5 mb-4">
+                                <div className="mb-4 space-y-1.5">
                                     {agent.email && (
-                                        <div className="flex items-center gap-2 truncate text-xs text-white/55">
-                                            <Mail className="w-3 h-3 text-[var(--color-accent)]/70 shrink-0" />
+                                        <div className="flex items-center gap-2 truncate text-xs text-ink-body">
+                                            <Mail className="h-3 w-3 shrink-0 text-primary" />
                                             <span className="truncate">{agent.email}</span>
                                         </div>
                                     )}
                                     {agent.phone && (
-                                        <div className="flex items-center gap-2 text-xs text-white/55">
-                                            <Phone className="w-3 h-3 text-[var(--color-accent)]/70 shrink-0" />
+                                        <div className="flex items-center gap-2 text-xs text-ink-body">
+                                            <Phone className="h-3 w-3 shrink-0 text-primary" />
                                             <span>{agent.phone}</span>
                                         </div>
                                     )}
                                 </div>
-                                <div className="grid grid-cols-2 gap-2 mb-4">
-                                    <div className="border border-[#2B3139] bg-[#1E2329] p-2 text-center">
-                                        <p className="text-lg font-bold text-[var(--color-accent)]">{propsCount}</p>
-                                        <p className="text-caption font-display uppercase tracking-wider text-white/45">Propiedades</p>
+                                <div className="mb-4 grid grid-cols-2 gap-2">
+                                    <div className="rounded-xl border border-border bg-surface p-2.5 text-center">
+                                        <p className="text-lg font-semibold tabular-nums text-primary">{propsCount}</p>
+                                        <p className="text-xs text-muted-foreground">Propiedades</p>
                                     </div>
-                                    <div className="border border-[#2B3139] bg-[#1E2329] p-2 text-center">
-                                        <p className="text-lg font-bold text-[var(--color-accent)]">{wonCount}</p>
-                                        <p className="text-caption font-display uppercase tracking-wider text-white/45">Cierres</p>
+                                    <div className="rounded-xl border border-border bg-surface p-2.5 text-center">
+                                        <p className="text-lg font-semibold tabular-nums text-primary">{wonCount}</p>
+                                        <p className="text-xs text-muted-foreground">Cierres</p>
                                     </div>
                                 </div>
-                                <div className="mt-auto flex items-center justify-between border-t border-[#2B3139] pt-3">
+                                <div className="mt-auto flex items-center justify-between border-t border-border pt-3">
                                     <div className="flex items-center gap-2">
-                                        <span className={`h-2 w-2 ${agent.is_active ? "bg-[var(--color-accent)]" : "bg-white/20"}`} />
-                                        <span className="text-xs text-white/45">{agent.is_active ? "Activo" : "Inactivo"}</span>
+                                        <span className={`h-2 w-2 rounded-full ${agent.is_active ? "bg-success" : "bg-border-hover"}`} />
+                                        <span className="text-xs text-muted-foreground">{agent.is_active ? "Activo" : "Inactivo"}</span>
                                     </div>
                                     <div className="flex items-center gap-1">
                                         <AgentStatusToggle agentId={agent.id} initialActive={!!agent.is_active} compact />
-                                        <Link href={`/admin/agents/${agent.id}`}>
-                                            <Button variant="ghost" size="icon" className="h-7 w-7 text-white/45 hover:text-[var(--color-accent)]">
-                                                <Eye className="w-3.5 h-3.5" />
+                                        <Link href={`/admin/agents/${agent.id}`} aria-label={`Ver detalle de ${agent.full_name}`}>
+                                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground hover:text-primary">
+                                                <Eye className="h-3.5 w-3.5" />
                                             </Button>
                                         </Link>
-                                        <Link href={`/admin/agents/${agent.id}/edit`}>
-                                            <Button variant="ghost" size="icon" className="h-7 w-7 text-white/45 hover:text-[var(--color-accent)]">
-                                                <Edit className="w-3.5 h-3.5" />
+                                        <Link href={`/admin/agents/${agent.id}/edit`} aria-label={`Editar a ${agent.full_name}`}>
+                                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground hover:text-primary">
+                                                <Edit className="h-3.5 w-3.5" />
                                             </Button>
                                         </Link>
                                         {!agent.is_active && (

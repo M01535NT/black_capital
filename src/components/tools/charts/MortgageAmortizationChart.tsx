@@ -8,6 +8,7 @@ interface MortgageAmortizationChartProps {
   years: number;
   annualRate: number;
   currency: string;
+  embedded?: boolean;
 }
 
 interface YearPoint {
@@ -30,6 +31,7 @@ export function MortgageAmortizationChart({
   years,
   annualRate,
   currency,
+  embedded = false,
 }: MortgageAmortizationChartProps) {
   const [hoveredYear, setHoveredYear] = useState<number | null>(null);
 
@@ -80,7 +82,12 @@ export function MortgageAmortizationChart({
     for (const d of schedule) {
       peak = Math.max(peak, d.remainingBalance, d.cumulativePrincipal, d.cumulativeInterest);
     }
-    return peak * 1.08;
+    const rawMax = Math.max(1, peak * 1.04);
+    const stepExp = Math.pow(10, Math.floor(Math.log10(rawMax / 4)));
+    const rawStep = rawMax / 4 / stepExp;
+    const niceStep =
+      (rawStep <= 1 ? 1 : rawStep <= 2 ? 2 : rawStep <= 5 ? 5 : 10) * stepExp;
+    return Math.ceil(rawMax / niceStep) * niceStep;
   }, [schedule]);
 
   const xScale = useMemo(
@@ -125,29 +132,29 @@ export function MortgageAmortizationChart({
   return (
     <div
       data-d3-chart="mortgage-amortization"
-      className="border-t border-[#212121] px-5 py-5 sm:px-7"
+      className={embedded ? "border-t border-border pt-6" : "border-t border-border px-5 py-5 sm:px-7"}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-4 text-xs text-[#9E9E9E]">
+        <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#F0B90B]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
             Capital pagado
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#F6465D]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-error" aria-hidden="true" />
             Intereses acum.
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#757575]" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-full bg-ink-tertiary" aria-hidden="true" />
             Saldo pendiente
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tabular-nums text-[#F5F5F5]">
-          <span className="font-medium text-[#F0B90B]">Año {activePoint.year}</span>
-          <span>Capital: {fmtFull(activePoint.cumulativePrincipal)}</span>
-          <span className="text-[#9E9E9E]">Interés: {fmtFull(activePoint.cumulativeInterest)}</span>
-          <span className="text-[#9E9E9E]">Saldo: {fmtFull(activePoint.remainingBalance)}</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-xs tabular-nums text-foreground">
+          <span className="font-medium text-primary">Año {activePoint.year}</span>
+          <span>Capital: <strong className="font-semibold">{fmtFull(activePoint.cumulativePrincipal)}</strong></span>
+          <span className="text-muted-foreground">Interés: {fmtFull(activePoint.cumulativeInterest)}</span>
+          <span className="text-muted-foreground">Saldo: {fmtFull(activePoint.remainingBalance)}</span>
         </div>
       </div>
 
@@ -160,20 +167,20 @@ export function MortgageAmortizationChart({
       >
         <defs>
           <linearGradient id="bc-amort-gold" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#F0B90B" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#F0B90B" stopOpacity="0.01" />
+            <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
         <g transform={`translate(${pad.left},${pad.top})`}>
           {yTicks.map((tick) => (
             <g key={tick} transform={`translate(0,${yScale(tick)})`}>
-              <line x1={0} x2={innerW} stroke="#262626" strokeDasharray="2 3" />
+              <line x1={0} x2={innerW} stroke="var(--color-border)" strokeDasharray="2 3" />
               <text
                 x={-8}
                 dy="0.32em"
                 textAnchor="end"
-                className="fill-[#757575] font-mono text-[10px] tabular-nums"
+                className="fill-ink-tertiary font-sans text-[10px] tabular-nums"
               >
                 {formatCompact(tick, currency)}
               </text>
@@ -186,39 +193,39 @@ export function MortgageAmortizationChart({
               x={xScale(tick)}
               y={innerH + 18}
               textAnchor={tick === 0 ? "start" : tick === years ? "end" : "middle"}
-              className="fill-[#757575] font-mono text-[10px] tabular-nums"
+              className="fill-ink-tertiary font-sans text-[10px] tabular-nums"
             >
               Año {tick}
             </text>
           ))}
 
           <path d={principalArea} fill="url(#bc-amort-gold)" />
-          <path d={balanceLine} fill="none" stroke="#757575" strokeWidth={1.5} strokeDasharray="4 3" />
-          <path d={interestLine} fill="none" stroke="#F6465D" strokeWidth={1.75} />
-          <path d={principalLine} fill="none" stroke="#F0B90B" strokeWidth={2.25} />
+          <path d={balanceLine} fill="none" stroke="var(--color-ink-tertiary)" strokeWidth={1.5} strokeDasharray="4 3" />
+          <path d={interestLine} fill="none" stroke="var(--color-error)" strokeWidth={1.75} />
+          <path d={principalLine} fill="none" stroke="var(--color-primary)" strokeWidth={2.25} />
 
           <line
             x1={xScale(activePoint.year)}
             x2={xScale(activePoint.year)}
             y1={0}
             y2={innerH}
-            stroke="#F0B90B"
+            stroke="var(--color-primary)"
             strokeOpacity={0.35}
           />
           <circle
             cx={xScale(activePoint.year)}
             cy={yScale(activePoint.cumulativePrincipal)}
             r={4}
-            fill="#F0B90B"
-            stroke="#090909"
+            fill="var(--color-primary)"
+            stroke="var(--color-background)"
             strokeWidth={1.5}
           />
           <circle
             cx={xScale(activePoint.year)}
             cy={yScale(activePoint.cumulativeInterest)}
             r={3.5}
-            fill="#F6465D"
-            stroke="#090909"
+            fill="var(--color-error)"
+            stroke="var(--color-background)"
             strokeWidth={1.5}
           />
 

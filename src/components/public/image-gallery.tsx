@@ -22,7 +22,6 @@ export function ImageGallery({
   propertyUse,
 }: ImageGalleryProps) {
   const fallbackImage = getPropertyPlaceholderImage(propertyUse);
-  // ── Build unique ordered image list (cover first, no duplicates) ──
   const allImages: string[] = [];
   if (coverImage) allImages.push(coverImage);
   for (const img of images) {
@@ -75,8 +74,7 @@ export function ImageGallery({
     const thumb = container.children[index] as HTMLElement | undefined;
     if (!thumb) return;
 
-    const target =
-      thumb.offsetLeft - (container.clientWidth - thumb.clientWidth) / 2;
+    const target = thumb.offsetLeft - (container.clientWidth - thumb.clientWidth) / 2;
     container.scrollTo({
       left: Math.max(0, target),
       behavior: "smooth",
@@ -111,7 +109,6 @@ export function ImageGallery({
     if (lightboxOpen) closeButtonRef.current?.focus();
   }, [lightboxOpen]);
 
-  // ── Keyboard navigation (only inside lightbox) ──
   useEffect(() => {
     if (!lightboxOpen) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -119,25 +116,30 @@ export function ImageGallery({
       else if (e.key === "ArrowLeft") prev();
       else if (e.key === "Escape") closeLightbox();
       else if (e.key === "Tab") {
-        const buttons = Array.from(lightboxRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []).filter(button => button.getClientRects().length > 0);
+        const buttons = Array.from(
+          lightboxRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [],
+        ).filter((button) => button.getClientRects().length > 0);
         const first = buttons[0];
         const last = buttons[buttons.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
       }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [lightboxOpen, next, prev, closeLightbox]);
 
-  // ── Body overflow cleanup on unmount ──
   useEffect(() => {
     return () => {
       document.body.style.overflow = "";
     };
   }, []);
 
-  // ── Touch swipe (carousel) ──
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
   };
@@ -150,7 +152,6 @@ export function ImageGallery({
     }
   };
 
-  // ── Lightbox swipe refs (must be before early return) ──
   const lightboxTouchStartX = useRef(0);
   const lightboxTouchEndX = useRef(0);
 
@@ -173,13 +174,10 @@ export function ImageGallery({
 
   return (
     <>
-      {/* ── Main Carousel ── */}
-      <div className="relative w-full max-w-full overflow-hidden border border-[#212121] bg-black shadow-2xl shadow-black/40">
+      <div className="relative w-full max-w-full overflow-hidden rounded-2xl border border-border bg-card">
         <div
           className={cn(
-            "relative w-full overflow-hidden cursor-pointer group",
-            // Compacto, no hero. Topes relativos al viewport en desktop para que
-            // la galería quepa en pantalla (no se corte bajo el encabezado).
+            "group relative w-full cursor-pointer overflow-hidden",
             "aspect-[4/3] max-h-[440px]",
             "sm:aspect-[16/10] sm:max-h-[500px]",
             "md:aspect-[16/10] md:max-h-[58vh]",
@@ -205,78 +203,74 @@ export function ImageGallery({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
               className="absolute inset-0"
             >
               <Image
                 src={displaySrc}
-                alt={`${title} — Imagen ${displayIndex + 1}`}
+                alt={`${title} - Imagen ${displayIndex + 1}`}
                 fill
                 priority={displayIndex === 0}
                 sizes="(max-width: 640px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 1200px"
                 className={cn(
-                  "object-cover object-center transition-all duration-700 ease-out",
-                  "group-hover:scale-[1.02]",
+                  "object-cover object-center transition-[transform,opacity] duration-500 ease-out",
+                  "group-hover:scale-[1.02] motion-reduce:transform-none",
                   isLoading ? "opacity-0" : "opacity-100",
                 )}
                 onLoad={() => markLoaded(displayIndex)}
                 onError={() => handleImageError(displayIndex)}
               />
 
-              {/* Loading shimmer */}
               {isLoading && (
-                <div className="absolute inset-0 flex items-center justify-center bg-foreground/[0.03] z-10">
-                  <div className="w-8 h-8 border-2 border-[var(--color-accent)]/30 border-t-[var(--color-accent)] rounded-full animate-spin" />
+                <div className="absolute inset-0 z-10 flex items-center justify-center bg-surface-subtle">
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary/30 border-t-primary" />
                 </div>
               )}
-
             </motion.div>
           </AnimatePresence>
 
-          {/* Expand icon hint */}
-          <div className="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <div className="flex size-10 items-center justify-center rounded-full border border-[#212121] bg-black/50 backdrop-blur-md">
-              <ZoomIn className="size-4 text-white/80" />
+          <div className="absolute right-4 top-4 z-20 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <div className="flex size-10 items-center justify-center rounded-full border border-border-strong bg-background/80 backdrop-blur-md">
+              <ZoomIn className="size-4 text-foreground" aria-hidden="true" />
             </div>
           </div>
 
-          {/* Counter */}
           <div className="absolute left-4 top-4 z-20">
-              <span className="rounded-full border border-[#212121] bg-black/60 px-3 py-1.5 property-metadata-type text-white/90 backdrop-blur-md">
-                {displayIndex + 1} / {allImages.length}
-              </span>
+            <span className="rounded-full border border-border-strong bg-background/80 px-3 py-1.5 text-xs font-medium tabular-nums text-foreground backdrop-blur-md">
+              {displayIndex + 1} / {allImages.length}
+            </span>
           </div>
 
-          {/* Navigation arrows (desktop hover) */}
           {allImages.length > 1 && (
             <>
               <button
+                type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   prev();
                 }}
-                className="absolute left-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#212121] bg-black/50 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-black focus-visible:opacity-100 active:scale-95 group-hover:opacity-100 sm:left-3 sm:flex sm:size-10"
+                className="absolute left-3 top-1/2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-background/80 text-foreground opacity-0 backdrop-blur-md transition-[opacity,background-color,border-color,color,transform] duration-200 hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:opacity-100 active:scale-95 group-hover:opacity-100 sm:flex"
                 aria-label="Imagen anterior"
               >
-                <ChevronLeft className="size-4 sm:size-5" />
+                <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
               <button
+                type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   next();
                 }}
-                className="absolute right-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#212121] bg-black/50 text-white opacity-0 backdrop-blur-md transition-all duration-300 hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-black focus-visible:opacity-100 active:scale-95 group-hover:opacity-100 sm:right-3 sm:flex sm:size-10"
+                className="absolute right-3 top-1/2 z-20 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-background/80 text-foreground opacity-0 backdrop-blur-md transition-[opacity,background-color,border-color,color,transform] duration-200 hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:opacity-100 active:scale-95 group-hover:opacity-100 sm:flex"
                 aria-label="Imagen siguiente"
               >
-                <ChevronRight className="size-4 sm:size-5" />
+                <ChevronRight className="size-5" aria-hidden="true" />
               </button>
             </>
           )}
         </div>
 
-        {/* ── Thumbnail strip ── */}
         {allImages.length > 1 && (
-          <div className="w-full bg-black/80 backdrop-blur-sm border-t border-[#212121] px-3 sm:px-4 py-2.5 sm:py-3">
+          <div className="w-full border-t border-border bg-surface-subtle px-3 py-2.5 sm:px-4 sm:py-3">
             <div
               ref={thumbContainerRef}
               className="scrollbar-none flex max-w-full snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-px-3 sm:gap-3 sm:scroll-px-4"
@@ -284,30 +278,24 @@ export function ImageGallery({
               {allImages.map((src, idx) => (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => goTo(idx)}
                   className={cn(
-                    "relative shrink-0 snap-center overflow-hidden border-2 transition-all duration-300",
-                    // Thumb sizes: 48 (móvil) → 60 (tablet) → 72 (desktop)
-                    "h-12 w-12",
-                    "md:h-[60px] md:w-[60px]",
-                    "lg:h-[72px] lg:w-[72px]",
+                    "relative h-12 w-12 shrink-0 snap-center overflow-hidden rounded-lg border-2 transition-[border-color,opacity] duration-200 md:h-[60px] md:w-[60px] lg:h-[72px] lg:w-[72px]",
                     idx === activeIndex
-                      ? "border-[var(--color-accent)] shadow-[0_0_12px_rgba(210,167,60,0.35)]"
-                      : "border-transparent opacity-50 hover:opacity-80 hover:border-[#212121]",
+                      ? "border-primary"
+                      : "border-transparent opacity-55 hover:border-border-strong hover:opacity-85",
                   )}
                   aria-label={`Ver imagen ${idx + 1}`}
                 >
                   <Image
                     src={imageErrors.has(idx) ? fallbackImage.src : src}
-                    alt={`${title} — Miniatura ${idx + 1}`}
+                    alt={`${title} - Miniatura ${idx + 1}`}
                     fill
-                    sizes="(max-width: 640px) 40px, (max-width: 768px) 50px, (max-width: 1024px) 60px, 72px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    sizes="(max-width: 640px) 48px, (max-width: 768px) 60px, 72px"
+                    className="object-cover"
                     loading="lazy"
                   />
-                  {idx === activeIndex && (
-                    <div className="absolute inset-0 bg-[var(--color-accent)]/15 pointer-events-none" />
-                  )}
                 </button>
               ))}
             </div>
@@ -315,15 +303,14 @@ export function ImageGallery({
         )}
       </div>
 
-      {/* ── Lightbox ── */}
       <AnimatePresence>
         {lightboxOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 backdrop-blur-xl"
             ref={lightboxRef}
             role="dialog"
             aria-modal="true"
@@ -334,35 +321,36 @@ export function ImageGallery({
           >
             <button
               ref={closeButtonRef}
+              type="button"
               onClick={closeLightbox}
-              className="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-white backdrop-blur-md transition-all hover:bg-[#212121] active:scale-95"
+              className="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full border border-border-strong bg-card text-foreground transition-[background-color,transform] duration-150 hover:bg-surface active:scale-95"
               aria-label="Cerrar galería"
             >
-              <X className="size-5" />
+              <X className="size-5" aria-hidden="true" />
             </button>
 
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10">
-                <span className="rounded-full border border-[#212121] bg-[#141414] px-4 py-2 property-metadata-type text-white backdrop-blur-md">
-                  {lightboxIndex + 1} / {allImages.length}
-                </span>
+            <div className="absolute left-1/2 top-4 z-10 -translate-x-1/2">
+              <span className="rounded-full border border-border-strong bg-card px-4 py-2 text-xs font-medium tabular-nums text-foreground">
+                {lightboxIndex + 1} / {allImages.length}
+              </span>
             </div>
 
             <div
-              className="relative w-full h-full max-w-[90vw] max-h-[85vh] flex items-center justify-center"
+              className="relative flex h-full max-h-[85vh] w-full max-w-[90vw] items-center justify-center"
               onClick={(e) => e.stopPropagation()}
             >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={lightboxIndex}
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="relative w-full h-full"
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                  className="relative h-full w-full"
                 >
                   <Image
                     src={imageErrors.has(lightboxIndex) ? fallbackImage.src : allImages[lightboxIndex]}
-                    alt={`${title} — Vista completa ${lightboxIndex + 1}`}
+                    alt={`${title} - Vista completa ${lightboxIndex + 1}`}
                     fill
                     sizes="90vw"
                     priority
@@ -376,40 +364,42 @@ export function ImageGallery({
             {allImages.length > 1 && (
               <>
                 <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     prev();
                   }}
-                  className="absolute left-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-white backdrop-blur-md transition-all hover:bg-[#212121] active:scale-95 sm:flex"
+                  className="absolute left-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-card text-foreground transition-[background-color,transform] duration-150 hover:bg-surface active:scale-95 sm:flex"
                   aria-label="Imagen anterior"
                 >
-                  <ChevronLeft className="size-5" />
+                  <ChevronLeft className="size-5" aria-hidden="true" />
                 </button>
                 <button
+                  type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     next();
                   }}
-                  className="absolute right-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-white backdrop-blur-md transition-all hover:bg-[#212121] active:scale-95 sm:flex"
+                  className="absolute right-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-card text-foreground transition-[background-color,transform] duration-150 hover:bg-surface active:scale-95 sm:flex"
                   aria-label="Imagen siguiente"
                 >
-                  <ChevronRight className="size-5" />
+                  <ChevronRight className="size-5" aria-hidden="true" />
                 </button>
               </>
             )}
 
-            {/* Lightbox thumbnails */}
             {allImages.length > 1 && (
-              <div className="scrollbar-none absolute bottom-6 left-1/2 z-10 flex max-w-[90vw] -translate-x-1/2 gap-2 overflow-x-auto border border-[#212121] bg-black/60 p-2 backdrop-blur-md">
+              <div className="scrollbar-none absolute bottom-6 left-1/2 z-10 flex max-w-[90vw] -translate-x-1/2 gap-2 overflow-x-auto rounded-xl border border-border-strong bg-card/90 p-2 backdrop-blur-md">
                 {allImages.map((src, idx) => (
                   <button
                     key={idx}
+                    type="button"
                     onClick={() => setLightboxIndex(idx)}
                     className={cn(
-                      "relative size-10 shrink-0 overflow-hidden border-2 transition-all duration-200",
+                      "relative size-10 shrink-0 overflow-hidden rounded-md border-2 transition-[border-color,opacity] duration-150",
                       idx === lightboxIndex
-                        ? "border-[var(--color-accent)]"
-                        : "border-transparent opacity-40 hover:opacity-70",
+                        ? "border-primary"
+                        : "border-transparent opacity-45 hover:opacity-75",
                     )}
                     aria-label={`Ir a imagen ${idx + 1}`}
                   >

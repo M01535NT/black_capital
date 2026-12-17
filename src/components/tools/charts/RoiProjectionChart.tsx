@@ -13,6 +13,7 @@ interface RoiProjectionChartProps {
   purchasePrice: number;
   annualRent: number;
   annualExpenses: number;
+  embedded?: boolean;
 }
 
 const mxn = new Intl.NumberFormat("es-MX", {
@@ -34,6 +35,7 @@ export function RoiProjectionChart({
   purchasePrice,
   annualRent,
   annualExpenses,
+  embedded = false,
 }: RoiProjectionChartProps) {
   const [hoveredYear, setHoveredYear] = useState<number>(10);
 
@@ -44,11 +46,11 @@ export function RoiProjectionChart({
     const positiveNet = Math.max(0, annualNet);
     const expenses = Math.max(0, annualExpenses);
     if (positiveNet === 0 && expenses === 0) {
-      return [{ label: "Sin flujo", value: 1, color: "#262626" }];
+      return [{ label: "Sin flujo", value: 1, color: "var(--color-border-strong)" }];
     }
     return [
-      { label: "Flujo neto", value: positiveNet, color: "#0ECB81" },
-      { label: "Gastos", value: expenses, color: "#3A3A3A" },
+      { label: "Flujo neto", value: positiveNet, color: "var(--color-primary)" },
+      { label: "Gastos", value: expenses, color: "var(--color-border-hover)" },
     ];
   }, [annualExpenses, annualNet]);
 
@@ -86,12 +88,14 @@ export function RoiProjectionChart({
   const areaPath = useMemo(() => monotoneAreaPath(pts, yScale(0)), [pts, yScale]);
 
   const active = series[Math.min(Math.max(hoveredYear, 0), 10)] ?? series[10];
-  const strokeColor = annualNet >= 0 ? "#0ECB81" : "#F6465D";
+  const strokeColor = annualNet >= 0 ? "var(--color-primary)" : "var(--color-error)";
 
   return (
     <div
       data-d3-chart="roi-projection"
-      className="grid grid-cols-1 items-center gap-6 border-t border-[#212121] p-5 sm:p-6 md:grid-cols-[9.5rem_1fr]"
+      className={`grid grid-cols-1 items-center gap-6 border-t border-border md:grid-cols-[9.5rem_1fr] ${
+        embedded ? "py-6" : "p-5 sm:p-6"
+      }`}
     >
       <div className="flex flex-col items-center">
         <svg viewBox="0 0 132 132" className="h-32 w-32" role="img" aria-label="Distribución de renta anual">
@@ -102,22 +106,22 @@ export function RoiProjectionChart({
             <text
               y={-2}
               textAnchor="middle"
-              className="fill-[#F0B90B] font-mono text-[15px] font-medium tabular-nums"
+              className="fill-primary font-sans text-[15px] font-semibold tabular-nums"
             >
-              {Number.isFinite(netYield) ? `${netYield.toFixed(1)}%` : "—"}
+              {Number.isFinite(netYield) ? `${netYield.toFixed(1)}%` : "-"}
             </text>
-            <text y={14} textAnchor="middle" className="fill-[#757575] font-mono text-[9px] uppercase">
+            <text y={14} textAnchor="middle" className="fill-ink-tertiary font-sans text-[10px]">
               Cap rate
             </text>
           </g>
         </svg>
-        <div className="mt-2 flex gap-3 text-[11px] text-[#9E9E9E]">
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#0ECB81]" aria-hidden="true" />
+        <div className="mt-2 flex gap-3 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
             Neto
           </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#3A3A3A]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-border-hover" aria-hidden="true" />
             Gastos
           </span>
         </div>
@@ -125,10 +129,10 @@ export function RoiProjectionChart({
 
       <div>
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-xs">
-          <span className="property-tag-type text-[#9E9E9E]">Flujo neto acumulado (10 años)</span>
-          <span className="font-mono tabular-nums text-[#F5F5F5]">
-            Año <strong className="text-[#F0B90B]">{active.year}</strong>:{" "}
-            <strong>{mxn.format(active.cumulative)}</strong>
+          <span className="font-medium text-muted-foreground">Flujo neto acumulado (10 años)</span>
+          <span className="font-sans tabular-nums text-foreground">
+            Año <strong className="font-semibold text-primary">{active.year}</strong>:{" "}
+            <strong className="font-semibold">{mxn.format(active.cumulative)}</strong>
           </span>
         </div>
         <svg
@@ -140,8 +144,8 @@ export function RoiProjectionChart({
           <g transform={`translate(${pad.left},${pad.top})`}>
             {yScale.ticks(3).map((tick) => (
               <g key={tick} transform={`translate(0,${yScale(tick)})`}>
-                <line x1={0} x2={innerW} stroke="#262626" strokeDasharray="2 3" />
-                <text x={-8} dy="0.32em" textAnchor="end" className="fill-[#757575] font-mono text-[10px] tabular-nums">
+                <line x1={0} x2={innerW} stroke="var(--color-border)" strokeDasharray="2 3" />
+                <text x={-8} dy="0.32em" textAnchor="end" className="fill-ink-tertiary font-sans text-[10px] tabular-nums">
                   {formatCompactMxn(tick)}
                 </text>
               </g>
@@ -152,7 +156,7 @@ export function RoiProjectionChart({
                 x={xScale(yr)}
                 y={innerH + 16}
                 textAnchor={yr === 0 ? "start" : yr === 10 ? "end" : "middle"}
-                className="fill-[#757575] font-mono text-[10px] tabular-nums"
+                className="fill-ink-tertiary font-sans text-[10px] tabular-nums"
               >
                 Año {yr}
               </text>
@@ -164,7 +168,7 @@ export function RoiProjectionChart({
               cy={yScale(active.cumulative)}
               r={4}
               fill={strokeColor}
-              stroke="#090909"
+              stroke="var(--color-background)"
               strokeWidth={1.5}
             />
             {series.map((pt) => {

@@ -8,6 +8,7 @@ import { type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AdminLogoutButton } from "@/components/admin/admin-logout-button";
 import { AdminTooltip } from "@/components/admin/admin-tooltip";
+import { Logo } from "@/components/layout/Logo";
 
 type AdminRole = "admin" | "agent";
 
@@ -89,29 +90,33 @@ export function AdminSidebar({ userRole }: AdminSidebarProps) {
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             className={cn(
-                "fixed inset-y-0 left-0 z-40 hidden h-screen shrink-0 overflow-visible border-r border-[#2B3139] bg-[#0B0E11] transition-[width] duration-200 md:block",
+                "fixed inset-y-0 left-0 z-40 hidden h-dvh shrink-0 overflow-visible border-r border-border bg-surface-subtle transition-[width] duration-200 md:block",
                 expanded ? "w-64" : "w-[72px]"
             )}
         >
-            <div className={cn("flex h-16 items-center justify-between gap-3 border-b border-[#2B3139]", expanded ? "px-5" : "justify-center px-0")}>
-                <Link href="/" className={cn("min-w-0 font-display font-bold uppercase leading-none tracking-wide text-white", expanded ? "text-xl" : "flex h-10 w-10 items-center justify-center border border-[var(--color-accent)]/25 text-sm")}>
-                    {expanded ? (
-                        <>Black <span className="gold-ink block text-sm tracking-[0.04em]">Capital</span></>
-                    ) : (
-                        <span className="gold-ink">BC</span>
-                    )}
-                </Link>
+            <div className={cn("flex h-16 items-center justify-between gap-3 border-b border-border", expanded ? "px-5" : "justify-center px-0")}>
+                {expanded ? (
+                    <Logo href="/" size="sm" />
+                ) : (
+                    <Link
+                        href="/"
+                        aria-label="Black Capital - Inicio"
+                        className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/30 bg-card text-xs font-semibold text-primary transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    >
+                        BC
+                    </Link>
+                )}
                 {expanded && (
                     <SidebarModeControl mode={mode} onModeChange={setMode} />
                 )}
             </div>
-            <div className={cn("flex h-[calc(100vh-4rem)] flex-col overflow-hidden", expanded ? "py-5" : "py-4")}>
+            <div className={cn("flex h-[calc(100dvh-4rem)] flex-col overflow-hidden", expanded ? "py-5" : "py-4")}>
                 {!expanded && (
                     <div className="mb-4 flex justify-center">
                         <SidebarModeControl mode={mode} onModeChange={setMode} compact />
                     </div>
                 )}
-                <div className={cn("grid items-start overflow-y-auto overflow-x-visible text-sm font-medium [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", expanded ? "px-3" : "justify-items-center px-0")}>
+                <div className={cn("grid items-start gap-1 overflow-y-auto overflow-x-visible text-sm font-medium [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", expanded ? "px-3" : "justify-items-center px-0")}>
                     {navItems.map((item) => {
                         const active = isActive(item.href);
                         const showBadge = item.showBadge && newLeadsCount !== null && newLeadsCount > 0;
@@ -126,17 +131,24 @@ export function AdminSidebar({ userRole }: AdminSidebarProps) {
                                 href={item.href}
                                 aria-label={title}
                                 className={cn(
-                                    "mb-1 flex items-center gap-3 border border-transparent px-3 py-3 font-display text-[11px] font-semibold uppercase tracking-[0.04em] text-white/55 transition-colors",
-                                        !expanded && "h-11 w-11 justify-center px-0",
+                                    "flex min-h-11 items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                                    !expanded && "h-11 w-11 justify-center px-0",
                                     active
-                                        ? "gold-gradient border-[var(--color-accent)]/30 text-black"
-                                        : "hover:border-[#2B3139] hover:bg-[#1E2329] hover:text-white"
+                                        ? "border-primary/30 bg-primary text-primary-foreground"
+                                        : "hover:border-border hover:bg-surface hover:text-foreground"
                                 )}
                             >
-                                <item.icon className={cn("h-4 w-4", active ? "text-black" : "text-white/38")} />
-                                {expanded && <span className="flex-1">{title}</span>}
+                                <item.icon className={cn("h-4 w-4 shrink-0", active ? "text-primary-foreground" : "text-ink-tertiary")} />
+                                {expanded && <span className="flex-1 truncate">{title}</span>}
                                 {showBadge && expanded && (
-                                    <span className="gold-gradient min-w-[18px] px-1.5 py-0.5 text-center text-caption font-bold text-black">
+                                    <span
+                                        className={cn(
+                                            "min-w-[20px] rounded-full px-1.5 py-0.5 text-center text-xs font-semibold tabular-nums",
+                                            active
+                                                ? "bg-primary-foreground/15 text-primary-foreground"
+                                                : "bg-primary text-primary-foreground"
+                                        )}
+                                    >
                                         {newLeadsCount}
                                     </span>
                                 )}
@@ -174,7 +186,7 @@ function SidebarModeControl({
     ];
 
     return (
-        <div className={cn("flex items-center gap-1 border border-[#2B3139] bg-[#1E2329] p-1", compact && "w-11 flex-col border-transparent bg-transparent p-0")}>
+        <div className={cn("flex items-center gap-1 rounded-full border border-border bg-card p-1", compact && "w-11 flex-col rounded-2xl border-transparent bg-transparent p-0")}>
             {options.map((option) => {
                 const Icon = option.icon;
                 return (
@@ -184,9 +196,9 @@ function SidebarModeControl({
                             onClick={() => onModeChange(option.value)}
                             aria-label={option.label}
                             className={cn(
-                                "flex h-7 w-7 items-center justify-center border border-transparent text-white/45 transition-colors hover:border-[#2B3139] hover:bg-[#1E2329] hover:text-white",
+                                "flex h-7 w-7 items-center justify-center rounded-full border border-transparent text-muted-foreground transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                                 compact && "h-9 w-9",
-                                mode === option.value && "gold-gradient text-black hover:text-black"
+                                mode === option.value && "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground"
                             )}
                         >
                             <Icon className="h-3.5 w-3.5" />

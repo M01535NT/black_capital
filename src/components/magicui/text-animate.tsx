@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -28,12 +29,8 @@ export function TextAnimate({
   duration = 0.56,
   variant = "mask-rise",
 }: TextAnimateProps) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const words = children.split(" ");
-
-  if (reduce) {
-    return <span className={cn("inline", wordClassName, className)}>{children}</span>;
-  }
 
   return (
     <span className={cn("inline", className)}>
@@ -42,29 +39,33 @@ export function TextAnimate({
           key={`${word}-${index}`}
           className={cn(
             "inline-block align-bottom",
-            variant === "mask-rise" && "overflow-y-clip pb-[0.08em] -mb-[0.08em]",
+            !reduce && variant === "mask-rise" && "overflow-y-clip pb-[0.08em] -mb-[0.08em]",
           )}
         >
-          <motion.span
-            className={cn("inline-block will-change-transform", wordClassName)}
-            initial={
-              variant === "mask-rise"
-                ? { opacity: 0, y: "108%" }
-                : { opacity: 0, y: 14, filter: "blur(6px)" }
-            }
-            animate={
-              variant === "mask-rise"
-                ? { opacity: 1, y: "0%" }
-                : { opacity: 1, y: 0, filter: "blur(0px)" }
-            }
-            transition={{
-              duration,
-              delay: delay + index * stagger,
-              ease: EASE_OUT,
-            }}
-          >
-            {word}
-          </motion.span>
+          {reduce ? (
+            <span className={cn("inline-block", wordClassName)}>{word}</span>
+          ) : (
+            <motion.span
+              className={cn("inline-block will-change-transform", wordClassName)}
+              initial={
+                variant === "mask-rise"
+                  ? { opacity: 0, y: "108%" }
+                  : { opacity: 0, y: 14 }
+              }
+              animate={
+                variant === "mask-rise"
+                  ? { opacity: 1, y: "0%" }
+                  : { opacity: 1, y: 0 }
+              }
+              transition={{
+                duration,
+                delay: delay + index * stagger,
+                ease: EASE_OUT,
+              }}
+            >
+              {word}
+            </motion.span>
+          )}
           {index < words.length - 1 ? "\u00A0" : null}
         </span>
       ))}

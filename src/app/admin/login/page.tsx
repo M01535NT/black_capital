@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Logo } from "@/components/layout/Logo";
 import { createClient } from "@/lib/supabase/client";
 
 function LoginForm() {
@@ -64,15 +65,23 @@ function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 border border-[#2B3139] bg-[#1E2329] p-6">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10">
-        <Lock className="h-5 w-5 text-[var(--color-accent)]" />
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-7"
+    >
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-surface text-primary">
+        <Lock className="h-5 w-5" aria-hidden="true" />
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="email" className="text-sm font-medium text-white/70">Correo de acceso</label>
+        <label htmlFor="email" className="block text-sm font-medium text-muted-foreground">
+          Correo de acceso
+        </label>
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" />
+          <Mail
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-tertiary"
+            aria-hidden="true"
+          />
           <Input
             id="email"
             type="email"
@@ -82,13 +91,15 @@ function LoginForm() {
             autoComplete="email"
             autoFocus
             disabled={loading}
-            className="h-11 border-[#2B3139] bg-background/70 pl-10 text-white sm:h-9"
+            className="h-11 bg-background pl-10 text-foreground"
           />
         </div>
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="password" className="text-sm font-medium text-white/70">Contraseña</label>
+        <label htmlFor="password" className="block text-sm font-medium text-muted-foreground">
+          Contraseña
+        </label>
         <div className="relative">
           <Input
             id="password"
@@ -98,32 +109,45 @@ function LoginForm() {
             placeholder="••••••••"
             autoComplete="current-password"
             disabled={loading}
-            className="h-11 border-[#2B3139] bg-background/70 pr-12 text-white sm:h-9"
+            className="h-11 bg-background pr-12 text-foreground"
           />
           <button
             type="button"
             onClick={() => setShowPassword((current) => !current)}
             disabled={loading || !password}
             aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-white/55 transition-colors hover:text-white disabled:pointer-events-none disabled:opacity-35"
+            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {error && <p role="alert" className="bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>}
+      {error && (
+        <p role="alert" className="rounded-xl border border-error/30 bg-error/10 px-3.5 py-2.5 text-sm text-foreground">
+          {error}
+        </p>
+      )}
 
-      <Button type="submit" disabled={loading || !email || !password} className="brushed-gold min-h-11 w-full rounded-lg font-bold sm:min-h-9">
+      <Button type="submit" disabled={loading || !email || !password} className="min-h-11 w-full">
         {loading ? "Verificando..." : "Acceder"}
       </Button>
 
-      <div className="space-y-2 text-xs text-white/45">
-        <div className="flex items-center justify-center">
-          <Link href="/admin/reset-password" className="hover:text-[var(--color-accent)]">Olvidé mi contraseña</Link>
-          {hasAdmin === null && <span className="ml-4 text-white/40">Cargando opciones...</span>}
-          {hasAdmin === false && <Link href="/admin/setup" className="hover:text-[var(--color-accent)]">Crear primer admin</Link>}
-        </div>
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-1 text-xs text-muted-foreground">
+        <Link
+          href="/admin/reset-password"
+          className="inline-flex min-h-10 items-center transition-colors hover:text-primary"
+        >
+          Olvidé mi contraseña
+        </Link>
+        {hasAdmin === false && (
+          <Link
+            href="/admin/setup"
+            className="inline-flex min-h-10 items-center text-primary hover:underline underline-offset-4"
+          >
+            Crear primer admin
+          </Link>
+        )}
       </div>
     </form>
   );
@@ -131,20 +155,23 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background p-4">
       <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <h1 className="mb-2 font-display text-4xl font-bold uppercase leading-none tracking-wide text-white">
-            BLACK <span className="block text-lg tracking-[0.04em] text-[var(--color-accent)]">CAPITAL</span>
-          </h1>
-          <p className="text-sm text-white/50">Panel de administración</p>
+        <div className="mb-8 flex flex-col items-center text-center">
+          <Logo href="/" variant="mark" size="md" tone="gold" />
+          <p className="mt-3 text-sm text-muted-foreground">Panel de administración</p>
         </div>
 
-        <Suspense fallback={<div className="border border-[#2B3139] bg-[#1E2329] p-6 text-center text-white/50">Cargando...</div>}>
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
+              Cargando...
+            </div>
+          }
+        >
           <LoginForm />
         </Suspense>
       </div>
     </div>
   );
 }
-

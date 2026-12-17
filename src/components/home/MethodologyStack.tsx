@@ -73,15 +73,15 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
       className="scroll-mt-20"
     >
       <div className="space-y-16 lg:space-y-24">
-        {/* Declaración bitono Polar + franja abierta de indicadores con riel GSAP y NumberTicker */}
+        {/* Declaración bitono + franja abierta de indicadores con riel GSAP y NumberTicker */}
         <div className="space-y-12">
           <BlurFade>
             <h2
               id="method-statement"
-              className="text-display-2 text-balance max-w-4xl mb-0 text-[#F5F5F5]"
+              className="text-display-2 max-w-4xl text-foreground"
             >
               Precio correcto, carpeta en orden{" "}
-              <span className="text-[#858585]">y seguimiento real hasta la firma.</span>
+              <span className="text-ink-muted">y seguimiento real hasta la firma.</span>
             </h2>
           </BlurFade>
 
@@ -95,19 +95,19 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
         <FeatureGrid items={PILLARS} columns={3} headingAs="h3" />
 
         {/* Equipo directivo y Marquee continuo obligatorio de voces de clientes */}
-        <div className="space-y-12 border-t border-[#212121] pt-14">
+        <div className="space-y-12 border-t border-border pt-14">
           <BlurFade className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h3 className="text-2xl font-medium tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
+            <h3 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
               Personas,{" "}
-              <span className="text-[#858585]">antes que propiedades.</span>
+              <span className="text-ink-muted">antes que propiedades.</span>
             </h3>
             <Link
               href="/contacto#equipo"
-              className="group inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#2A2A2A] bg-[#181818] px-5 text-sm font-medium text-[#F5F5F5] transition-[border-color,background-color,color] duration-200 hover:border-[#3A3A3A] hover:bg-[#212121] hover:text-white"
+              className="group inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border-strong bg-surface px-5 text-sm font-medium text-foreground transition-[border-color,background-color,transform] duration-180 hover:border-border-hover hover:bg-surface-elevated active:scale-[0.97]"
             >
               <span>Atención directa</span>
               <ArrowRight
-                className="size-4 text-[#F0B90B] transition-transform duration-200 ease-out group-hover:translate-x-1"
+                className="size-4 text-primary transition-transform duration-180 ease-out group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </Link>
@@ -115,19 +115,19 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
 
           <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
             {LEADERS.map((leader, index) => (
-              <BlurFade key={leader.name} delay={index * 0.06} className="space-y-2">
-                <p className="text-xl font-medium tracking-[-0.015em] text-[#F5F5F5]">
+              <BlurFade key={leader.name} delay={index * 0.05} className="space-y-1.5">
+                <p className="text-xl font-medium tracking-[-0.015em] text-foreground">
                   {leader.name}
                 </p>
-                <p className="font-mono text-xs font-medium text-[#F0B90B]">{leader.role}</p>
-                <p className="max-w-md pt-1 text-[15px] leading-relaxed text-[#9E9E9E]">
+                <p className="text-xs font-medium text-primary">{leader.role}</p>
+                <p className="max-w-md pt-1 text-body-sm leading-relaxed text-muted-foreground">
                   {leader.bio}
                 </p>
               </BlurFade>
             ))}
           </div>
 
-          <div className="border-t border-[#212121] pt-12">
+          <div className="border-t border-border pt-12">
             <Marquee
               role="region"
               ariaLabel="Voces de clientes Black Capital"
@@ -141,14 +141,14 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
                 <div
                   key={`${voice.attribution}-clone`}
                   role="presentation"
-                  className="flex w-[17.5rem] shrink-0 flex-col justify-between rounded-2xl border border-[#212121] bg-[#181818] p-6 sm:w-[24rem] lg:w-[28rem] motion-reduce:w-full motion-reduce:max-w-sm"
+                  className="flex w-[17.5rem] shrink-0 flex-col justify-between rounded-2xl border border-border bg-surface p-6 sm:w-[24rem] lg:w-[28rem] motion-reduce:w-full motion-reduce:max-w-sm"
                 >
-                  <p className="text-[15px] leading-relaxed text-[#E5E5E5]">
+                  <p className="text-body-sm leading-relaxed text-ink-body">
                     &ldquo;{voice.quote}&rdquo;
                   </p>
-                  <div className="mt-6 flex items-center justify-between border-t border-[#262626] pt-4 text-sm text-[#9E9E9E]">
-                    <span className="font-medium text-[#F5F5F5]">{voice.attribution}</span>
-                    <span className="font-mono text-xs font-medium text-[#F0B90B]">{voice.role}</span>
+                  <div className="mt-6 flex items-center justify-between border-t border-border-strong pt-4 text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground">{voice.attribution}</span>
+                    <span className="text-xs font-medium text-primary">{voice.role}</span>
                   </div>
                 </div>
               ))}
@@ -156,14 +156,14 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
               {VOICES.map((voice) => (
                 <blockquote
                   key={voice.attribution}
-                  className="flex w-[17.5rem] shrink-0 flex-col justify-between rounded-2xl border border-[#212121] bg-[#181818] p-6 sm:w-[24rem] lg:w-[28rem] motion-reduce:w-full motion-reduce:max-w-sm"
+                  className="flex w-[17.5rem] shrink-0 flex-col justify-between rounded-2xl border border-border bg-surface p-6 sm:w-[24rem] lg:w-[28rem] motion-reduce:w-full motion-reduce:max-w-sm"
                 >
-                  <p className="text-[15px] leading-relaxed text-[#E5E5E5]">
+                  <p className="text-body-sm leading-relaxed text-ink-body">
                     &ldquo;{voice.quote}&rdquo;
                   </p>
-                  <footer className="mt-6 flex items-center justify-between border-t border-[#262626] pt-4 text-sm text-[#9E9E9E]">
-                    <span className="font-medium text-[#F5F5F5]">{voice.attribution}</span>
-                    <span className="font-mono text-xs font-medium text-[#F0B90B]">{voice.role}</span>
+                  <footer className="mt-6 flex items-center justify-between border-t border-border-strong pt-4 text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground">{voice.attribution}</span>
+                    <span className="text-xs font-medium text-primary">{voice.role}</span>
                   </footer>
                 </blockquote>
               ))}

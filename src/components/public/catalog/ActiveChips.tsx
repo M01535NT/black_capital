@@ -19,23 +19,20 @@ export function ActiveChips({ chips, onRemove, onClearAll }: ActiveChipsProps) {
           key={chip.key}
           type="button"
           onClick={() => onRemove(chip.key)}
-          className="group inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/[0.08] py-1.5 pl-3 pr-2 property-tag-type text-white/85 transition-colors duration-200 ease-out hover:border-[var(--color-accent)]/60 active:scale-[0.98]"
+          className="group inline-flex min-h-9 items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 py-1.5 pl-3.5 pr-2.5 text-xs font-medium text-foreground transition-[border-color,background-color,transform] duration-150 ease-out hover:border-primary/60 hover:bg-primary/15 active:scale-[0.97]"
           aria-label={`Quitar filtro ${chip.label}`}
         >
-          <span className="normal-case">{chip.label}</span>
-          <X className="size-3.5 text-[var(--color-accent)] transition-transform duration-200 group-hover:rotate-90" />
+          <span>{chip.label}</span>
+          <X className="size-3.5 text-primary transition-transform duration-150 group-hover:rotate-90" />
         </button>
       ))}
       {chips.length > 1 && (
         <button
           type="button"
           onClick={onClearAll}
-          className="group ml-1 inline-flex items-center property-tag-type text-white/55 transition-colors duration-200 ease-out hover:text-[var(--color-accent)]"
+          className="ml-1 inline-flex min-h-9 items-center rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors duration-150 ease-out hover:bg-surface hover:text-foreground"
         >
-          <span className="relative pb-0.5">
-            Limpiar todo
-            <span className="absolute bottom-0 left-0 h-px w-full bg-current opacity-40 transition-opacity duration-200 group-hover:opacity-100" />
-          </span>
+          Limpiar todo
         </button>
       )}
     </div>

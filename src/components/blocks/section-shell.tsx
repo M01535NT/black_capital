@@ -50,8 +50,8 @@ export function SectionShell({
       aria-labelledby={ariaLabelledBy ?? titleId}
       className={cn(
         "relative scroll-mt-24",
-        surface === "band" ? "bg-[#111111]" : "bg-[#090909]",
-        borderTop && "border-t border-[#212121]",
+        surface === "band" ? "bg-surface-subtle" : "bg-background",
+        borderTop && "border-t border-border",
         spacing === "default" ? "py-20 lg:py-32" : "py-16 lg:py-24",
         className,
       )}
@@ -72,18 +72,18 @@ export function SectionShell({
           >
             <div className="max-w-3xl">
               {title && (
-                <h2 id={titleId} className="text-display-2 text-balance mb-0 text-[#F5F5F5]">
+                <h2 id={titleId} className="text-display-2 text-foreground">
                   {title}
                   {subtitle ? (
                     <>
                       {" "}
-                      <span className="text-[#858585]">{subtitle}</span>
+                      <span className="text-ink-muted">{subtitle}</span>
                     </>
                   ) : null}
                 </h2>
               )}
               {description && (
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#9E9E9E]">
+                <p className="mt-4 max-w-xl text-body text-muted-foreground">
                   {description}
                 </p>
               )}

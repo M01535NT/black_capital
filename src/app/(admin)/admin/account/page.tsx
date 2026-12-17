@@ -29,19 +29,19 @@ export default async function AccountPage() {
       />
 
       <section className={`${adminCardClass} p-5 sm:p-6`}>
-        <div className="border-b border-[#2B3139] pb-5">
-          <p className="text-caption text-[var(--color-accent)]">
+        <div className="border-b border-border pb-5">
+          <p className="text-xs font-medium text-primary">
             Perfil público
           </p>
-          <h2 className="mt-2 text-display-3 text-white">Información profesional</h2>
-          <p className="mt-1 text-body-sm text-white/50">
+          <h2 className="mt-1.5 text-xl font-medium text-foreground">Información profesional</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             Estos datos alimentan tu perfil público y la información visible en asignaciones.
           </p>
         </div>
         <div className="mt-6">
-          <div className="mb-6 border border-[#2B3139] bg-[#1E2329] p-4">
+          <div className="mb-6 rounded-xl border border-border bg-surface p-4">
             <div className="flex items-start gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10 text-xl font-bold text-[var(--color-accent)]">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary/25 bg-primary/10 text-xl font-semibold text-primary">
                 {agent?.photo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element -- External profile URLs are user-managed and may not be whitelisted for next/image.
                   <img src={agent.photo_url} alt={agent.full_name || profile.full_name} className="h-full w-full object-cover" />
@@ -50,10 +50,10 @@ export default async function AccountPage() {
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-caption text-white/38">Vista previa</p>
-                <h3 className="mt-1 truncate text-display-3 font-semibold text-white">{agent?.full_name || profile.full_name}</h3>
-                <p className="mt-1 text-body-sm text-white/50">{agent?.phone || "Sin teléfono público"}</p>
-                <p className="mt-3 line-clamp-3 text-body text-white/58">
+                <p className="text-xs text-ink-tertiary">Vista previa</p>
+                <h3 className="mt-1 truncate text-lg font-medium text-foreground">{agent?.full_name || profile.full_name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{agent?.phone || "Sin teléfono público"}</p>
+                <p className="mt-3 line-clamp-3 text-sm text-ink-body">
                   {agent?.bio || "Agrega una bio para que el perfil público tenga contexto profesional."}
                 </p>
               </div>
@@ -72,27 +72,27 @@ export default async function AccountPage() {
       </section>
 
       <section className={`${adminCardClass} p-5 sm:p-6`}>
-        <div className="border-b border-[#2B3139] pb-5">
-          <p className="text-caption text-white/48">
+        <div className="border-b border-border pb-5">
+          <p className="text-xs font-medium text-muted-foreground">
             Acceso
           </p>
-          <h2 className="mt-2 text-display-3 text-white">Correo y contraseña</h2>
-          <p className="mt-1 text-body-sm text-white/50">Tu acceso actual es {profile.email}</p>
+          <h2 className="mt-1.5 text-xl font-medium text-foreground">Correo y contraseña</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Tu acceso actual es {profile.email}</p>
         </div>
 
         <AccountEmailForm currentEmail={profile.email} />
-        <div className="mt-8 border-t border-[#2B3139] pt-2">
+        <div className="mt-8 border-t border-border pt-2">
           <AccountPasswordForm />
         </div>
       </section>
 
       <section className={`${adminCardClass} p-5 sm:p-6`}>
-        <div className="border-b border-[#2B3139] pb-5">
-          <p className="text-caption text-white/48">
+        <div className="border-b border-border pb-5">
+          <p className="text-xs font-medium text-muted-foreground">
             Preferencias
           </p>
-          <h2 className="mt-2 text-display-3 text-white">Panel y notificaciones</h2>
-          <p className="mt-1 text-body-sm text-white/50">
+          <h2 className="mt-1.5 text-xl font-medium text-foreground">Panel y notificaciones</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             Ajustes personales de experiencia. Se guardan en este dispositivo.
           </p>
         </div>
@@ -105,13 +105,13 @@ export default async function AccountPage() {
         <section className={`${adminCardClass} p-5 sm:p-6`}>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-caption text-white/48">
+              <p className="text-xs font-medium text-muted-foreground">
                 Estado operativo
               </p>
-              <h2 className="mt-2 text-display-3 text-white">
+              <h2 className="mt-1.5 text-xl font-medium text-foreground">
                 {agent.is_active ? "Agente activo" : "Agente inactivo"}
               </h2>
-              <p className="mt-1 text-body-sm text-white/50">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Este estado controla si apareces como agente disponible para asignaciones y catálogo.
               </p>
             </div>

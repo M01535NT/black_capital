@@ -91,16 +91,16 @@ export default async function LeadDetailPage({
     return (
         <div className="mx-auto w-full max-w-4xl space-y-6">
             {/* Header */}
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                    <Link href="/admin/leads">
-                            <Button variant="outline" size="icon" className="h-8 w-8 border-[#2B3139] bg-[#1E2329] text-white/70 hover:text-[var(--color-accent)]">
-                                <ChevronLeft className="h-4 w-4" />
-                            </Button>
+                    <Link href="/admin/leads" aria-label="Volver a leads">
+                        <Button variant="outline" size="icon" className="h-9 w-9 rounded-full">
+                            <ChevronLeft className="h-4 w-4" />
+                        </Button>
                     </Link>
                     <div>
-                        <h2 className="text-display-3 font-semibold text-white">{lead.full_name}</h2>
-                        <p className="text-body-sm text-white/50">
+                        <h1 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">{lead.full_name}</h1>
+                        <p className="text-sm text-muted-foreground">
                             Registrado {new Date(lead.created_at).toLocaleDateString("es-MX", { dateStyle: "long" })}
                         </p>
                     </div>
@@ -108,50 +108,50 @@ export default async function LeadDetailPage({
                 <LeadActions leadId={lead.id} currentStatus={lead.status} />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 {/* Main Info */}
-                <div className="lg:col-span-2 space-y-6">
+                <div className="space-y-6 lg:col-span-2">
                     {/* Contact Card */}
                     <div className={`${adminCardClass} space-y-4 p-6`}>
-                        <h3 className="text-caption text-white/50">Información de Contacto</h3>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <h2 className="text-sm font-medium text-foreground">Información de contacto</h2>
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             {hasEmail ? (
                                 <a href={`mailto:${lead.email}`}
-                                    className="group flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25"
+                                    className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                                 >
-                                    <Mail className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
-                                    <div>
-                                    <p className="text-caption text-white/50">Correo</p>
-                                        <p className="text-body-sm font-medium group-hover:text-[var(--color-accent)] transition-colors">{lead.email}</p>
+                                    <Mail className="h-5 w-5 shrink-0 text-primary" />
+                                    <div className="min-w-0">
+                                        <p className="text-xs text-muted-foreground">Correo</p>
+                                        <p className="truncate text-sm font-medium text-foreground transition-colors group-hover:text-primary">{lead.email}</p>
                                     </div>
                                 </a>
                             ) : (
-                                <div className="flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3">
-                                <Mail className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
-                                <div>
-                                <p className="text-caption text-white/50">Correo</p>
-                                    <p className="text-body-sm font-medium text-white/45">Sin correo registrado</p>
-                                </div>
+                                <div className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3.5">
+                                    <Mail className="h-5 w-5 shrink-0 text-primary" />
+                                    <div>
+                                        <p className="text-xs text-muted-foreground">Correo</p>
+                                        <p className="text-sm font-medium text-ink-tertiary">Sin correo registrado</p>
+                                    </div>
                                 </div>
                             )}
                             {whatsappHref ? (
                                 <a href={whatsappHref}
                                     target="_blank" rel="noopener noreferrer"
-                                    className="group flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25"
+                                    className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                                 >
-                                    <Phone className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
-                                    <div>
-                                    <p className="text-caption text-white/50">Teléfono / WhatsApp</p>
-                                    <p className="text-body-sm font-medium group-hover:text-[var(--color-accent)] transition-colors">{lead.phone}</p>
+                                    <Phone className="h-5 w-5 shrink-0 text-primary" />
+                                    <div className="min-w-0">
+                                        <p className="text-xs text-muted-foreground">Teléfono / WhatsApp</p>
+                                        <p className="truncate text-sm font-medium text-foreground transition-colors group-hover:text-primary">{lead.phone}</p>
                                     </div>
                                 </a>
                             ) : (
-                                <div className="flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3">
-                                <Phone className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
-                                <div>
-                                <p className="text-caption text-white/50">Teléfono / WhatsApp</p>
-                                <p className="text-body-sm font-medium text-white/45">Sin teléfono</p>
-                                </div>
+                                <div className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3.5">
+                                    <Phone className="h-5 w-5 shrink-0 text-primary" />
+                                    <div>
+                                        <p className="text-xs text-muted-foreground">Teléfono / WhatsApp</p>
+                                        <p className="text-sm font-medium text-ink-tertiary">Sin teléfono</p>
+                                    </div>
                                 </div>
                             )}
                         </div>
@@ -159,25 +159,25 @@ export default async function LeadDetailPage({
 
                     {/* Status + Source */}
                     <div className={`${adminCardClass} space-y-4 p-6`}>
-                        <h3 className="text-caption text-white/50">Detalles del Lead</h3>
+                        <h2 className="text-sm font-medium text-foreground">Detalles del lead</h2>
                         <div className="grid grid-cols-2 gap-6">
-                            <div className="space-y-1">
-                                <p className="text-caption text-white/50">Estado Actual</p>
+                            <div className="space-y-1.5">
+                                <p className="text-xs text-muted-foreground">Estado actual</p>
                                 <Badge variant="outline" className={(statusMap[lead.status] || {}).color || adminBadgeMutedClass}>
                                     {(statusMap[lead.status] || {}).label || lead.status}
                                 </Badge>
                             </div>
-                            <div className="space-y-1">
-                                <p className="text-caption text-white/50">Origen</p>
-                                <div className="flex items-center gap-2 text-body-sm">
-                                    <Globe className="w-4 h-4 text-white/50" />
+                            <div className="space-y-1.5">
+                                <p className="text-xs text-muted-foreground">Origen</p>
+                                <div className="flex items-center gap-2 text-sm text-ink-body">
+                                    <Globe className="h-4 w-4 text-muted-foreground" />
                                     {sourceLabels[lead.source] || lead.source}
                                 </div>
                             </div>
-                            <div className="space-y-1">
-                                <p className="text-caption text-white/50">Fecha de Registro</p>
-                                <div className="flex items-center gap-2 text-body-sm">
-                                    <Calendar className="w-4 h-4 text-white/50" />
+                            <div className="space-y-1.5">
+                                <p className="text-xs text-muted-foreground">Fecha de registro</p>
+                                <div className="flex items-center gap-2 text-sm text-ink-body">
+                                    <Calendar className="h-4 w-4 text-muted-foreground" />
                                     {new Date(lead.created_at).toLocaleDateString("es-MX", {
                                         day: "2-digit",
                                         month: "long",
@@ -187,10 +187,10 @@ export default async function LeadDetailPage({
                                     })}
                                 </div>
                             </div>
-                            <div className="space-y-1">
-                                <p className="text-caption text-white/50">ID</p>
-                                    <div className="flex items-center gap-2 text-body-sm font-sans tabular-nums text-white/60">
-                                    <Tag className="w-4 h-4 text-white/50" />
+                            <div className="space-y-1.5">
+                                <p className="text-xs text-muted-foreground">ID</p>
+                                <div className="flex items-center gap-2 text-sm tabular-nums text-muted-foreground">
+                                    <Tag className="h-4 w-4 text-muted-foreground" />
                                     {lead.id.slice(0, 8)}...
                                 </div>
                             </div>
@@ -200,46 +200,46 @@ export default async function LeadDetailPage({
                     {/* Property of Interest */}
                     {propertyTitle && (
                         <div className={`${adminCardClass} space-y-3 p-6`}>
-                            <h3 className="text-caption text-white/50">Propiedad de Interés</h3>
+                            <h2 className="text-sm font-medium text-foreground">Propiedad de interés</h2>
                             <Link href={`/admin/properties/${lead.property_id}`}
-                                className="group flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25"
+                                className="group flex items-center gap-3 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                             >
-                                <FileText className="w-5 h-5 text-[var(--color-accent)] shrink-0" />
-                                <span className="text-body-sm font-medium group-hover:text-[var(--color-accent)] transition-colors">{propertyTitle}</span>
+                                <FileText className="h-5 w-5 shrink-0 text-primary" />
+                                <span className="text-sm font-medium text-foreground transition-colors group-hover:text-primary">{propertyTitle}</span>
                             </Link>
                         </div>
                     )}
 
                     <div className={`${adminCardClass} space-y-4 p-6`}>
                         <div className="flex items-center gap-2">
-                            <ShieldCheck className="h-4 w-4 text-[var(--color-accent)]" />
-                            <h3 className="text-caption text-white/50">Acceso Documental</h3>
+                            <ShieldCheck className="h-4 w-4 text-primary" />
+                            <h2 className="text-sm font-medium text-foreground">Acceso documental</h2>
                         </div>
                         <div className="grid gap-3 sm:grid-cols-3">
-                            <div className="border border-[#2B3139] bg-[#1E2329] p-3">
-                                <p className="text-caption text-white/45">WhatsApp</p>
-                                <p className="mt-2 text-body-sm text-white">
+                            <div className="rounded-xl border border-border bg-surface p-3.5">
+                                <p className="text-xs text-muted-foreground">WhatsApp</p>
+                                <p className="mt-1.5 text-sm font-medium text-foreground">
                                     {lead.whatsapp_verified_at ? "Verificado" : "Pendiente"}
                                 </p>
                                 {lead.whatsapp_verified_at && (
-                                    <p className="mt-1 text-xs text-white/42">
+                                    <p className="mt-1 text-xs text-ink-tertiary">
                                         {new Date(lead.whatsapp_verified_at).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" })}
                                     </p>
                                 )}
                             </div>
-                            <div className="border border-[#2B3139] bg-[#1E2329] p-3">
-                                <p className="text-caption text-white/45">NDA</p>
-                                <p className="mt-2 text-body-sm text-white">
+                            <div className="rounded-xl border border-border bg-surface p-3.5">
+                                <p className="text-xs text-muted-foreground">NDA</p>
+                                <p className="mt-1.5 text-sm font-medium text-foreground">
                                     {lead.nda_accepted_at ? "Aceptado" : "Sin aceptación"}
                                 </p>
-                                {lead.nda_version && <p className="mt-1 text-xs text-white/42">{lead.nda_version}</p>}
+                                {lead.nda_version && <p className="mt-1 text-xs text-ink-tertiary">{lead.nda_version}</p>}
                             </div>
-                            <div className="border border-[#2B3139] bg-[#1E2329] p-3">
-                                <p className="text-caption text-white/45">Aviso</p>
-                                <p className="mt-2 text-body-sm text-white">
+                            <div className="rounded-xl border border-border bg-surface p-3.5">
+                                <p className="text-xs text-muted-foreground">Aviso</p>
+                                <p className="mt-1.5 text-sm font-medium text-foreground">
                                     {lead.privacy_accepted ? "Aceptado" : "Sin aceptación"}
                                 </p>
-                                {lead.privacy_notice_version && <p className="mt-1 text-xs text-white/42">{lead.privacy_notice_version}</p>}
+                                {lead.privacy_notice_version && <p className="mt-1 text-xs text-ink-tertiary">{lead.privacy_notice_version}</p>}
                             </div>
                         </div>
                     </div>
@@ -247,8 +247,8 @@ export default async function LeadDetailPage({
                     {documentRequests && documentRequests.length > 0 && (
                         <div className={`${adminCardClass} space-y-4 p-6`}>
                             <div className="flex items-center gap-2">
-                                <LockKeyhole className="h-4 w-4 text-[var(--color-accent)]" />
-                                <h3 className="text-caption text-white/50">Documentos Solicitados</h3>
+                                <LockKeyhole className="h-4 w-4 text-primary" />
+                                <h2 className="text-sm font-medium text-foreground">Documentos solicitados</h2>
                             </div>
                             <div className="space-y-3">
                                 {documentRequests.map((request) => {
@@ -258,11 +258,11 @@ export default async function LeadDetailPage({
                                     const requestPropertyTitle = requestProperty?.title || "Propiedad";
 
                                     return (
-                                        <div key={request.id} className="border border-[#2B3139] bg-[#1E2329] p-4">
+                                        <div key={request.id} className="rounded-xl border border-border bg-surface p-4">
                                             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                                 <div className="min-w-0">
-                                                    <p className="text-body-sm font-medium text-white">{request.document_label}</p>
-                                                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-white/40">
+                                                    <p className="text-sm font-medium text-foreground">{request.document_label}</p>
+                                                    <p className="mt-1 text-xs text-muted-foreground">
                                                         {request.document_type} · {requestPropertyTitle}
                                                     </p>
                                                 </div>
@@ -276,7 +276,7 @@ export default async function LeadDetailPage({
                                                                 : request.status}
                                                 </Badge>
                                             </div>
-                                            <div className="mt-3 grid gap-2 text-xs text-white/42 sm:grid-cols-3">
+                                            <div className="mt-3 grid gap-2 text-xs text-ink-tertiary sm:grid-cols-3">
                                                 <span>Solicitud: {new Date(request.created_at).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" })}</span>
                                                 <span>{request.verified_at ? `Validado: ${new Date(request.verified_at).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" })}` : "Sin validar"}</span>
                                                 <span>{request.delivered_at ? `Abierto: ${new Date(request.delivered_at).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" })}` : "Sin apertura"}</span>
@@ -290,35 +290,35 @@ export default async function LeadDetailPage({
 
                     {/* Notes */}
                     <div className={`${adminCardClass} space-y-4 p-6`}>
-                        <h3 className="text-caption text-white/50">Notas Internas</h3>
+                        <h2 className="text-sm font-medium text-foreground">Notas internas</h2>
                         {lead.notes ? (
-                                <div className="whitespace-pre-wrap border border-[#2B3139] bg-[#1E2329] p-4 text-body leading-relaxed text-white/70">
+                            <div className="whitespace-pre-wrap rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-ink-body">
                                 {lead.notes}
                             </div>
                         ) : (
-                            <p className="text-body-sm italic text-white/50">Sin notas registradas.</p>
+                            <p className="text-sm italic text-muted-foreground">Sin notas registradas.</p>
                         )}
                     </div>
 
                     <div className={`${adminCardClass} space-y-4 p-6`}>
                         <div className="flex items-center gap-2">
-                            <Clock className="h-4 w-4 text-[var(--color-accent)]" />
-                            <h3 className="text-caption text-white/50">Timeline de actividad</h3>
+                            <Clock className="h-4 w-4 text-primary" />
+                            <h2 className="text-sm font-medium text-foreground">Timeline de actividad</h2>
                         </div>
                         {activities && activities.length > 0 ? (
                             <div className="space-y-3">
                                 {activities.map((activity) => (
-                                    <div key={activity.id} className="border-l border-[var(--color-accent)]/30 pl-4">
-                                        <p className="text-body-sm font-medium text-white">{activity.title}</p>
-                                        {activity.body && <p className="mt-1 whitespace-pre-wrap text-body text-white/60">{activity.body}</p>}
-                                        <p className="mt-1 text-body-sm text-white/40">
+                                    <div key={activity.id} className="border-l border-primary/35 pl-4">
+                                        <p className="text-sm font-medium text-foreground">{activity.title}</p>
+                                        {activity.body && <p className="mt-1 whitespace-pre-wrap text-sm text-ink-body">{activity.body}</p>}
+                                        <p className="mt-1 text-xs text-ink-tertiary">
                                             {new Date(activity.created_at).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" })}
                                         </p>
                                     </div>
                                 ))}
                             </div>
                         ) : (
-                            <p className="text-body-sm italic text-white/50">Sin actividad registrada.</p>
+                            <p className="text-sm italic text-muted-foreground">Sin actividad registrada.</p>
                         )}
                     </div>
                 </div>
@@ -327,34 +327,34 @@ export default async function LeadDetailPage({
                 <div className="space-y-6">
                     {/* Quick Actions */}
                     <div className={`${adminCardClass} space-y-3 p-5`}>
-                        <h3 className="text-caption text-white/50">Acciones Rápidas</h3>
+                        <h2 className="text-sm font-medium text-foreground">Acciones rápidas</h2>
                         {hasEmail && (
                             <a href={`mailto:${lead.email}`}
-                                className="flex w-full items-center justify-center gap-2 border border-[#2B3139] px-4 py-2.5 text-body-sm font-medium transition-colors hover:border-[var(--color-accent)]/25"
+                                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-border-hover hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                             >
-                                <Mail className="w-4 h-4" /> Enviar Correo
+                                <Mail className="h-4 w-4" /> Enviar correo
                             </a>
                         )}
                         {whatsappHref && (
                             <a href={whatsappHref}
                                 target="_blank" rel="noopener noreferrer"
-                                className="flex w-full items-center justify-center gap-2 bg-[var(--color-accent)] px-4 py-2.5 text-sm font-bold text-black transition-colors hover:bg-[var(--color-gold-dark)]"
+                                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                             >
-                                <Phone className="w-4 h-4" /> Abrir WhatsApp
+                                <Phone className="h-4 w-4" /> Abrir WhatsApp
                             </a>
                         )}
                     </div>
 
                     {/* Status Change Widget */}
                     <div className={`${adminCardClass} space-y-3 p-5`}>
-                        <h3 className="text-caption text-white/50">Cambiar Estado</h3>
+                        <h2 className="text-sm font-medium text-foreground">Cambiar estado</h2>
                         <LeadActions leadId={lead.id} currentStatus={lead.status} showInline />
                     </div>
 
                     <div className={`${adminCardClass} space-y-3 p-5`}>
                         <div className="flex items-center gap-2">
-                            <ListChecks className="h-4 w-4 text-[var(--color-accent)]" />
-                        <h3 className="text-caption text-white/50">Seguimiento</h3>
+                            <ListChecks className="h-4 w-4 text-primary" />
+                            <h2 className="text-sm font-medium text-foreground">Seguimiento</h2>
                         </div>
                         <LeadTasks leadId={lead.id} initialTasks={tasks || []} />
                     </div>

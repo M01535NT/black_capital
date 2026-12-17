@@ -27,9 +27,9 @@ export const PAGE_SIZE = 12;
 export interface Filters {
   q: string;
   zona: string;
-  tipo: string | null; // operación (Venta/Renta) — URL: tipo
-  uso: string | null; // Residencial/Comercial/Industrial — URL: uso
-  propiedad: string | null; // tipo de inmueble (Casa/Local/…) — URL: propiedad
+  tipo: string | null; // operación (Venta/Renta), URL: tipo
+  uso: string | null; // Residencial/Comercial/Industrial, URL: uso
+  propiedad: string | null; // tipo de inmueble (Casa/Local/...), URL: propiedad
   estatus: string | null; // URL: estatus
   moneda: string | null; // URL: moneda
   precioMin: string; // URL: precio_min
@@ -88,7 +88,7 @@ export function serializeFilters(f: Filters): string {
   return sp.toString();
 }
 
-/** Nº de filtros activos dentro del panel (excluye búsqueda y orden del toolbar). */
+/** N.º de filtros activos dentro del panel (excluye búsqueda y orden del toolbar). */
 export function panelActiveCount(f: Filters): number {
   return [f.zona, f.tipo, f.uso, f.propiedad, f.estatus, f.moneda, f.precioMin, f.precioMax, f.m2Min].filter(
     Boolean,
@@ -140,9 +140,9 @@ export function clearedValue(key: keyof Filters): string | null {
   return null;
 }
 
-/* ── Estilos de pill compartidos (Polar Orbit) ── */
+/* Estilos de pill compartidos Polar Orbit (44px táctil, sentence-case, sin ALL-CAPS) */
 export const pillBase =
-  "inline-flex min-h-10 items-center justify-center rounded-full px-4 property-tag-type transition-colors duration-200 ease-out";
-export const pillActive = "bg-white text-[#090909] font-medium";
+  "inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97]";
+export const pillActive = "border border-foreground bg-foreground text-on-primary";
 export const pillInactive =
-  "border border-[#212121] bg-[#141414] text-[#9E9E9E] hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white active:scale-[0.98]";
+  "border border-border bg-card text-muted-foreground hover:border-border-strong hover:bg-surface hover:text-foreground";

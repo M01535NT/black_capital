@@ -1,3 +1,4 @@
+import { Logo } from "@/components/layout/Logo";
 import { AdminSidebar } from "@/components/admin/Sidebar";
 import { AdminTopbarActions } from "@/components/admin/topbar-actions";
 import { AdminBackButton } from "@/components/admin/admin-back-button";
@@ -46,49 +47,37 @@ export default async function AdminLayout({
         }));
 
     return (
-        <div className="admin-gold-scope min-h-screen w-full max-w-full overflow-x-hidden bg-background text-white">
-            <svg aria-hidden="true" focusable="false" className="absolute h-0 w-0 overflow-hidden">
-                <defs>
-                    <linearGradient id="admin-gold-icon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#F0B90B" />
-                        <stop offset="32%" stopColor="#F0B90B" />
-                        <stop offset="58%" stopColor="#FCD535" />
-                        <stop offset="100%" stopColor="#F0B90B" />
-                    </linearGradient>
-                </defs>
-            </svg>
+        <div className="min-h-dvh w-full max-w-full overflow-x-clip bg-background text-foreground">
             <AdminSidebar userRole={profile.role} />
-            <div className="flex min-w-0 max-w-full flex-col overflow-x-hidden transition-[padding] duration-200 md:pl-[var(--admin-sidebar-width,256px)]">
-                <header className="flex h-16 min-w-0 items-center gap-2 overflow-x-clip border-b border-[#2B3139] bg-background/95 px-3 backdrop-blur-xl sm:gap-4 sm:px-4 lg:px-6">
+            <div className="flex min-w-0 max-w-full flex-col overflow-x-clip transition-[padding] duration-200 md:pl-[var(--admin-sidebar-width,256px)]">
+                <header className="flex h-16 min-w-0 items-center gap-2 overflow-x-clip border-b border-border bg-background/95 px-3 backdrop-blur-xl sm:gap-4 sm:px-4 lg:px-6">
                     <Drawer direction="left">
                         <DrawerTrigger asChild>
                             <Button
                                 variant="outline"
                                 size="icon"
-                                className="shrink-0 rounded-full border-[#2B3139] bg-[#1E2329] text-white md:hidden"
+                                className="h-11 w-11 shrink-0 rounded-full border-border-strong bg-surface text-foreground md:hidden"
                             >
                                 <Menu className="h-5 w-5" />
                                 <span className="sr-only">Abrir menú de navegación</span>
                             </Button>
                         </DrawerTrigger>
-                        <DrawerContent className="h-full w-[min(18rem,85vw)] rounded-none border-r border-[#2B3139] bg-[#0B0E11] sm:max-w-xs">
-                            <div className="flex h-16 items-center border-b border-[#2B3139] px-5">
-                                <Link href="/" className="text-display-3 font-semibold text-white">
-                                    Black <span className="gold-ink block text-sm tracking-[0.04em]">Capital</span>
-                                </Link>
+                        <DrawerContent className="h-full w-[min(18rem,85vw)] rounded-none border-r border-border bg-surface-subtle sm:max-w-xs">
+                            <div className="flex h-16 items-center border-b border-border px-5">
+                                <Logo href="/" size="sm" />
                             </div>
-                            <div className="p-4 flex flex-col gap-2">
+                            <div className="flex flex-col gap-1.5 p-4">
                                 {mobileNavItems.map((item) => (
                                     <DrawerClose key={item.href} asChild>
                                         <Link
                                             href={item.href}
-                                            className="border border-[#2B3139] px-3 py-3 text-caption text-white/70 hover:text-[var(--color-accent)]"
+                                            className="rounded-xl border border-border bg-card px-3.5 py-3 text-sm font-medium text-ink-body transition-colors hover:border-border-hover hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                                         >
                                             {item.title}
                                         </Link>
                                     </DrawerClose>
                                 ))}
-                                <div className="mt-4 border-t border-[#2B3139] pt-4">
+                                <div className="mt-4 border-t border-border pt-4">
                                     <AdminLogoutButton compact />
                                 </div>
                             </div>
@@ -101,7 +90,7 @@ export default async function AdminLayout({
                     <AdminTopbarActions />
                 </header>
 
-                <main className="flex min-w-0 max-w-full flex-1 flex-col gap-6 overflow-x-hidden p-3 sm:p-6 lg:p-8">
+                <main className="flex min-w-0 max-w-full flex-1 flex-col gap-6 overflow-x-clip p-3 sm:p-6 lg:p-8">
                     {children}
                 </main>
             </div>

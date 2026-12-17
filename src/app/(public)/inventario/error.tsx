@@ -4,35 +4,28 @@ import { Button } from "@/components/ui/button";
 import { AlertTriangle, RefreshCw } from "lucide-react";
 
 export default function ErrorPage({
-    reset,
+  reset,
 }: {
-    error: Error & { digest?: string };
-    reset: () => void;
+  error: Error & { digest?: string };
+  reset: () => void;
 }) {
-    return (
-        <div className="min-h-[60vh] flex items-center justify-center p-4">
-            <div className="flex flex-col items-center gap-6 text-center max-w-md">
-                <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center">
-                    <AlertTriangle className="h-8 w-8 text-red-500" />
-                </div>
-                <div className="space-y-2">
-                    <h2 className="text-xl font-semibold text-foreground">
-                        Algo salio mal
-                    </h2>
-                    <p className="text-foreground/50 text-sm">
-                        Ocurrio un error inesperado al cargar esta pagina.
-                        Intenta nuevamente.
-                    </p>
-                </div>
-                <Button
-                    onClick={reset}
-                    variant="outline"
-                    className="border-[var(--color-accent)]/30 text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 gap-2"
-                >
-                    <RefreshCw className="h-4 w-4" />
-                    Reintentar
-                </Button>
-            </div>
+  return (
+    <div className="flex min-h-[65dvh] items-center justify-center px-6 pb-20 pt-28">
+      <div className="flex max-w-md flex-col items-center gap-6 text-center">
+        <div className="flex size-14 items-center justify-center rounded-full border border-error/30 bg-error/10 text-error">
+          <AlertTriangle className="size-6" aria-hidden="true" />
         </div>
-    );
+        <div className="space-y-2">
+          <h2 className="text-display-3 text-foreground">Algo salió mal</h2>
+          <p className="text-body-sm text-muted-foreground">
+            Ocurrió un error inesperado al cargar esta página. Intenta nuevamente.
+          </p>
+        </div>
+        <Button onClick={reset} variant="outline" className="min-h-11 px-6">
+          <RefreshCw className="size-4" aria-hidden="true" />
+          Reintentar
+        </Button>
+      </div>
+    </div>
+  );
 }

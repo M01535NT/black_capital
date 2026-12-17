@@ -47,33 +47,31 @@ export function AccountEmailForm({ currentEmail }: { currentEmail: string }) {
     <form onSubmit={handleSubmit} className="mt-6 space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block space-y-2">
-          <span className="text-body-sm font-medium text-white/70">Nuevo correo</span>
+          <span className="text-sm font-medium text-ink-body">Nuevo correo</span>
           <Input
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="email"
-            className="border-[#2B3139] bg-background/70 text-white"
           />
         </label>
         <label className="block space-y-2">
-          <span className="text-body-sm font-medium text-white/70">Contraseña actual</span>
+          <span className="text-sm font-medium text-ink-body">Contraseña actual</span>
           <Input
             type="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             autoComplete="current-password"
             placeholder="Confirma tu contraseña"
-            className="border-[#2B3139] bg-background/70 text-white"
           />
         </label>
       </div>
 
-      {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-body-sm text-red-400">{error}</p>}
+      {error && <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
       {message && <p className={adminNoticeClass}>{message}</p>}
 
-      <div className="flex justify-end border-t border-[#2B3139] pt-5">
-        <Button disabled={saving || !email || !password || email === currentEmail} className="brushed-gold rounded-lg px-6 font-bold">
+      <div className="flex justify-end border-t border-border pt-5">
+        <Button disabled={saving || !email || !password || email === currentEmail} className="px-6">
           {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Mail className="mr-2 h-4 w-4" />}
           Actualizar correo
         </Button>

@@ -51,26 +51,17 @@ type SimilarProperty = {
   m2_construction: number | null;
 };
 
-const SECTION_HEADING = "property-tag-type text-white/48";
-
-function ChapterLabel({
-  number,
+function SectionHeading({
   title,
   className = "mb-6",
 }: {
-  number: string;
   title: string;
   className?: string;
 }) {
   return (
-    <div className={`${className} flex items-baseline gap-3`}>
-      <span className="font-display text-body-sm font-bold tabular-nums text-[var(--color-accent)]">
-        {number}
-      </span>
-      <h2 className="font-display text-xl font-bold leading-tight tracking-tight text-[#F5F5F5] sm:text-2xl">
-        {title}
-      </h2>
-    </div>
+    <h2 className={`${className} text-xl font-medium leading-tight tracking-[-0.02em] text-foreground sm:text-2xl`}>
+      {title}
+    </h2>
   );
 }
 
@@ -248,9 +239,6 @@ export default async function PropertyDetailPage({
     ...(extraAgents.length > 0 ? [{ id: "asesores", label: "Asesores" }] : []),
     { id: "preguntas", label: "Preguntas frecuentes" },
   ];
-  const num = (id: string) =>
-    String(contentSections.findIndex((c) => c.id === id) + 1).padStart(2, "0");
-
   return (
     <>
       <PropertyJsonLd
@@ -270,17 +258,17 @@ export default async function PropertyDetailPage({
       />
 
       {/* overflow-x-clip (no hidden): hidden crea un scroll container y rompe el sticky */}
-      <div className="min-h-screen w-full overflow-x-clip bg-background">
+      <div className="min-h-dvh w-full overflow-x-clip bg-background">
         {/* Encabezado compacto */}
-        <header className="border-b border-[#212121] pt-20 lg:pt-24">
+        <header className="border-b border-border pt-20 lg:pt-24">
           <div className="mx-auto max-w-[90rem] px-6 pb-6 sm:px-10 lg:px-16">
             <div className="mb-5 flex items-center justify-between gap-4">
               <Link
                 href={`/inventario?tipo=${encodeURIComponent(property.business_type)}`}
-                className="group inline-flex min-h-10 items-center gap-2 property-tag-type text-white/60 transition-colors duration-200 ease-out hover:text-[var(--color-accent)]"
+                className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors duration-150 ease-out hover:text-primary"
               >
                 <ArrowLeft
-                  className="size-3.5 transition-transform duration-200 ease-out group-hover:-translate-x-0.5"
+                  className="size-4 transition-transform duration-150 ease-out group-hover:-translate-x-0.5"
                   aria-hidden="true"
                 />
                 Volver a {property.business_type}
@@ -289,14 +277,13 @@ export default async function PropertyDetailPage({
                 <ShareButton
                   title={property.title}
                   href={`/inventario/${property.slug || property.id}`}
-                  className="rounded-lg!"
+                  variant="pill"
                 />
                 <FavoriteButton
                   propertyId={property.id}
                   title={property.title}
                   href={`/inventario/${property.slug || property.id}`}
                   variant="pill"
-                  className="rounded-lg!"
                 />
               </div>
             </div>
@@ -304,26 +291,28 @@ export default async function PropertyDetailPage({
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div className="min-w-0">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className="gold-gradient rounded-md px-2.5 py-1 property-tag-type text-black">
+                  <span className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-on-primary">
                     {property.business_type}
                   </span>
-                  <span className="rounded-md border border-[#212121] bg-[#141414] px-2.5 py-1 property-tag-type text-white/85">
+                  <span className="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-foreground">
                     {STATUS_LABELS[property.status] || property.status}
                   </span>
                   {property.address && (
-                    <span className="property-tag-type text-[#9E9E9E]">{property.address}</span>
+                    <span className="text-xs font-medium text-muted-foreground">
+                      {property.address}
+                    </span>
                   )}
                 </div>
-                <h1 className="font-display text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-tight tracking-tight text-[#F5F5F5]">
+                <h1 className="text-page-title text-foreground">
                   {property.title}
                 </h1>
               </div>
 
               <div className="shrink-0 lg:hidden">
-                <p className="mb-1 property-tag-type text-[#9E9E9E]">
+                <p className="mb-1 text-xs font-medium text-muted-foreground">
                   {property.business_type === "Renta" ? "Renta mensual" : "Precio"}
                 </p>
-                <p className="font-display text-2xl font-bold leading-none tabular-nums gold-ink sm:text-3xl">
+                <p className="text-2xl font-semibold leading-none tabular-nums text-primary sm:text-3xl">
                   {formatPrice(property.price, property.currency)}
                 </p>
               </div>
@@ -368,13 +357,13 @@ export default async function PropertyDetailPage({
           <div className="min-w-0 space-y-12 py-8 md:space-y-14 lg:col-start-1 lg:row-start-2 lg:py-10">
             <nav
               aria-label="Secciones de la propiedad"
-              className="flex flex-wrap gap-x-5 gap-y-3 border-y border-[#212121] py-4"
+              className="flex flex-wrap gap-2 border-y border-border py-3.5"
             >
               {contentSections.map((section) => (
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="property-tag-type text-white/60 transition-colors hover:text-[var(--color-accent)]"
+                  className="inline-flex min-h-9 items-center rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
                 >
                   {section.label}
                 </a>
@@ -382,12 +371,12 @@ export default async function PropertyDetailPage({
             </nav>
 
             <section id="propiedad" className="scroll-mt-24">
-              <ChapterLabel number={num("propiedad")} title="Descripción" />
+              <SectionHeading title="Descripción" />
               <BlurFade>
                 {property.description ? (
                   <PropertyDescription description={property.description} />
                 ) : (
-                  <p className="max-w-prose text-body leading-relaxed text-white/66">
+                  <p className="max-w-prose text-body text-ink-body">
                     {property.property_type || property.property_use} en{" "}
                     {property.address || "Tijuana"} disponible en{" "}
                     {property.business_type.toLowerCase()}. Pide la ficha completa para revisar
@@ -399,7 +388,7 @@ export default async function PropertyDetailPage({
 
             <section id="caracteristicas" className="scroll-mt-24">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-                <ChapterLabel number={num("caracteristicas")} title="Características" className="mb-0" />
+                <SectionHeading title="Características" className="mb-0" />
                 <FichaPdfButton data={technicalData} />
               </div>
               <BlurFade>
@@ -409,7 +398,7 @@ export default async function PropertyDetailPage({
 
             {property.address && (
               <section id="ubicacion" className="scroll-mt-24">
-                <ChapterLabel number={num("ubicacion")} title="Ubicación" />
+                <SectionHeading title="Ubicación" />
                 <BlurFade>
                   <PropertyLocation address={property.address} title={property.title} />
                 </BlurFade>
@@ -418,17 +407,17 @@ export default async function PropertyDetailPage({
 
             {isForSale && (
               <section id="financiamiento" className="scroll-mt-24">
-                <ChapterLabel number={num("financiamiento")} title="Financiamiento" />
+                <SectionHeading title="Financiamiento" />
                 <BlurFade>
                   <MortgageCalculator
                     price={property.price}
                     currency={property.currency}
                     businessType={property.business_type}
                   />
-                  <p className="mt-4 text-sm text-[#9E9E9E]">
+                  <p className="mt-4 text-sm text-muted-foreground">
                     ¿Buscas estimar rendimiento de renta o impuestos de adquisición?{" "}
-                    <Link href="/herramientas" className="font-medium text-[#F0B90B] hover:underline">
-                      Abrir más calculadoras →
+                    <Link href="/herramientas" className="font-medium text-primary hover:underline underline-offset-4">
+                      Abrir más calculadoras
                     </Link>
                   </p>
                 </BlurFade>
@@ -437,10 +426,10 @@ export default async function PropertyDetailPage({
 
             {documents.length > 0 && (
               <section id="documentos" className="scroll-mt-24">
-                <ChapterLabel number={num("documentos")} title="Documentos" />
+                <SectionHeading title="Documentos" />
                 <BlurFade>
-                  <div className="rounded-xl border border-[#212121] bg-[#141414] p-5">
-                    <div className="space-y-2">
+                  <div className="rounded-2xl border border-border bg-card p-5">
+                    <div className="space-y-2.5">
                       {documents.map((doc) => (
                         <DocumentCard
                           key={doc.id}
@@ -457,11 +446,11 @@ export default async function PropertyDetailPage({
 
             {extraAgents.length > 0 && (
               <section id="asesores" className="scroll-mt-24">
-                <ChapterLabel number={num("asesores")} title="Asesores" />
+                <SectionHeading title="Asesores" />
                 <BlurFade>
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {extraAgents.map((agent) => (
-                      <div key={agent.id} className="rounded-xl border border-[#212121] bg-[#141414] p-5">
+                      <div key={agent.id} className="rounded-2xl border border-border bg-card p-5">
                         <AgentCard agent={agent} />
                       </div>
                     ))}
@@ -471,7 +460,7 @@ export default async function PropertyDetailPage({
             )}
 
             <section id="preguntas" className="scroll-mt-24">
-              <ChapterLabel number={num("preguntas")} title="Preguntas frecuentes" />
+              <SectionHeading title="Preguntas frecuentes" />
               <BlurFade>
                 <PropertyFAQ
                   businessType={property.business_type}
@@ -486,15 +475,12 @@ export default async function PropertyDetailPage({
         {similar.length > 0 && (
           <div className="mx-auto max-w-[90rem] px-4 pb-12 sm:px-10 lg:px-16">
             <BlurFade>
-              <section className="space-y-6 border-t border-[#212121] pt-10">
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="h-px w-10 bg-[var(--color-accent)]/60" aria-hidden="true" />
-                    <h2 className={SECTION_HEADING}>Propiedades similares</h2>
-                  </div>
+              <section className="space-y-6 border-t border-border pt-10">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <h2 className="text-display-3 text-foreground">Propiedades similares</h2>
                   <Link
                     href={`/inventario?uso=${encodeURIComponent(property.property_use)}`}
-                    className="property-tag-type text-[var(--color-accent)]"
+                    className="inline-flex min-h-10 items-center text-sm font-medium text-primary hover:underline underline-offset-4"
                   >
                     Ver inventario
                   </Link>

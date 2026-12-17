@@ -64,44 +64,48 @@ export function UsersClient({ initialUsers }: {
     <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
       <form onSubmit={invite} className={`${adminCardClass} min-w-0 space-y-4 p-5`}>
         <div>
-          <p className="text-caption text-[var(--color-accent)]">Invitar administrador</p>
-          <p className="mt-2 text-body-sm text-white/50">Para agentes usa la sección Agentes. Aquí solo se gestiona acceso administrativo.</p>
+          <h2 className="text-base font-medium text-foreground">Invitar administrador</h2>
+          <p className="mt-1.5 text-sm text-muted-foreground">Para agentes usa la sección Equipo. Aquí solo se gestiona acceso administrativo.</p>
         </div>
-        <Input value={form.full_name} onChange={(e) => setForm((prev) => ({ ...prev, full_name: e.target.value }))} placeholder="Nombre completo" className="border-[#2B3139] bg-background/70 text-white" />
-        <Input type="email" value={form.email} onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))} placeholder="correo@empresa.com" className="border-[#2B3139] bg-background/70 text-white" />
-        {error && <p className="bg-red-500/10 px-3 py-2 text-body-sm text-red-400">{error}</p>}
-        <Button disabled={saving || !form.email || !form.full_name} className="brushed-gold w-full rounded-lg font-bold">
+        <Input value={form.full_name} onChange={(e) => setForm((prev) => ({ ...prev, full_name: e.target.value }))} placeholder="Nombre completo" />
+        <Input type="email" value={form.email} onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))} placeholder="correo@empresa.com" />
+        {error && <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
+        <Button disabled={saving || !form.email || !form.full_name} className="w-full">
           {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <><MailPlus className="mr-2 h-4 w-4" /> Invitar administrador</>}
         </Button>
       </form>
 
       <div className={`${adminCardClass} overflow-hidden`}>
-        <div className="hidden grid-cols-[1fr_120px_120px] border-b border-[#2B3139] px-4 py-3 text-caption text-white/42 sm:grid">
+        <div className="hidden grid-cols-[1fr_120px_120px] border-b border-border px-4 py-3 text-xs font-medium text-muted-foreground sm:grid">
           <span>Usuario</span>
           <span>Rol</span>
           <span>Acceso</span>
         </div>
         {users.map((user) => (
-          <div key={user.id} className="grid gap-3 border-b border-[#2B3139] px-4 py-4 sm:grid-cols-[1fr_120px_120px] sm:items-center">
+          <div key={user.id} className="grid gap-3 border-b border-border px-4 py-4 last:border-b-0 sm:grid-cols-[1fr_120px_120px] sm:items-center">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center border border-[#2B3139] bg-[#1E2329] text-white/60">
-                <Shield className="h-4 w-4 text-[var(--color-accent)]" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-muted-foreground">
+                <Shield className="h-4 w-4 text-primary" />
               </div>
               <div className="min-w-0">
-                <p className="truncate text-body-sm font-medium text-white">{user.full_name}</p>
-                <p className="truncate text-body-sm text-white/45">{user.email}</p>
+                <p className="truncate text-sm font-medium text-foreground">{user.full_name}</p>
+                <p className="truncate text-sm text-muted-foreground">{user.email}</p>
+              </div>
             </div>
-          </div>
-            <span className="text-body-sm capitalize text-white/65 sm:block">
-              <span className="mr-2 text-caption text-white/35 sm:hidden">Rol</span>
+            <span className="text-sm capitalize text-ink-body sm:block">
+              <span className="mr-2 text-xs text-muted-foreground sm:hidden">Rol</span>
               {user.role}
             </span>
-            <button onClick={() => toggleActive(user)} className={`w-fit px-2 py-1 text-caption ${user.is_active ? adminBadgeAccentClass : adminBadgeMutedClass}`}>
+            <button
+              type="button"
+              onClick={() => toggleActive(user)}
+              className={`w-fit border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${user.is_active ? adminBadgeAccentClass : adminBadgeMutedClass}`}
+            >
               {user.is_active ? "Activo" : "Inactivo"}
             </button>
           </div>
         ))}
-        {users.length === 0 && <p className="px-4 py-12 text-center text-body-sm text-white/45">No hay usuarios registrados.</p>}
+        {users.length === 0 && <p className="px-4 py-12 text-center text-sm text-muted-foreground">No hay usuarios registrados.</p>}
       </div>
     </div>
   );

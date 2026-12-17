@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, useEffect, useCallback } from "react";
+import { Suspense, useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
@@ -41,7 +41,7 @@ function DesktopNavLinks({ pathname, activeUso }: { pathname: string; activeUso:
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
-            className="inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-normal text-[#9E9E9E] transition-[background-color,color] duration-150 hover:bg-[#181818] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0B90B] aria-[current=page]:bg-[#181818] aria-[current=page]:text-white"
+            className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-muted-foreground transition-[background-color,color] duration-150 hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[current=page]:bg-surface aria-[current=page]:text-foreground"
           >
             {link.name}
           </Link>
@@ -57,31 +57,23 @@ function DesktopNavWithParams({ pathname }: { pathname: string }) {
   return <DesktopNavLinks pathname={pathname} activeUso={activeUso} />;
 }
 
-/** Header estilo Polar Orbit × Black Capital: enlaces centrados con ghost-pill + CTA píldora blanca. */
+/** Header estilo Polar Orbit × Black Capital: enlaces centrados con píldoras y CTA de alto contraste. */
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement>(null);
   const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        setScrolled((prev) => {
-          const next = window.scrollY > 24;
-          return next === prev ? prev : next;
-        });
-        raf = 0;
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setScrolled(!entry.isIntersecting),
+      { threshold: 0 },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -91,12 +83,17 @@ export function Header() {
 
   return (
     <>
+      <div
+        ref={sentinelRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 h-6 w-px"
+      />
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200",
+          "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-200",
           scrolled
-            ? "border-[#212121] bg-[#090909]/85 backdrop-blur-xl"
-            : "border-[#212121]/70 bg-[#090909]/95",
+            ? "border-border bg-background/85 backdrop-blur-xl"
+            : "border-border/70 bg-background/95",
         )}
         role="banner"
       >
@@ -114,7 +111,7 @@ export function Header() {
             <Link
               href="/contacto"
               aria-current={pathname.startsWith("/contacto") ? "page" : undefined}
-              className="hidden min-h-9 items-center rounded-full bg-white px-4 text-sm font-medium text-[#090909] transition-[background-color,transform] duration-150 hover:bg-white/90 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B] sm:inline-flex"
+              className="hidden min-h-10 items-center whitespace-nowrap rounded-full bg-foreground px-4 text-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-ink-body active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:inline-flex"
             >
               Contacto
             </Link>
@@ -124,7 +121,7 @@ export function Header() {
               aria-label="Abrir navegación"
               aria-expanded={open}
               aria-controls="primary-navigation-dialog"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-[#F5F5F5] transition-colors hover:border-[#333333] hover:bg-[#181818] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B] lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-border-hover hover:bg-surface active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary lg:hidden"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>

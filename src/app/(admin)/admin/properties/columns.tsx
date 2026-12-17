@@ -55,9 +55,9 @@ function DeleteButton({ propertyId }: { propertyId: string }) {
         <DropdownMenuItem
             onClick={handleDelete}
             disabled={loading}
-            className="text-red-400 focus:text-red-400 focus:bg-red-500/10"
+            className="text-destructive focus:bg-destructive/10 focus:text-destructive"
         >
-            {loading ? <Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" /> : <Trash2 className="w-3.5 h-3.5 mr-2" />}
+            {loading ? <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" /> : <Trash2 className="mr-2 h-3.5 w-3.5" />}
             Eliminar
         </DropdownMenuItem>
     );
@@ -70,7 +70,7 @@ export const columns: ColumnDef<PropertyRow>[] = [
         cell: ({ row }) => (
             <Link
                 href={`/admin/properties/${row.original.id}/edit`}
-                className="text-body-sm font-medium text-white transition-colors hover:text-[var(--color-accent)]"
+                className="text-sm font-medium text-foreground transition-colors hover:text-primary"
             >
                 {row.getValue("title")}
             </Link>
@@ -105,7 +105,7 @@ export const columns: ColumnDef<PropertyRow>[] = [
                 currency,
             }).format(amount);
 
-            return <div className="text-right font-numerics font-bold text-[var(--color-accent)]">{formatted}</div>;
+            return <div className="text-right font-semibold tabular-nums text-primary">{formatted}</div>;
         },
     },
     {
@@ -136,8 +136,8 @@ export const columns: ColumnDef<PropertyRow>[] = [
         cell: ({ row }) => {
             const value = row.original.updated_at;
             return (
-                <span className="text-body-sm text-white/50">
-                    {value ? new Intl.DateTimeFormat("es-MX", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(value)) : "—"}
+                <span className="text-sm text-muted-foreground tabular-nums">
+                    {value ? new Intl.DateTimeFormat("es-MX", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(value)) : "-"}
                 </span>
             );
         },
@@ -150,24 +150,24 @@ export const columns: ColumnDef<PropertyRow>[] = [
             return (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
+                        <Button variant="ghost" className="h-8 w-8 rounded-full p-0">
                             <span className="sr-only">Abrir menú</span>
                             <MoreHorizontal className="h-4 w-4" />
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                        <DropdownMenuLabel className="text-caption">Acciones</DropdownMenuLabel>
+                        <DropdownMenuLabel className="text-xs text-muted-foreground">Acciones</DropdownMenuLabel>
                         <DropdownMenuItem asChild>
                             <Link href={`/admin/properties/${property.id}/edit`}>
-                                <Edit className="w-3.5 h-3.5 mr-2 text-[var(--color-accent)]" />
-                                Editar Propiedad
+                                <Edit className="mr-2 h-3.5 w-3.5 text-primary" />
+                                Editar propiedad
                             </Link>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
                             onClick={() => navigator.clipboard.writeText(property.id).catch(() => {})}
                         >
-                            <Copy className="w-3.5 h-3.5 mr-2" />
+                            <Copy className="mr-2 h-3.5 w-3.5" />
                             Copiar ID
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />

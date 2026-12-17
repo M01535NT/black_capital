@@ -20,11 +20,11 @@ export function AdminLogoutButton({ compact = false }: { compact?: boolean }) {
       onClick={logout}
       aria-label="Cerrar sesión"
       className={cn(
-        "flex items-center gap-3 border border-transparent px-3 py-3 font-display text-[11px] font-semibold uppercase tracking-[0.04em] text-white/45 transition-colors hover:border-[#2B3139] hover:bg-[#1E2329] hover:text-[var(--color-accent)]",
-        compact ? "h-11 w-11 justify-center border-[#2B3139] px-0 text-white/70" : "w-full"
+        "flex min-h-11 items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+        compact ? "h-11 w-11 justify-center border-border bg-card px-0 text-ink-body" : "w-full"
       )}
     >
-      <LogOut className="h-4 w-4 text-white/38" />
+      <LogOut className="h-4 w-4 shrink-0 text-ink-tertiary" />
       {!compact && <span>Cerrar sesión</span>}
     </button>
   );

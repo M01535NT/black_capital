@@ -88,15 +88,15 @@ export function SettingsForm() {
 
     if (loading) {
         return (
-            <div className="flex items-center justify-center h-64">
-                <Loader2 className="w-6 h-6 animate-spin text-[var(--color-accent)]" />
+            <div className="flex h-64 items-center justify-center">
+                <Loader2 className="h-6 w-6 animate-spin text-primary" />
             </div>
         );
     }
 
     return (
         <div className="mx-auto max-w-4xl space-y-6">
-            {saveError && <p role="alert" data-testid="settings-save-error" className="text-sm text-red-400">{saveError}</p>}
+            {saveError && <p role="alert" data-testid="settings-save-error" className="rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-sm text-destructive">{saveError}</p>}
             <AdminPageHeader
                 eyebrow="Sistema"
                 title="Configuración"
@@ -104,14 +104,14 @@ export function SettingsForm() {
             />
 
             {/* Hero */}
-            <Card className="rounded-none border-[#2B3139] bg-[#1E2329]">
+            <Card>
                 <CardHeader className="flex flex-row items-center gap-3">
-                    <ImageIcon className="w-5 h-5 text-[var(--color-accent)]" />
+                    <ImageIcon className="h-5 w-5 text-primary" />
                     <CardTitle>Hero Homepage</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div>
-                        <label className="text-body-sm font-medium mb-1 block">URL de Video (Hero)</label>
+                        <label className="mb-1.5 block text-sm font-medium text-ink-body">URL de video (Hero)</label>
                         <Input
                             placeholder="https://.../portada.webm"
                             value={settings.heroVideoUrl}
@@ -119,7 +119,7 @@ export function SettingsForm() {
                         />
                     </div>
                     <div>
-                        <label className="text-body-sm font-medium mb-1 block">URL de Imagen (Hero fallback)</label>
+                        <label className="mb-1.5 block text-sm font-medium text-ink-body">URL de imagen (Hero fallback)</label>
                         <Input
                             placeholder="https://..."
                             value={settings.heroImageUrl}
@@ -130,10 +130,10 @@ export function SettingsForm() {
             </Card>
 
             {/* Brand Pages */}
-            <Card className="rounded-none border-[#2B3139] bg-[#1E2329]">
+            <Card>
                 <CardHeader className="flex flex-row items-center gap-3">
-                    <Type className="w-5 h-5 text-[var(--color-accent)]" />
-                    <CardTitle>Títulos de Marcas</CardTitle>
+                    <Type className="h-5 w-5 text-primary" />
+                    <CardTitle>Títulos de marcas</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {([
@@ -141,18 +141,18 @@ export function SettingsForm() {
                         { keyTitle: "businessHeroTitle", keySubtitle: "businessHeroSubtitle", label: "Black Business" },
                         { keyTitle: "industrialHeroTitle", keySubtitle: "industrialHeroSubtitle", label: "Black Industrial" },
                     ] satisfies Array<{ keyTitle: keyof AppSettings; keySubtitle: keyof AppSettings; label: string }>).map((brand) => (
-                        <div key={brand.label} className="space-y-3 border border-[#2B3139] bg-background/70 p-4">
-                            <p className="text-caption text-[var(--color-accent)]">{brand.label}</p>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div key={brand.label} className="space-y-3 rounded-xl border border-border bg-surface-subtle p-4">
+                            <p className="text-xs font-medium text-primary">{brand.label}</p>
+                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 <div>
-                                    <label className="text-body-sm font-medium mb-1 block">Título</label>
+                                    <label className="mb-1.5 block text-sm font-medium text-ink-body">Título</label>
                                     <Input
                                         value={String(settings[brand.keyTitle] ?? "")}
                                         onChange={e => update(brand.keyTitle, e.target.value)}
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-body-sm font-medium mb-1 block">Subtítulo</label>
+                                    <label className="mb-1.5 block text-sm font-medium text-ink-body">Subtítulo</label>
                                     <Input
                                         value={String(settings[brand.keySubtitle] ?? "")}
                                         onChange={e => update(brand.keySubtitle, e.target.value)}
@@ -165,16 +165,16 @@ export function SettingsForm() {
             </Card>
 
             {/* Contact */}
-            <Card className="rounded-none border-[#2B3139] bg-[#1E2329]">
+            <Card>
                 <CardHeader className="flex flex-row items-center gap-3">
-                    <Phone className="w-5 h-5 text-[var(--color-accent)]" />
-                    <CardTitle>Información de Contacto</CardTitle>
+                    <Phone className="h-5 w-5 text-primary" />
+                    <CardTitle>Información de contacto</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                         <div>
-                            <label className="text-body-sm font-medium mb-1 block flex items-center gap-2">
-                                <Phone className="w-3 h-3 text-[var(--color-accent)]" /> Teléfono
+                            <label className="mb-1.5 flex items-center gap-2 text-sm font-medium text-ink-body">
+                                <Phone className="h-3.5 w-3.5 text-primary" /> Teléfono
                             </label>
                             <Input
                                 value={settings.contactPhone}
@@ -182,8 +182,8 @@ export function SettingsForm() {
                             />
                         </div>
                         <div>
-                            <label className="text-body-sm font-medium mb-1 block flex items-center gap-2">
-                                <Mail className="w-3 h-3 text-[var(--color-accent)]" /> Correo
+                            <label className="mb-1.5 flex items-center gap-2 text-sm font-medium text-ink-body">
+                                <Mail className="h-3.5 w-3.5 text-primary" /> Correo
                             </label>
                             <Input
                                 value={settings.contactEmail}
@@ -192,8 +192,8 @@ export function SettingsForm() {
                         </div>
                     </div>
                     <div>
-                        <label className="text-body-sm font-medium mb-1 block flex items-center gap-2">
-                            <MapPin className="w-3 h-3 text-[var(--color-accent)]" /> Dirección
+                        <label className="mb-1.5 flex items-center gap-2 text-sm font-medium text-ink-body">
+                            <MapPin className="h-3.5 w-3.5 text-primary" /> Dirección
                         </label>
                         <Textarea
                             value={settings.contactAddress}
@@ -205,14 +205,14 @@ export function SettingsForm() {
             </Card>
 
             {/* WhatsApp */}
-            <Card className="rounded-none border-[#2B3139] bg-[#1E2329]">
+            <Card>
                 <CardHeader className="flex flex-row items-center gap-3">
-                    <MessageCircle className="w-5 h-5 text-[var(--color-accent)]" />
+                    <MessageCircle className="h-5 w-5 text-primary" />
                     <CardTitle>Plantilla WhatsApp</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div>
-                        <label className="text-body-sm font-medium mb-1 block">Mensaje predeterminado</label>
+                        <label className="mb-1.5 block text-sm font-medium text-ink-body">Mensaje predeterminado</label>
                         <Textarea
                             value={settings.whatsAppTemplate}
                             onChange={e => update("whatsAppTemplate", e.target.value)}
@@ -227,13 +227,13 @@ export function SettingsForm() {
                 <Button
                     onClick={handleSave}
                     disabled={saving}
-                    className="brushed-gold rounded-lg font-bold"
+                    className="px-6"
                 >
-                    {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
-                    Guardar Configuración
+                    {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                    Guardar configuración
                 </Button>
                 {saved && (
-                    <span className="text-caption text-[var(--color-accent)]">Configuración guardada correctamente.</span>
+                    <span className="text-xs font-medium text-primary">Configuración guardada correctamente.</span>
                 )}
             </div>
         </div>

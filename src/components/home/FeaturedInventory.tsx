@@ -88,20 +88,20 @@ export async function FeaturedInventory() {
   if (list.length === 0) list = FALLBACK;
 
   return (
-    <section id="seleccion" className="scroll-mt-24 overflow-hidden bg-[#090909] py-20 lg:py-32">
+    <section id="seleccion" className="scroll-mt-24 overflow-hidden bg-background py-20 lg:py-32">
       <div className="mx-auto max-w-[96rem] px-6 sm:px-10 lg:px-16">
         <BlurFade className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="text-display-2 text-balance mb-0 text-[#F5F5F5]">
+          <h2 className="text-display-2 text-foreground">
             Propiedades destacadas.{" "}
-            <span className="text-[#858585]">Selección activa.</span>
+            <span className="text-ink-muted">Selección activa.</span>
           </h2>
           <Link
             href="/inventario"
-            className="group inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#2A2A2A] bg-[#141414] px-5 text-sm font-medium text-[#F5F5F5] transition-[border-color,background-color,color] duration-200 hover:border-[#3A3A3A] hover:bg-[#181818] hover:text-white"
+            className="group inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-border-strong bg-card px-5 text-sm font-medium text-foreground transition-[border-color,background-color,transform] duration-180 hover:border-border-hover hover:bg-surface active:scale-[0.97]"
           >
             <span>Ver todo el inventario</span>
             <ArrowRight
-              className="size-4 text-[#F0B90B] transition-transform duration-200 ease-out group-hover:translate-x-1"
+              className="size-4 text-primary transition-transform duration-180 ease-out group-hover:translate-x-1"
               aria-hidden="true"
             />
           </Link>

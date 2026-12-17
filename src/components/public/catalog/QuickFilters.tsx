@@ -14,7 +14,7 @@ export function QuickFilters({
   return (
     <div
       aria-label="Filtros rápidos"
-      className="mb-6 flex flex-col gap-3 border-b border-[#212121] pb-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+      className="mb-6 flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
     >
       <div role="group" aria-label="Segmento" className="flex flex-wrap items-center gap-2">
         <button

@@ -32,22 +32,45 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 border border-[#2B3139] bg-[#1E2329] p-6">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10">
-          <Mail className="h-5 w-5 text-[var(--color-accent)]" />
+    <div className="flex min-h-dvh items-center justify-center bg-background p-4">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-sm space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-7"
+      >
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-surface text-primary">
+          <Mail className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="text-center">
-          <h1 className="font-display text-xl font-bold uppercase tracking-[0.04em] text-white">Restaurar acceso</h1>
-          <p className="mt-2 text-sm text-white/50">Enviaremos un enlace de recuperación al correo del usuario.</p>
+          <h1 className="text-xl font-medium tracking-[-0.02em] text-foreground">Restaurar acceso</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Enviaremos un enlace de recuperación al correo del usuario.
+          </p>
         </div>
-        <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="correo@empresa.com" className="border-[#2B3139] bg-background/70 text-white" />
+        <label className="block space-y-2 text-sm font-medium text-muted-foreground">
+          <span>Correo electrónico</span>
+          <Input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="correo@empresa.com"
+            className="bg-background"
+          />
+        </label>
         {message && <p className={adminNoticeClass}>{message}</p>}
-        {error && <p className="bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>}
-        <Button disabled={loading || !email} className="brushed-gold w-full rounded-lg font-bold">
+        {error && (
+          <p role="alert" className="rounded-xl border border-error/30 bg-error/10 px-3.5 py-2.5 text-sm text-foreground">
+            {error}
+          </p>
+        )}
+        <Button disabled={loading || !email} className="min-h-11 w-full">
           {loading ? "Enviando..." : "Enviar enlace"}
         </Button>
-        <Link href="/admin/login" className="block text-center text-xs text-white/45 hover:text-[var(--color-accent)]">Volver al login</Link>
+        <Link
+          href="/admin/login"
+          className="flex min-h-10 items-center justify-center text-xs text-muted-foreground transition-colors hover:text-primary"
+        >
+          Volver al login
+        </Link>
       </form>
     </div>
   );

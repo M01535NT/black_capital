@@ -17,14 +17,14 @@ export default function Loading() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {[1, 2, 3].map((i) => (
-                        <div key={i} className="rounded-2xl overflow-hidden border border-foreground/5">
+                        <div key={i} className="rounded-2xl overflow-hidden border border-border bg-card">
                             <div className="skeleton-shimmer aspect-[4/3]" />
-                            <div className="p-5 space-y-3 bg-background">
-                                <div className="skeleton-shimmer skeleton-text w-3/4 h-5" />
-                                <div className="skeleton-shimmer skeleton-text-sm w-1/2 h-3 mt-2" />
-                                <div className="flex justify-between pt-3 border-t border-foreground/5">
-                                    <div className="skeleton-shimmer skeleton-text-sm w-20 h-3" />
-                                    <div className="skeleton-shimmer skeleton-text-sm w-24 h-3" />
+                            <div className="p-5 space-y-3 bg-card">
+                                <div className="skeleton-shimmer skeleton-text w-3/4 h-5 rounded-md" />
+                                <div className="skeleton-shimmer skeleton-text-sm w-1/2 h-3 mt-2 rounded-full" />
+                                <div className="flex justify-between pt-3 border-t border-border">
+                                    <div className="skeleton-shimmer skeleton-text-sm w-20 h-3 rounded-full" />
+                                    <div className="skeleton-shimmer skeleton-text-sm w-24 h-3 rounded-full" />
                                 </div>
                             </div>
                         </div>

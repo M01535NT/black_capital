@@ -24,8 +24,8 @@ interface FilterPanelProps {
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-t border-[#212121] py-5 first:border-t-0 first:pt-0">
-      <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#757575]">{label}</p>
+    <div className="border-t border-border py-5 first:border-t-0 first:pt-0">
+      <p className="mb-3 text-xs font-medium text-muted-foreground">{label}</p>
       {children}
     </div>
   );
@@ -54,7 +54,7 @@ function PillGroup({
         type="button"
         onClick={() => onChange(null)}
         aria-pressed={!value}
-        className={cn(pillBase, "w-full", !value ? pillActive : pillInactive)}
+        className={cn(pillBase, "w-full px-3 text-xs", !value ? pillActive : pillInactive)}
       >
         {allLabel}
       </button>
@@ -64,7 +64,7 @@ function PillGroup({
           type="button"
           onClick={() => onChange(value === opt.value ? null : opt.value)}
           aria-pressed={value === opt.value}
-          className={cn(pillBase, "w-full", value === opt.value ? pillActive : pillInactive)}
+          className={cn(pillBase, "w-full px-3 text-xs", value === opt.value ? pillActive : pillInactive)}
         >
           {opt.label}
         </button>
@@ -74,7 +74,7 @@ function PillGroup({
 }
 
 const numberInput =
-  "h-11 w-full rounded-xl border border-[#212121] bg-[#141414] px-4 text-body-sm text-[#F5F5F5] outline-none transition-colors duration-200 ease-out placeholder:text-[#757575] focus:border-[#F0B90B]";
+  "h-11 w-full rounded-xl border border-border bg-card px-4 text-sm text-foreground transition-[border-color,box-shadow] duration-150 ease-out placeholder:text-ink-tertiary focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none";
 
 export function FilterPanel({
   filters,
@@ -88,13 +88,13 @@ export function FilterPanel({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-[#212121] px-5 py-4">
-        <p className="font-mono text-xs uppercase tracking-[0.06em] text-[#9E9E9E]">Filtros</p>
+      <div className="flex items-center justify-between border-b border-border px-5 py-4">
+        <p className="text-sm font-medium text-foreground">Filtros</p>
         <button
           type="button"
           onClick={onClose}
           aria-label="Cerrar filtros"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-[#9E9E9E] transition-colors duration-200 ease-out hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface hover:text-foreground"
         >
           <X className="size-4" />
         </button>
@@ -163,7 +163,7 @@ export function FilterPanel({
 
         <Section label={filters.moneda ? `Precio en ${filters.moneda}` : "Precio"}>
           {!filters.moneda && (
-            <p className="mb-3 text-body-sm text-[#9E9E9E]">
+            <p className="mb-3 text-xs text-muted-foreground">
               Si escribes un monto sin elegir divisa, se aplicará MXN por defecto.
             </p>
           )}
@@ -215,12 +215,12 @@ export function FilterPanel({
         </Section>
       </div>
 
-      <div className="flex items-center gap-3 border-t border-[#212121] p-4">
+      <div className="flex items-center gap-3 border-t border-border p-4">
         {hasAnyFilter(filters) && (
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex min-h-11 shrink-0 items-center rounded-full px-4 property-tag-type text-[#9E9E9E] transition-colors duration-200 ease-out hover:bg-[#181818] hover:text-white"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm font-medium text-muted-foreground transition-colors duration-150 ease-out hover:bg-surface hover:text-foreground"
           >
             Limpiar
           </button>
@@ -228,7 +228,7 @@ export function FilterPanel({
         <button
           type="button"
           onClick={onClose}
-          className="brushed-gold premium-cta ml-auto inline-flex min-h-11 flex-1 items-center justify-center rounded-full active:scale-[0.98]"
+          className="ml-auto inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-primary-hover active:scale-[0.97]"
         >
           Ver {resultCount} {resultCount === 1 ? "propiedad" : "propiedades"}
         </button>

@@ -70,7 +70,7 @@ export default function UpdatePasswordPage() {
           setError(
             authError
               ? "El enlace expiró o ya fue utilizado. Solicita uno nuevo."
-              : "Abre el enlace más reciente desde tu correo o solicita uno nuevo."
+              : "Abre el enlace más reciente desde tu correo o solicita uno nuevo.",
           );
         }
       }
@@ -112,14 +112,19 @@ export default function UpdatePasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 border border-[#2B3139] bg-[#1E2329] p-6">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10">
-          <Lock className="h-5 w-5 text-[var(--color-accent)]" />
+    <div className="flex min-h-dvh items-center justify-center bg-background p-4">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-sm space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-7"
+      >
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-surface text-primary">
+          <Lock className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="text-center">
-          <h1 className="font-display text-xl font-bold uppercase tracking-[0.04em] text-white">Nueva contraseña</h1>
-          <p className="mt-2 text-sm text-white/50">Define una contraseña segura para tu cuenta.</p>
+          <h1 className="text-xl font-medium tracking-[-0.02em] text-foreground">Nueva contraseña</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Define una contraseña segura para tu cuenta.
+          </p>
         </div>
         <div className="relative">
           <Input
@@ -127,23 +132,33 @@ export default function UpdatePasswordPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Mínimo 8 caracteres"
-            className="border-[#2B3139] bg-background/70 pr-12 text-white"
+            aria-label="Nueva contraseña"
+            className="bg-background pr-12"
           />
           <button
             type="button"
             onClick={() => setShowPassword((current) => !current)}
             disabled={!password}
-            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-white/55 transition-colors hover:text-white disabled:opacity-35"
+            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground disabled:opacity-40"
             aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
-        {error && <p className="bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>}
-        <Button disabled={checkingSession || loading || !password || !sessionReady} className="brushed-gold w-full rounded-lg font-bold">
+        {error && (
+          <p role="alert" className="rounded-xl border border-error/30 bg-error/10 px-3.5 py-2.5 text-sm text-foreground">
+            {error}
+          </p>
+        )}
+        <Button disabled={checkingSession || loading || !password || !sessionReady} className="min-h-11 w-full">
           {checkingSession ? "Validando enlace..." : loading ? "Guardando..." : "Actualizar contraseña"}
         </Button>
-        <Link href="/admin/login" className="block text-center text-xs text-white/45 hover:text-[var(--color-accent)]">Volver al login</Link>
+        <Link
+          href="/admin/login"
+          className="flex min-h-10 items-center justify-center text-xs text-muted-foreground transition-colors hover:text-primary"
+        >
+          Volver al login
+        </Link>
       </form>
     </div>
   );

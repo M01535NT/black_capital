@@ -88,7 +88,7 @@ function compileShader(gl: WebGLRenderingContext, type: number, source: string) 
 
 /**
  * Escena 3D arquitectónica topográfica en WebGL nativo (shaders GLSL):
- * - Retícula wireframe #2B3139 con crestas doradas #F0B90B.
+ * - Retícula wireframe neutra Polar (#2A2A2A) con crestas doradas (#F0B90B).
  * - Reacción suavizada al puntero + progreso de scroll vía GSAP ScrollTrigger.
  * - Pausa automática fuera de pantalla o con pestaña oculta; DPR <= 1.5; cleanup completo.
  */

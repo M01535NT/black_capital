@@ -38,9 +38,9 @@ const goals: Record<string, string> = {
 };
 
 const fieldClass =
-  "h-11 w-full rounded-xl border border-[#212121] bg-[#090909] px-3.5 text-body-sm text-[#F5F5F5] outline-none transition-colors focus:border-[var(--color-accent)] sm:h-12 sm:text-body";
-const inputClass = "h-11 rounded-xl border-[#212121] bg-[#090909] sm:h-12";
-const labelClass = "block space-y-2 text-body-sm text-[#9E9E9E]";
+  "h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none sm:h-12 sm:text-base";
+const inputClass = "h-11 rounded-xl border-border bg-background sm:h-12";
+const labelClass = "block space-y-2 text-sm font-medium text-muted-foreground";
 
 export function ContactLeadForm({
   ownerGoal,
@@ -161,12 +161,12 @@ export function ContactLeadForm({
   if (status === "success")
     return (
       <div
-        className="rounded-2xl border border-[var(--color-accent)]/30 bg-[#090909] p-6 sm:p-8"
+        className="rounded-2xl border border-primary/30 bg-background p-6 sm:p-8"
         role="status"
       >
-        <CheckCircle2 className="mb-5 h-9 w-9 text-[var(--color-accent)]" aria-hidden="true" />
-        <h3 className="mb-3 text-display-3 text-[#F5F5F5]">Solicitud registrada</h3>
-        <p className="text-body leading-relaxed text-[#9E9E9E]">
+        <CheckCircle2 className="mb-5 h-9 w-9 text-primary" aria-hidden="true" />
+        <h3 className="mb-3 text-display-3 text-foreground">Solicitud registrada</h3>
+        <p className="text-body-sm leading-relaxed text-muted-foreground">
           {isOwner
             ? "Revisaremos el tipo de inmueble, la zona y tu objetivo. Te contactaremos por correo o al teléfono que compartiste para acordar una primera conversación y definir el siguiente paso."
             : "Te contactaremos por correo o al teléfono que compartiste para revisar tu consulta y acordar el siguiente paso."}
@@ -189,29 +189,29 @@ export function ContactLeadForm({
         aria-hidden="true"
       />
       {hasProperty && (
-        <div className="flex items-start justify-between gap-4 rounded-2xl border border-[var(--color-accent)]/30 bg-[#090909] p-4">
+        <div className="flex items-start justify-between gap-4 rounded-2xl border border-primary/30 bg-background p-4">
           <div className="min-w-0">
-            <p className="property-tag-type text-[var(--color-accent)]">Tu consulta sobre</p>
-            <p className="mt-2 break-words text-body text-[#F5F5F5]">{title}</p>
+            <p className="text-xs font-medium text-primary">Tu consulta sobre</p>
+            <p className="mt-1 break-words text-sm font-medium text-foreground">{title}</p>
           </div>
           <button
             type="button"
             onClick={() => setPropertyRemoved(true)}
             aria-label="Quitar inmueble"
-            className="shrink-0 rounded-full p-2 text-[#9E9E9E] hover:bg-[#181818] hover:text-white focus-visible:outline focus-visible:outline-[var(--color-accent)]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
           {propertyId && <input type="hidden" name="property_id" value={propertyId} />}
         </div>
       )}
       {contextLabels.length > 0 && (
-        <p className="break-words font-mono text-xs text-[#757575]">{contextLabels.join(" · ")}</p>
+        <p className="break-words text-xs font-medium text-ink-tertiary">{contextLabels.join(" · ")}</p>
       )}
       {isOwner && (
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={labelClass}>
-            Tipo de inmueble
+            <span>Tipo de inmueble</span>
             <select name="property_type" required defaultValue="" className={fieldClass}>
               <option value="" disabled>
                 Selecciona un tipo
@@ -230,7 +230,7 @@ export function ContactLeadForm({
             </select>
           </label>
           <label className={labelClass}>
-            Zona o colonia
+            <span>Zona o colonia</span>
             <Input
               name="zone"
               required
@@ -242,7 +242,7 @@ export function ContactLeadForm({
         </div>
       )}
       <label className={labelClass}>
-        {isOwner ? "Objetivo" : "Interés principal"}
+        <span>{isOwner ? "Objetivo" : "Interés principal"}</span>
         {isOwner ? (
           <select
             name="interest"
@@ -263,7 +263,7 @@ export function ContactLeadForm({
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass}>
-          Nombre completo
+          <span>Nombre completo</span>
           <Input
             name="full_name"
             required
@@ -274,12 +274,14 @@ export function ContactLeadForm({
           />
         </label>
         <label className={labelClass}>
-          Correo electrónico
+          <span>Correo electrónico</span>
           <Input name="email" required type="email" autoComplete="email" className={inputClass} />
         </label>
       </div>
       <label className={labelClass}>
-        WhatsApp o teléfono <span className="text-[#757575]">(opcional)</span>
+        <span>
+          WhatsApp o teléfono <span className="font-normal text-ink-tertiary">(opcional)</span>
+        </span>
         <Input
           name="phone"
           type="tel"
@@ -290,55 +292,60 @@ export function ContactLeadForm({
       </label>
       {!isOwner && (
         <label className={labelClass}>
-          Cuéntanos qué necesitas <span className="text-[#757575]">(opcional)</span>
+          <span>
+            Cuéntanos qué necesitas <span className="font-normal text-ink-tertiary">(opcional)</span>
+          </span>
           <textarea
             name="message"
             rows={3}
             maxLength={4000}
             placeholder="Zona, tipo de propiedad y qué quieres hacer."
-            className="w-full resize-y rounded-xl border border-[#212121] bg-[#090909] px-3.5 py-3 text-body-sm text-[#F5F5F5] outline-none transition-colors focus:border-[var(--color-accent)] sm:text-body"
+            className="w-full resize-y rounded-xl border border-border bg-background px-3.5 py-3 text-sm text-foreground transition-[border-color,box-shadow] duration-150 placeholder:text-ink-tertiary focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none sm:text-base"
           />
         </label>
       )}
-      <label className="flex items-start gap-3 text-[0.68rem] font-medium uppercase leading-snug tracking-[0.06em] text-[#757575] sm:text-caption">
+      <label className="flex min-h-10 cursor-pointer items-start gap-3 py-1 text-xs leading-relaxed text-muted-foreground">
         <input
           name="privacy_accepted"
           type="checkbox"
           required
-          className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-accent)]"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
         />
         <span>
           Acepto el{" "}
-          <Link href="/legal/aviso-privacidad" className="text-[#9E9E9E] underline underline-offset-4 hover:text-white">
+          <Link
+            href="/legal/aviso-privacidad"
+            className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary"
+          >
             aviso de privacidad
           </Link>{" "}
           y autorizo que me contacten sobre este mensaje.
         </span>
       </label>
       {readOnly && (
-        <p role="status" className="text-body-sm text-[#9E9E9E]">
+        <p role="status" className="text-body-sm text-muted-foreground">
           Los envíos están desactivados en esta vista previa.
         </p>
       )}
       {status === "error" && (
-        <p role="alert" className="text-body text-red-400">
+        <p role="alert" className="text-body-sm text-error">
           {errorMessage} Tus datos se conservan.
         </p>
       )}
       <Button
         type="submit"
         disabled={readOnly || status === "submitting"}
-        className="brushed-gold min-h-11 w-full rounded-full px-7 text-body-sm font-medium sm:min-h-[48px] sm:w-auto sm:text-body"
+        className="min-h-12 w-full rounded-full bg-primary px-7 text-[15px] font-medium text-on-primary hover:bg-primary-hover active:scale-[0.97] sm:w-auto"
       >
         {status === "submitting" ? (
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+          <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />
         ) : null}
         {status === "submitting"
           ? "Enviando"
           : isOwner
             ? "Solicitar orientación"
             : "Enviar mensaje"}
-        {status !== "submitting" && <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />}
+        {status !== "submitting" && <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />}
       </Button>
     </form>
   );

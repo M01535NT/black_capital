@@ -22,27 +22,27 @@ export const columns: ColumnDef<AgentRow>[] = [
         header: "Nombre",
         cell: ({ row }) => (
             <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10 text-caption text-[var(--color-accent)]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-xs font-semibold text-primary">
                     {row.getValue<string>("full_name").charAt(0)}
                 </div>
-                <span className="text-body-sm font-medium text-white">{row.getValue("full_name")}</span>
+                <span className="text-sm font-medium text-foreground">{row.getValue("full_name")}</span>
             </div>
         ),
     },
     {
         accessorKey: "email",
         header: "Correo",
-        cell: ({ row }) => <span className="text-white/70">{row.getValue("email") || "—"}</span>,
+        cell: ({ row }) => <span className="text-ink-body">{row.getValue("email") || "-"}</span>,
     },
     {
         accessorKey: "phone",
         header: "Teléfono",
-        cell: ({ row }) => <span className="text-white/70">{row.getValue("phone") || "—"}</span>,
+        cell: ({ row }) => <span className="text-ink-body">{row.getValue("phone") || "-"}</span>,
     },
     {
         accessorKey: "license_number",
         header: "Cédula",
-        cell: ({ row }) => <span className="text-white/70">{row.getValue("license_number") || "—"}</span>,
+        cell: ({ row }) => <span className="text-ink-body">{row.getValue("license_number") || "-"}</span>,
     },
     {
         accessorKey: "is_active",
@@ -66,22 +66,22 @@ export const columns: ColumnDef<AgentRow>[] = [
             return (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
+                        <Button variant="ghost" className="h-8 w-8 rounded-full p-0">
                             <span className="sr-only">Abrir menú</span>
                             <MoreHorizontal className="h-4 w-4" />
                         </Button>
                     </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                        <DropdownMenuLabel className="text-caption">Acciones</DropdownMenuLabel>
+                    <DropdownMenuContent align="end">
+                        <DropdownMenuLabel className="text-xs text-muted-foreground">Acciones</DropdownMenuLabel>
                         <DropdownMenuItem asChild>
                             <Link href={`/admin/agents/${agent.id}/edit`}>
-                                <Pencil className="w-3.5 h-3.5 mr-2" />
+                                <Pencil className="mr-2 h-3.5 w-3.5" />
                                 Editar
                             </Link>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-red-500">
-                            <Trash2 className="w-3.5 h-3.5 mr-2" />
+                        <DropdownMenuItem className="text-destructive focus:text-destructive">
+                            <Trash2 className="mr-2 h-3.5 w-3.5" />
                             Desactivar
                         </DropdownMenuItem>
                     </DropdownMenuContent>

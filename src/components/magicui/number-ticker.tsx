@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { useInView, useMotionValue, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 interface NumberTickerProps {
   value: number;
@@ -28,7 +29,7 @@ function formatNumberValue(
     suffix = "",
   }: Pick<NumberTickerProps, "format" | "currency" | "decimalPlaces" | "prefix" | "suffix">,
 ) {
-  if (!Number.isFinite(raw)) return "—";
+  if (!Number.isFinite(raw)) return "-";
   const rounded = Number(raw.toFixed(decimalPlaces));
   const safe = Object.is(rounded, -0) ? 0 : rounded;
 
@@ -68,7 +69,7 @@ export function NumberTicker({
   className,
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const isInView = useInView(ref, { once: true, amount: 0.15 });
   const initialNumeric = reactive || reduce || !Number.isFinite(value) ? value : startValue;
   const motionValue = useMotionValue(Number.isFinite(initialNumeric) ? initialNumeric : 0);
@@ -81,7 +82,7 @@ export function NumberTicker({
 
   useEffect(() => {
     if (!Number.isFinite(value)) {
-      if (ref.current) ref.current.textContent = "—";
+      if (ref.current) ref.current.textContent = "-";
       return;
     }
 

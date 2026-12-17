@@ -15,7 +15,7 @@ export function AdminBackButton() {
         variant="outline"
         onClick={() => router.back()}
         aria-label="Regresar"
-        className="inline-flex h-9 w-9 shrink-0 rounded-full border-[#2B3139] bg-[#1E2329] px-0 text-white/60 hover:text-[var(--color-accent)]"
+        className="inline-flex h-9 w-9 shrink-0 rounded-full border-border-strong bg-surface px-0 text-muted-foreground hover:border-border-hover hover:bg-surface-elevated hover:text-foreground"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
       </Button>

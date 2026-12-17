@@ -31,7 +31,7 @@ export const columns: ColumnDef<LeadRow>[] = [
         accessorKey: "name",
         header: "Nombre",
         cell: ({ row }) => (
-            <Link href={`/admin/leads/${row.original.id}`} className="font-bold text-white transition-colors hover:text-[var(--color-accent)]">
+            <Link href={`/admin/leads/${row.original.id}`} className="font-medium text-foreground transition-colors hover:text-primary">
                 {row.getValue("name")}
             </Link>
         ),
@@ -39,12 +39,12 @@ export const columns: ColumnDef<LeadRow>[] = [
     {
         accessorKey: "email",
         header: "Correo",
-        cell: ({ row }) => <span className="text-sm text-white/70">{row.getValue("email")}</span>,
+        cell: ({ row }) => <span className="text-sm text-ink-body">{row.getValue("email")}</span>,
     },
     {
         accessorKey: "phone",
         header: "Teléfono",
-        cell: ({ row }) => <span className="text-sm text-white/70">{row.getValue("phone")}</span>,
+        cell: ({ row }) => <span className="text-sm text-ink-body">{row.getValue("phone")}</span>,
     },
     {
         accessorKey: "source",
@@ -60,7 +60,7 @@ export const columns: ColumnDef<LeadRow>[] = [
                 landing_business: "Business",
                 landing_industrial: "Industrial",
             };
-            return <div className="capitalize text-sm">{labels[source] || source}</div>;
+            return <div className="text-sm capitalize text-ink-body">{labels[source] || source}</div>;
         },
     },
     {
@@ -93,7 +93,7 @@ export const columns: ColumnDef<LeadRow>[] = [
                 year: "numeric"
             }).format(date);
 
-            return <div className="text-right text-muted-foreground text-sm">{formatted}</div>;
+            return <div className="text-right text-sm tabular-nums text-muted-foreground">{formatted}</div>;
         },
     },
     {
@@ -104,22 +104,22 @@ export const columns: ColumnDef<LeadRow>[] = [
             return (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
+                        <Button variant="ghost" className="h-8 w-8 rounded-full p-0">
                             <span className="sr-only">Abrir menú</span>
                             <MoreHorizontal className="h-4 w-4" />
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                        <DropdownMenuLabel className="text-xs text-muted-foreground">Acciones</DropdownMenuLabel>
                         <DropdownMenuItem asChild>
                             <Link href={`/admin/leads/${lead.id}`}>
-                                <Eye className="w-3.5 h-3.5 mr-2" /> Ver Detalle
+                                <Eye className="mr-2 h-3.5 w-3.5" /> Ver detalle
                             </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             onClick={() => navigator.clipboard.writeText(lead.email).catch(() => {})}
                         >
-                            Copiar Correo
+                            Copiar correo
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem>Cambiar estado</DropdownMenuItem>

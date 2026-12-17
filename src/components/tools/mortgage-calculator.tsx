@@ -8,6 +8,7 @@ interface MortgageCalculatorProps {
   price: number;
   currency: string;
   businessType?: string;
+  embedded?: boolean;
 }
 
 function Slider({
@@ -31,11 +32,9 @@ function Slider({
 }) {
   return (
     <div>
-      <div className="mb-3 flex items-baseline justify-between gap-4">
-        <span className="property-tag-type text-[#9E9E9E]">{label}</span>
-        <span className="font-mono text-body-sm font-medium text-[var(--color-accent)]">
-          {valueLabel}
-        </span>
+      <div className="mb-1 flex items-baseline justify-between gap-4">
+        <span className="text-xs font-medium text-muted-foreground">{label}</span>
+        <span className="text-xs font-medium tabular-nums text-primary">{valueLabel}</span>
       </div>
       <input
         type="range"
@@ -46,7 +45,7 @@ function Slider({
         aria-label={ariaLabel}
         aria-valuetext={valueLabel}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="slider-gold h-1 w-full cursor-pointer appearance-none rounded-full bg-[#262626]"
+        className="slider-gold w-full cursor-pointer"
       />
     </div>
   );
@@ -56,7 +55,11 @@ function Slider({
  * Calculadora de financiamiento: mensualidad reactiva con NumberTicker,
  * tres sliders de escenario y curva interactiva de amortización SVG.
  */
-export function MortgageCalculator({ price, currency }: MortgageCalculatorProps) {
+export function MortgageCalculator({
+  price,
+  currency,
+  embedded = false,
+}: MortgageCalculatorProps) {
   const [downPayment, setDownPayment] = useState(20);
   const [years, setYears] = useState(20);
   const [rate, setRate] = useState(10.5);
@@ -81,14 +84,24 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
     }).format(amount);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#212121] bg-[#181818]">
-      <div className="grid grid-cols-1 gap-8 p-5 sm:p-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
+    <div
+      className={
+        embedded
+          ? "border-t border-border pt-6"
+          : "overflow-hidden rounded-2xl border border-border bg-card"
+      }
+    >
+      <div
+        className={`grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12 ${
+          embedded ? "pb-6" : "p-5 sm:p-7"
+        }`}
+      >
         {/* Resultado protagonista */}
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#9E9E9E]">Mensualidad estimada</p>
+          <p className="text-xs font-medium text-muted-foreground">Mensualidad estimada</p>
           <p
             aria-live="polite"
-            className="mt-2 font-display text-[clamp(2.4rem,5vw,3.5rem)] font-medium leading-none tracking-[-0.03em] tabular-nums gold-ink"
+            className="mt-2 text-[clamp(2.25rem,4.5vw,3.25rem)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-primary"
           >
             <NumberTicker
               value={monthlyPayment}
@@ -98,26 +111,25 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
             />
           </p>
           <div
-            className="mt-5 flex h-1.5 overflow-hidden rounded-full bg-[#090909]"
+            className="mt-5 flex h-1.5 overflow-hidden rounded-full bg-surface-elevated"
             role="img"
             aria-label={`Enganche ${downPayment} por ciento del precio`}
           >
             <div
-              className="gold-gradient h-full rounded-full transition-[width] duration-300"
+              className="h-full rounded-full bg-primary transition-[width] duration-300"
               style={{ width: `${downPayment}%` }}
             />
           </div>
-          <div className="mt-2.5 flex flex-wrap justify-between gap-x-6 gap-y-1 text-body-sm text-[#9E9E9E]">
+          <div className="mt-2.5 flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs tabular-nums text-muted-foreground">
             <span>
-              <span className="font-medium text-[var(--color-accent)]">Enganche</span>{" "}
-              {fmt(downAmount)}
+              <span className="font-medium text-primary">Enganche</span> {fmt(downAmount)}
             </span>
             <span>Financiar {fmt(loanAmount)}</span>
           </div>
         </div>
 
         {/* Controles */}
-        <div className="flex flex-col gap-6 border-t border-[#212121] pt-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+        <div className="flex flex-col gap-3 border-t border-border pt-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
           <Slider
             label="Enganche"
             valueLabel={`${downPayment}% · ${fmt(downAmount)}`}
@@ -148,7 +160,7 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
             onChange={setRate}
             ariaLabel="Tasa de interés anual"
           />
-          <p className="text-[0.72rem] leading-relaxed text-[#757575]">
+          <p className="pt-1 text-xs leading-relaxed text-ink-tertiary">
             Estimación referencial sobre {fmt(price)}. Sujeto a aprobación
             crediticia; no incluye gastos notariales, avalúo ni seguros.
           </p>
@@ -160,6 +172,7 @@ export function MortgageCalculator({ price, currency }: MortgageCalculatorProps)
         years={years}
         annualRate={rate}
         currency={safeCurrency}
+        embedded={embedded}
       />
     </div>
   );

@@ -15,7 +15,7 @@ interface FeatureGridProps {
   className?: string;
 }
 
-/** Columnas editoriales abiertas separadas por línea superior, sin cajitas repetitivas. */
+/** Columnas editoriales abiertas separadas por línea superior, sin tarjetas repetitivas. */
 export function FeatureGrid({
   items,
   columns = 3,
@@ -31,18 +31,18 @@ export function FeatureGrid({
   );
 
   const renderItem = (item: FeatureGridItem, index: number) => (
-    <BlurFade delay={index * 0.06} className="border-t border-[#212121] pt-6">
-      <div className="flex items-baseline gap-3">
+    <BlurFade delay={index * 0.05} className="border-t border-border pt-6">
+      <div className="flex items-baseline gap-2.5">
         {ordered && item.step && (
-          <span className="font-mono text-xs font-medium tabular-nums text-[#F0B90B]">
+          <span className="text-xs font-medium tabular-nums text-primary">
             {item.step}
           </span>
         )}
-        <Heading className="text-lg font-medium tracking-[-0.015em] text-[#F5F5F5]">
+        <Heading className="text-lg font-medium tracking-[-0.015em] text-foreground">
           {item.title}
         </Heading>
       </div>
-      <p className="mt-2.5 max-w-sm text-[15px] leading-relaxed text-[#9E9E9E]">
+      <p className="mt-2.5 max-w-sm text-body-sm leading-relaxed text-muted-foreground">
         {item.description}
       </p>
     </BlurFade>

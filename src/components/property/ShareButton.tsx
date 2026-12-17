@@ -1,91 +1,100 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { Share2, Check } from 'lucide-react'
-import { toast } from 'sonner'
+import { useState } from "react";
+import { Share2, Check } from "lucide-react";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
 interface ShareButtonProps {
-  href?: string
-  title: string
-  description?: string
-  variant?: 'icon' | 'pill'
-  className?: string
+  href?: string;
+  title: string;
+  description?: string;
+  variant?: "icon" | "pill";
+  className?: string;
 }
 
 export function ShareButton({
   title,
   href,
   description,
-  variant = 'icon',
-  className = '',
+  variant = "icon",
+  className = "",
 }: ShareButtonProps) {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
-    const url = href ? new URL(href, window.location.origin).href : window.location.href
+    const url = href ? new URL(href, window.location.origin).href : window.location.href;
 
-    // Try Web Share API first (mobile native share sheet)
     if (navigator.share) {
       try {
         await navigator.share({
           title,
           text: description,
           url,
-        })
-        return
+        });
+        return;
       } catch (err) {
-        // User cancelled or error, fall through to clipboard
-        if ((err as Error).name === 'AbortError') return
+        if ((err as Error).name === "AbortError") return;
       }
     }
 
-    // Fallback: copy to clipboard
     try {
-      await navigator.clipboard.writeText(url)
-      setCopied(true)
-      toast.success('Enlace copiado al portapapeles')
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      toast.success("Enlace copiado al portapapeles");
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error('No se pudo copiar el enlace')
+      toast.error("No se pudo copiar el enlace");
     }
-  }
+  };
 
-  const baseClasses = 'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2'
-  
-  if (variant === 'pill') {
+  const baseClasses =
+    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+  if (variant === "pill") {
     return (
       <button
+        type="button"
         onClick={handleShare}
-        className={`${baseClasses} px-4 py-2 rounded-full bg-surface hover:bg-surface-hover text-sm text-foreground border border-subtle ${className}`}
+        className={cn(
+          baseClasses,
+          "min-h-11 border border-border bg-card px-4 text-sm text-foreground hover:border-border-strong hover:bg-surface",
+          className,
+        )}
         aria-label="Compartir propiedad"
       >
         {copied ? (
           <>
-            <Check className="w-4 h-4" />
+            <Check className="h-4 w-4 text-primary" aria-hidden="true" />
             Copiado
           </>
         ) : (
           <>
-            <Share2 className="w-4 h-4" />
+            <Share2 className="h-4 w-4" aria-hidden="true" />
             Compartir
           </>
         )}
       </button>
-    )
+    );
   }
 
   return (
     <button
+      type="button"
       onClick={handleShare}
-      className={`${baseClasses} w-10 h-10 rounded-lg bg-surface hover:bg-surface-hover text-foreground border border-subtle ${className}`}
+      className={cn(
+        baseClasses,
+        "h-10 w-10 border border-border bg-card text-foreground hover:border-border-strong hover:bg-surface",
+        className,
+      )}
       aria-label="Compartir propiedad"
       title="Compartir"
     >
       {copied ? (
-        <Check className="w-5 h-5 text-gold" />
+        <Check className="h-4 w-4 text-primary" aria-hidden="true" />
       ) : (
-        <Share2 className="w-5 h-5" />
+        <Share2 className="h-4 w-4" aria-hidden="true" />
       )}
     </button>
-  )
+  );
 }

@@ -5,7 +5,6 @@ import { getSiteSettings } from "@/lib/site-settings";
 import { contactFromSettings } from "@/lib/site-settings-schema";
 import { ContactLeadForm } from "@/components/public/contact-lead-form";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { BorderBeam } from "@/components/magicui/border-beam";
 import { ShimmerButton } from "@/components/magicui/shimmer-button";
 
 export const metadata: Metadata = {
@@ -51,36 +50,36 @@ export default async function ContactoPage() {
   )}`;
 
   return (
-    <div className="relative w-full flex-1 overflow-x-clip bg-[#090909] pb-24 pt-24 sm:pt-28 lg:pt-36">
+    <div className="relative w-full flex-1 overflow-x-clip bg-background pb-24 pt-24 sm:pt-28 lg:pt-36">
       <div className="mx-auto grid max-w-[84rem] items-start gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-16">
         {/* Columna izquierda: canales directos + equipo abiertos */}
         <div className="min-w-0 space-y-10 lg:col-span-5">
-          <BlurFade inView={false} duration={0.4}>
-            <h1 className="text-display-1 text-balance text-[#F5F5F5]">
+          <BlurFade inView={false} duration={0.32}>
+            <h1 className="text-page-title text-foreground">
               Hablemos de tu{" "}
-              <span className="text-[#858585]">próximo paso.</span>
+              <span className="text-ink-muted">próximo paso.</span>
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#9E9E9E]">
+            <p className="mt-4 text-body text-muted-foreground">
               Atención directa en Tijuana para comprar, rentar, vender o valorar un inmueble.
             </p>
           </BlurFade>
 
-          <BlurFade inView={false} delay={0.06}>
+          <BlurFade inView={false} delay={0.05}>
             <div id="canales" aria-label="Canales de atención" className="space-y-6">
               <ShimmerButton href={whatsappHref} external variant="gold" className="min-h-12 w-full sm:w-auto">
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Escribir por WhatsApp
               </ShimmerButton>
 
-              <dl className="space-y-4 border-t border-[#212121] pt-6 text-sm">
+              <dl className="space-y-4 border-t border-border pt-6 text-sm">
                 <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F0B90B]" aria-hidden="true" />
+                  <Phone className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#757575]">Teléfono</dt>
+                    <dt className="text-xs font-medium text-ink-tertiary">Teléfono</dt>
                     <dd className="mt-0.5">
                       <a
                         href={`tel:+${CONTACT_CONFIG.phoneRaw}`}
-                        className="tabular-nums text-[#F5F5F5] transition-colors hover:text-[#F0B90B]"
+                        className="inline-flex min-h-9 items-center tabular-nums text-foreground transition-colors hover:text-primary"
                       >
                         {CONTACT_CONFIG.phone}
                       </a>
@@ -89,13 +88,13 @@ export default async function ContactoPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#F0B90B]" aria-hidden="true" />
+                  <Mail className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <div className="min-w-0">
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#757575]">Correo</dt>
+                    <dt className="text-xs font-medium text-ink-tertiary">Correo</dt>
                     <dd className="mt-0.5">
                       <a
                         href={`mailto:${CONTACT_CONFIG.email}`}
-                        className="break-all text-[#F5F5F5] transition-colors hover:text-[#F0B90B]"
+                        className="inline-flex min-h-9 items-center break-all text-foreground transition-colors hover:text-primary"
                       >
                         {CONTACT_CONFIG.email}
                       </a>
@@ -104,10 +103,10 @@ export default async function ContactoPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F0B90B]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#757575]">Ubicación</dt>
-                    <dd className="mt-0.5 space-y-0.5 text-[#E5E5E5]">
+                    <dt className="text-xs font-medium text-ink-tertiary">Ubicación</dt>
+                    <dd className="mt-1 space-y-0.5 text-ink-body">
                       {CONTACT_CONFIG.addressLines.map((line) => (
                         <p key={line}>{line}</p>
                       ))}
@@ -116,10 +115,10 @@ export default async function ContactoPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F0B90B]" aria-hidden="true" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#757575]">Horario</dt>
-                    <dd className="mt-0.5 space-y-0.5 text-[#E5E5E5]">
+                    <dt className="text-xs font-medium text-ink-tertiary">Horario</dt>
+                    <dd className="mt-1 space-y-0.5 text-ink-body">
                       {CONTACT_CONFIG.hours.map((line) => (
                         <p key={line}>{line}</p>
                       ))}
@@ -130,21 +129,21 @@ export default async function ContactoPage() {
             </div>
           </BlurFade>
 
-          <BlurFade delay={0.1}>
+          <BlurFade delay={0.08}>
             <section
               id="equipo"
               aria-labelledby="equipo-contacto-title"
-              className="scroll-mt-28 space-y-5 border-t border-[#212121] pt-8"
+              className="scroll-mt-28 space-y-5 border-t border-border pt-8"
             >
-              <h2 id="equipo-contacto-title" className="text-lg font-medium text-[#F5F5F5]">
+              <h2 id="equipo-contacto-title" className="text-lg font-medium text-foreground">
                 Atención directa
               </h2>
               <div className="space-y-5">
                 {TEAM.map((member) => (
                   <article key={member.name} className="space-y-1">
-                    <h3 className="text-base font-medium text-[#F5F5F5]">{member.name}</h3>
-                    <p className="font-mono text-xs font-medium text-[#F0B90B]">{member.role}</p>
-                    <p className="text-sm text-[#9E9E9E]">{member.description}</p>
+                    <h3 className="text-base font-medium text-foreground">{member.name}</h3>
+                    <p className="text-xs font-medium text-primary">{member.role}</p>
+                    <p className="text-body-sm text-muted-foreground">{member.description}</p>
                   </article>
                 ))}
               </div>
@@ -152,24 +151,21 @@ export default async function ContactoPage() {
           </BlurFade>
         </div>
 
-        {/* Columna derecha: formulario */}
+        {/* Columna derecha: formulario sticky alineado */}
         <section
           id="solicitud"
           aria-labelledby="solicitud-title"
-          className="relative min-w-0 scroll-mt-28 overflow-hidden rounded-3xl border border-[#212121] bg-[#111111] p-7 sm:p-9 lg:col-span-7"
+          className="relative min-w-0 scroll-mt-28 rounded-3xl border border-border bg-surface-subtle p-7 sm:p-9 lg:sticky lg:top-24 lg:col-span-7"
         >
-          <BorderBeam size={140} duration={10} borderWidth={1.25} />
-          <div className="relative z-10">
-            <h2 id="solicitud-title" className="mb-2 text-2xl font-medium tracking-[-0.02em] text-[#F5F5F5] sm:text-3xl">
-              Cuéntanos qué necesitas.
-            </h2>
-            <p className="mb-6 max-w-md text-sm leading-relaxed text-[#9E9E9E]">
-              Usaremos tus datos solo para responder tu consulta.
-            </p>
-            <Suspense fallback={<p className="text-body text-[#9E9E9E]">Cargando formulario…</p>}>
-              <ContactLeadForm />
-            </Suspense>
-          </div>
+          <h2 id="solicitud-title" className="mb-2 text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
+            Cuéntanos qué necesitas.
+          </h2>
+          <p className="mb-6 max-w-md text-body-sm text-muted-foreground">
+            Usaremos tus datos solo para responder tu consulta.
+          </p>
+          <Suspense fallback={<p className="text-body-sm text-muted-foreground">Cargando formulario...</p>}>
+            <ContactLeadForm />
+          </Suspense>
         </section>
       </div>
     </div>

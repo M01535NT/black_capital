@@ -35,15 +35,18 @@ export function StatsGrid({ items, ariaLabel, className }: StatsGridProps) {
             </span>
             <p
               aria-hidden="true"
-              className="text-4xl font-normal leading-none tracking-[-0.03em] tabular-nums text-white sm:text-5xl lg:text-[3.5rem]"
+              className={cn(
+                "text-4xl font-normal leading-none tracking-[-0.03em] tabular-nums sm:text-5xl lg:text-[3.5rem]",
+                item.value === null ? "text-ink-tertiary" : "text-foreground",
+              )}
             >
               {item.value === null ? (
                 "-"
               ) : (
-                <NumberTicker value={item.value} delay={index * 0.08} />
+                <NumberTicker value={item.value} delay={index * 0.06} />
               )}
             </p>
-            <p aria-hidden="true" className="mt-3 text-sm text-[#9E9E9E]">
+            <p aria-hidden="true" className="mt-3 text-body-sm text-muted-foreground">
               {item.label}
             </p>
           </div>

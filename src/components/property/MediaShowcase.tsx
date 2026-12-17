@@ -41,7 +41,7 @@ export function MediaShowcase({
             <div
                 role="tablist"
                 aria-label="Tipo de medio"
-                className="flex shrink-0 flex-row gap-1 self-start border border-[#212121] p-1"
+                className="flex shrink-0 flex-row gap-1 self-start rounded-full border border-border bg-card p-1"
             >
                 {availableTabs.map(({ key, label, icon: Icon }, index) => {
                     const active = tab === key;
@@ -66,10 +66,10 @@ export function MediaShowcase({
                                 document.getElementById(`media-tab-${nextKey}`)?.focus();
                             }}
                             className={cn(
-                                "inline-flex min-h-10 items-center gap-2 px-4 font-display text-[0.7rem] font-bold uppercase tracking-[0.08em] transition-colors duration-200 ease-out active:scale-[0.98] sm:w-full sm:justify-start",
+                                "inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-medium transition-colors duration-200 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                                 active
-                                    ? "gold-gradient text-black"
-                                    : "text-white/60 hover:text-[var(--color-accent)]",
+                                    ? "bg-primary text-primary-foreground"
+                                    : "text-muted-foreground hover:bg-surface hover:text-foreground",
                             )}
                         >
                             <Icon className="size-3.5" aria-hidden="true" />

@@ -64,17 +64,17 @@ export function AccountPasswordForm() {
       <button
         type="button"
         onClick={() => setShowPassword((current) => !current)}
-        className="text-caption text-white/45 inline-flex items-center gap-2 transition-colors hover:text-[var(--color-accent)]"
+        className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         {showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
       </button>
 
-      {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-body-sm text-red-400">{error}</p>}
+      {error && <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
       {message && <p className={adminNoticeClass}>{message}</p>}
 
-      <div className="flex justify-end border-t border-[#2B3139] pt-5">
-        <Button disabled={saving || !password || !confirmPassword} className="brushed-gold rounded-lg px-6 font-bold">
+      <div className="flex justify-end border-t border-border pt-5">
+        <Button disabled={saving || !password || !confirmPassword} className="px-6">
           {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <LockKeyhole className="mr-2 h-4 w-4" />}
           Actualizar contraseña
         </Button>
@@ -96,14 +96,13 @@ function PasswordInput({
 }) {
   return (
     <label className="block space-y-2">
-      <span className="text-body-sm font-medium text-white/70">{label}</span>
+      <span className="text-sm font-medium text-ink-body">{label}</span>
       <Input
         type={showPassword ? "text" : "password"}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         autoComplete="new-password"
         placeholder="Mínimo 8 caracteres"
-        className="border-[#2B3139] bg-background/70 text-white"
       />
     </label>
   );

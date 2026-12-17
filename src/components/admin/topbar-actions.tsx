@@ -69,11 +69,11 @@ export function AdminTopbarActions() {
             variant="outline"
             size="icon"
             onClick={() => setOpen((current) => !current)}
-            className="relative h-9 w-9 rounded-full border-[#2B3139] bg-[#1E2329] text-white"
+            className="relative h-9 w-9 rounded-full border-border-strong bg-surface text-foreground hover:border-border-hover hover:bg-surface-elevated"
           >
             <Bell className="h-4 w-4" />
             {unread > 0 && (
-              <span className="gold-gradient absolute -right-1 -top-1 min-w-4 px-1 text-[10px] font-bold text-black">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold tabular-nums text-primary-foreground">
                 {unread}
               </span>
             )}
@@ -81,35 +81,39 @@ export function AdminTopbarActions() {
         </AdminTooltip>
         {open && (
           <>
-            <button className="fixed inset-0 z-20 cursor-default" onClick={() => setOpen(false)} aria-label="Cerrar notificaciones" />
-            <div className="fixed left-3 right-3 top-16 z-30 border border-[#2B3139] bg-[#0B0E11] shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80">
-              <div className="flex items-center justify-between border-b border-[#2B3139] px-4 py-3">
-                <p className="font-display text-xs font-bold uppercase tracking-[0.04em] text-white">Notificaciones</p>
+            <button type="button" className="fixed inset-0 z-20 cursor-default" onClick={() => setOpen(false)} aria-label="Cerrar notificaciones" />
+            <div className="fixed left-3 right-3 top-16 z-30 overflow-hidden rounded-2xl border border-border-strong bg-card shadow-2xl shadow-black/60 sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80">
+              <div className="flex items-center justify-between border-b border-border px-4 py-3">
+                <p className="text-sm font-medium text-foreground">Notificaciones</p>
                 {unread > 0 && (
-                  <button onClick={markAllRead} className="gold-ink text-xs hover:text-white">
+                  <button
+                    type="button"
+                    onClick={markAllRead}
+                    className="text-xs font-medium text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                  >
                     Marcar leídas
                   </button>
                 )}
               </div>
               <div className="max-h-96 overflow-auto">
                 {items.length === 0 ? (
-                  <p className="px-4 py-8 text-center text-sm text-white/45">Sin notificaciones.</p>
+                  <p className="px-4 py-8 text-center text-sm text-muted-foreground">Sin notificaciones.</p>
                 ) : (
                   items.map((item) => {
                     const body = item.body;
                     const content = (
-                      <div className={`border-b border-[#2B3139] px-4 py-3 ${item.read_at ? "bg-transparent" : "bg-[var(--color-accent)]/5"}`}>
-                        <p className="text-sm font-medium text-white">{item.title}</p>
+                      <div className={`border-b border-border px-4 py-3 last:border-b-0 ${item.read_at ? "bg-transparent" : "bg-primary/5"}`}>
+                        <p className="text-sm font-medium text-foreground">{item.title}</p>
                         {body && (
                           body.includes("<")
                             ? (
                               <div
-                                className="mt-1 line-clamp-2 text-xs text-white/50"
+                                className="mt-1 line-clamp-2 text-xs text-muted-foreground"
                                 dangerouslySetInnerHTML={{ __html: body }}
                               />
                             )
                             : (
-                              <p className="mt-1 line-clamp-2 text-xs text-white/50">
+                              <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
                                 {body}
                               </p>
                             )
@@ -117,7 +121,7 @@ export function AdminTopbarActions() {
                       </div>
                     );
                     return item.href ? (
-                      <Link key={item.id} href={item.href} onClick={() => setOpen(false)}>
+                      <Link key={item.id} href={item.href} onClick={() => setOpen(false)} className="block transition-colors hover:bg-surface">
                         {content}
                       </Link>
                     ) : (

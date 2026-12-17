@@ -1,22 +1,27 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function RouteTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className="min-h-dvh">{children}</div>;
+  }
 
   return (
     <motion.div
       key={pathname}
-      initial={{ opacity: 0, clipPath: "inset(0 0 1.8rem 0)" }}
-      animate={{ opacity: 1, clipPath: "inset(0 0 0rem 0)" }}
-      transition={{ duration: shouldReduceMotion ? 0 : 0.46, ease: EASE }}
-      className="min-h-screen motion-reduce:opacity-100! motion-reduce:[clip-path:inset(0)]!"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.24, ease: EASE }}
+      className="min-h-dvh"
     >
       {children}
     </motion.div>

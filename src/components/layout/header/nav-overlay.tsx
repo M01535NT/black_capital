@@ -3,13 +3,14 @@
 import { Suspense, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowRight, MessageCircle, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { brandFont } from "@/lib/brand-font";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { usePublicContact } from "@/components/public/site-settings-provider";
 
-const EASE = [0.2, 0, 0, 1] as const;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const MOBILE_LINKS = [
   { name: "Inicio", href: "/", uso: undefined },
@@ -67,13 +68,13 @@ function MobileLinksList({
             onClick={onClose}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group flex min-h-14 items-center justify-between border-b border-[#212121] py-3 text-lg font-medium tracking-[-0.015em] transition-colors",
-              active ? "text-[#F0B90B]" : "text-[#F5F5F5] hover:text-white",
+              "group flex min-h-14 items-center justify-between border-b border-border py-3 text-lg font-medium tracking-[-0.015em] transition-colors",
+              active ? "text-primary" : "text-foreground hover:text-primary",
             )}
           >
             <span>{link.name}</span>
             <ArrowRight
-              className="h-4 w-4 text-[#757575] transition-transform group-hover:translate-x-1 group-hover:text-white"
+              className="h-4 w-4 text-ink-tertiary transition-transform duration-150 group-hover:translate-x-1 group-hover:text-foreground"
               aria-hidden="true"
             />
           </Link>
@@ -91,7 +92,7 @@ function MobileLinksWithParams({ pathname, onClose }: { pathname: string; onClos
 export function NavOverlay({ onClose, pathname }: NavOverlayProps) {
   const CONTACT_CONFIG = usePublicContact();
   const whatsappHref = `https://wa.me/${CONTACT_CONFIG.phoneRaw}?text=${encodeURIComponent(CONTACT_CONFIG.whatsAppTemplate)}`;
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -136,23 +137,21 @@ export function NavOverlay({ onClose, pathname }: NavOverlayProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Navegación principal"
-      className={`${brandFont.className} fixed inset-0 z-[60] overflow-y-auto bg-[#090909] lg:hidden`}
+      className={`${brandFont.className} fixed inset-0 z-50 overflow-y-auto bg-background lg:hidden`}
       variants={reduce ? undefined : backdrop}
       initial={reduce ? { opacity: 1 } : "hidden"}
       animate={reduce ? { opacity: 1 } : "show"}
       exit={reduce ? { opacity: 0 } : "exit"}
     >
-      <div className="mx-auto flex min-h-[100dvh] max-w-xl flex-col px-5 pb-8 pt-4 sm:px-8">
-        <div className="flex items-center justify-between border-b border-[#212121] pb-4">
-          <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#9E9E9E]">
-            Menú
-          </span>
+      <div className="mx-auto flex min-h-dvh max-w-xl flex-col px-5 pb-8 pt-4 sm:px-8">
+        <div className="flex items-center justify-between border-b border-border pb-4">
+          <span className="text-sm font-medium text-muted-foreground">Menú</span>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Cerrar navegación"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-[#F5F5F5] transition-colors hover:border-[#333333] hover:bg-[#181818]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-border-hover hover:bg-surface active:scale-[0.97]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -168,28 +167,28 @@ export function NavOverlay({ onClose, pathname }: NavOverlayProps) {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#F0B90B] px-5 text-sm font-medium text-[#090909] transition-colors hover:bg-[#FCD535]"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-primary-hover active:scale-[0.97]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Escribir por WhatsApp
             </a>
             <a
               href={`tel:+${CONTACT_CONFIG.phoneRaw}`}
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#212121] bg-[#141414] px-5 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#333333] hover:bg-[#181818]"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-card px-5 text-sm font-medium text-foreground transition-[border-color,background-color,transform] duration-150 hover:border-border-hover hover:bg-surface active:scale-[0.97]"
             >
-              <Phone className="h-4 w-4 text-[#F0B90B]" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
               <span className="tabular-nums">{CONTACT_CONFIG.phone}</span>
             </a>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#212121] pt-4">
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-4">
           {LEGAL_LINKS.map((l) => (
             <Link
               key={l.name}
               href={l.href}
               onClick={onClose}
-              className="inline-flex min-h-10 items-center text-xs text-[#757575] transition-colors hover:text-[#F5F5F5]"
+              className="inline-flex min-h-11 items-center text-xs text-ink-tertiary transition-colors hover:text-foreground"
             >
               {l.name}
             </Link>

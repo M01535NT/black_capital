@@ -64,29 +64,29 @@ export function LeadTasks({ leadId, initialTasks }: { leadId: string; initialTas
   return (
     <div className="space-y-3">
       <form onSubmit={createTask} className="space-y-2">
-        <Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Nueva tarea" className="border-[#2B3139] bg-background/70 text-body-sm text-white" />
-        <Textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Detalle opcional" className="h-16 border-[#2B3139] bg-background/70 text-body-sm text-white" />
+        <Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Nueva tarea" />
+        <Textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Detalle opcional" className="h-16" />
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <select
             value={priority}
             onChange={(event) => setPriority(event.target.value as Task["priority"])}
-            className="h-10 border border-[#2B3139] bg-background/70 px-3 text-body-sm text-white"
+            className="h-10 rounded-xl border border-border-strong bg-surface px-3 text-sm text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
           >
             <option value="low">Baja prioridad</option>
             <option value="normal">Prioridad normal</option>
             <option value="high">Alta prioridad</option>
           </select>
-        <Input type="datetime-local" value={dueAt} onChange={(event) => setDueAt(event.target.value)} className="border-[#2B3139] bg-background/70 text-body-sm text-white" />
+          <Input type="datetime-local" value={dueAt} onChange={(event) => setDueAt(event.target.value)} />
         </div>
-        <Button size="sm" disabled={saving || !title.trim()} className="w-full bg-[var(--color-accent)] text-black hover:bg-[var(--color-gold-dark)]">
-          {saving ? <Loader2 className="h-3 w-3 animate-spin" /> : <Plus className="h-3 w-3" />}
+        <Button size="sm" disabled={saving || !title.trim()} className="w-full">
+          {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
           Crear tarea
         </Button>
       </form>
       <div className="space-y-2">
         {pendingTasks.map((task) => <TaskCard key={task.id} task={task} onComplete={completeTask} />)}
         {doneTasks.map((task) => <TaskCard key={task.id} task={task} onComplete={completeTask} />)}
-        {tasks.length === 0 && <p className="py-4 text-center text-body-sm text-white/45">Sin tareas pendientes.</p>}
+        {tasks.length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">Sin tareas pendientes.</p>}
       </div>
     </div>
   );
@@ -99,26 +99,31 @@ function TaskCard({ task, onComplete }: { task: Task; onComplete: (taskId: strin
   endOfToday.setHours(23, 59, 59, 999);
   const isOverdue = task.status === "pending" && !!dueDate && dueDate < now;
   const isDueToday = task.status === "pending" && !!dueDate && dueDate >= now && dueDate <= endOfToday;
-  const priorityClass = task.priority === "high" ? "text-[var(--color-accent)]" : task.priority === "low" ? "text-white/40" : "text-white/60";
+  const priorityClass = task.priority === "high" ? "text-primary" : task.priority === "low" ? "text-ink-tertiary" : "text-muted-foreground";
 
   return (
-    <div className={`border p-3 ${isOverdue ? "border-red-500/25 bg-red-500/10" : isDueToday ? "border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10" : "border-[#2B3139] bg-[#1E2329]"}`}>
+    <div className={`rounded-xl border p-3 ${isOverdue ? "border-destructive/30 bg-destructive/10" : isDueToday ? "border-primary/30 bg-primary/10" : "border-border bg-surface"}`}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className={`text-body-sm font-medium ${task.status === "done" ? "text-white/40 line-through" : "text-white"}`}>{task.title}</p>
-            <span className={`text-caption ${priorityClass}`}>{task.priority === "high" ? "Alta" : task.priority === "low" ? "Baja" : "Normal"}</span>
+            <p className={`text-sm font-medium ${task.status === "done" ? "text-ink-tertiary line-through" : "text-foreground"}`}>{task.title}</p>
+            <span className={`text-xs font-medium ${priorityClass}`}>{task.priority === "high" ? "Alta" : task.priority === "low" ? "Baja" : "Normal"}</span>
           </div>
-          {task.description && <p className="mt-1 text-body-sm leading-5 text-white/55">{task.description}</p>}
+          {task.description && <p className="mt-1 text-sm leading-5 text-muted-foreground">{task.description}</p>}
           {dueDate && (
-            <p className={`mt-2 flex items-center gap-1 text-body-sm ${isOverdue ? "text-red-400" : isDueToday ? "text-[var(--color-accent)]" : "text-white/45"}`}>
+            <p className={`mt-2 flex items-center gap-1 text-xs ${isOverdue ? "text-destructive" : isDueToday ? "text-primary" : "text-muted-foreground"}`}>
               {isOverdue ? <AlertTriangle className="h-3 w-3" /> : <Clock className="h-3 w-3" />}
               {dueDate.toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" })}
             </p>
           )}
         </div>
         {task.status !== "done" && (
-          <button onClick={() => onComplete(task.id)} className="text-[var(--color-accent)] hover:text-[var(--color-gold-light)]" aria-label="Completar tarea">
+          <button
+            type="button"
+            onClick={() => onComplete(task.id)}
+            className="rounded-full p-1 text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            aria-label="Completar tarea"
+          >
             <Check className="h-4 w-4" />
           </button>
         )}

@@ -64,11 +64,11 @@ export default async function AdminDashboard() {
     });
 
     const funnelStages = [
-        { key: "new", label: "Nuevo", color: "bg-[var(--color-accent)]", count: statusCounts.new || 0 },
-        { key: "contacted", label: "Contactado", color: "bg-[var(--color-accent)]", count: statusCounts.contacted || 0 },
-        { key: "qualified", label: "Calificado", color: "bg-white/70", count: statusCounts.qualified || 0 },
-        { key: "won", label: "Ganado", color: "bg-white/45", count: statusCounts.won || 0 },
-        { key: "lost", label: "Perdido", color: "bg-white/25", count: statusCounts.lost || 0 },
+        { key: "new", label: "Nuevo", color: "bg-primary", count: statusCounts.new || 0 },
+        { key: "contacted", label: "Contactado", color: "bg-primary/70", count: statusCounts.contacted || 0 },
+        { key: "qualified", label: "Calificado", color: "bg-foreground/70", count: statusCounts.qualified || 0 },
+        { key: "won", label: "Ganado", color: "bg-success", count: statusCounts.won || 0 },
+        { key: "lost", label: "Perdido", color: "bg-border-hover", count: statusCounts.lost || 0 },
     ];
 
     const todayStr = new Date().toLocaleDateString("es-MX", {
@@ -134,21 +134,21 @@ export default async function AdminDashboard() {
                     <Link
                         key={action.href}
                         href={action.href}
-                        className="group flex min-h-16 items-center justify-between border border-[#2B3139] bg-[#1E2329] px-4 transition-colors hover:border-[var(--color-accent)]/30"
+                        className="group flex min-h-14 items-center justify-between rounded-2xl border border-border bg-card px-4 transition-colors hover:border-border-hover hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                     >
-                        <span className="text-body-sm font-semibold text-white/78 group-hover:text-white flex items-center gap-3">
-                            <action.icon className="h-4 w-4 text-[var(--color-accent)]" />
+                        <span className="flex items-center gap-3 text-sm font-medium text-ink-body group-hover:text-foreground">
+                            <action.icon className="h-4 w-4 text-primary" />
                             {action.label}
                         </span>
-                        <span className="text-[var(--color-accent)]">→</span>
+                        <span className="text-primary" aria-hidden="true">→</span>
                     </Link>
                 ))}
             </div>
 
             <div className="grid min-w-0 gap-6 xl:grid-cols-12">
                 <AdminSectionCard title="Embudo de leads" className="xl:col-span-4">
-                    <div className="mb-5 flex min-w-0 items-center gap-2 text-sm text-white/55">
-                        <CalendarDays className="h-4 w-4 text-[var(--color-accent)]" />
+                    <div className="mb-5 flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
+                        <CalendarDays className="h-4 w-4 text-primary" />
                         <span className="min-w-0 truncate capitalize">{todayStr}</span>
                     </div>
                     <div className="space-y-4">
@@ -157,11 +157,11 @@ export default async function AdminDashboard() {
                             return (
                                 <div key={stage.key} className="space-y-2">
                                     <div className="flex justify-between text-xs">
-                        <span className="text-caption text-white/55">{stage.label}</span>
-                        <span className="text-white">{stage.count}</span>
-                    </div>
-                                    <div className="h-2 w-full overflow-hidden bg-[#1E2329]">
-                                        <div className={`h-full ${stage.color}`} style={{ width: `${pct}%` }} />
+                                        <span className="text-muted-foreground">{stage.label}</span>
+                                        <span className="font-semibold tabular-nums text-foreground">{stage.count}</span>
+                                    </div>
+                                    <div className="h-2 w-full overflow-hidden rounded-full bg-surface">
+                                        <div className={`h-full rounded-full ${stage.color}`} style={{ width: `${pct}%` }} />
                                     </div>
                                 </div>
                             );
@@ -174,22 +174,22 @@ export default async function AdminDashboard() {
                         <div className="space-y-2">
                             {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
                             {recentLeads.map((lead: any) => (
-                                <Link key={lead.id} href={`/admin/leads/${lead.id}`} className="flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25">
-                                    <div className="text-display-4 flex h-9 w-9 shrink-0 items-center justify-center bg-[var(--color-accent)]/10">
+                                <Link key={lead.id} href={`/admin/leads/${lead.id}`} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
                                         {(lead.full_name || "?").charAt(0).toUpperCase()}
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                        <p className="text-body-sm font-medium truncate text-white">{lead.full_name}</p>
-                                        <p className="truncate text-body-sm text-white/45">{sourceLabels[lead.source] || lead.source}</p>
+                                        <p className="truncate text-sm font-medium text-foreground">{lead.full_name}</p>
+                                        <p className="truncate text-xs text-muted-foreground">{sourceLabels[lead.source] || lead.source}</p>
                                     </div>
-                                    <Badge className="border border-[#2B3139] bg-[#1E2329] text-[10px] text-white/60">
+                                    <Badge variant="outline" className="border-border-strong bg-card text-xs text-ink-body">
                                         {statusLabels[lead.status] || lead.status}
                                     </Badge>
                                 </Link>
                             ))}
                         </div>
                     ) : (
-                            <p className="py-8 text-center text-body-sm text-white/45">No hay leads recientes.</p>
+                        <p className="py-8 text-center text-sm text-muted-foreground">No hay leads recientes.</p>
                     )}
                 </AdminSectionCard>
 
@@ -200,8 +200,8 @@ export default async function AdminDashboard() {
                             {recentProperties.map((property: any) => {
                                 const fallbackImage = getPropertyPlaceholderImage(property.property_use);
                                 return (
-                                    <Link key={property.id} href={`/admin/properties/${property.id}/edit`} className="flex items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/25">
-                                        <div className="relative h-11 w-11 shrink-0 overflow-hidden bg-[#1E2329]">
+                                    <Link key={property.id} href={`/admin/properties/${property.id}/edit`} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+                                        <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-surface-elevated">
                                             <Image
                                                 src={property.cover_image || fallbackImage.src}
                                                 alt={property.cover_image ? property.title : fallbackImage.alt}
@@ -211,12 +211,12 @@ export default async function AdminDashboard() {
                                             />
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <p className="truncate text-body-sm font-medium text-white">{property.title}</p>
-                                            <p className="truncate text-body-sm text-white/45">
+                                            <p className="truncate text-sm font-medium text-foreground">{property.title}</p>
+                                            <p className="truncate text-xs text-muted-foreground">
                                                 {propertyStatusLabels[property.status] || property.status} · {property.business_type}
                                             </p>
                                         </div>
-                                        <p className="shrink-0 text-caption text-[var(--color-accent)]">
+                                        <p className="shrink-0 text-xs font-semibold tabular-nums text-primary">
                                             {formatPrice(property.price, property.currency)}
                                         </p>
                                     </Link>
@@ -224,7 +224,7 @@ export default async function AdminDashboard() {
                             })}
                         </div>
                     ) : (
-                        <p className="py-8 text-center text-body-sm text-white/45">No hay propiedades recientes.</p>
+                        <p className="py-8 text-center text-sm text-muted-foreground">No hay propiedades recientes.</p>
                     )}
                 </AdminSectionCard>
             </div>

@@ -12,7 +12,7 @@ interface PageHeaderProps {
   containerClassName?: string;
 }
 
-/** Encabezado interior limpio con tipografía contenida estilo Polar Orbit. */
+/** Encabezado interior limpio con escala unificada Polar Orbit. */
 export function PageHeader({
   title,
   subtitle,
@@ -25,7 +25,7 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "relative border-b border-[#212121] bg-[#090909] pb-10 pt-24 sm:pb-12 sm:pt-28 lg:pt-36",
+        "relative border-b border-border bg-background pb-10 pt-24 sm:pb-12 sm:pt-28 lg:pt-36",
         className,
       )}
     >
@@ -35,23 +35,23 @@ export function PageHeader({
           containerClassName,
         )}
       >
-        <BlurFade inView={false} duration={0.4} className="max-w-3xl">
-          <h1 className="text-balance text-3xl font-medium tracking-[-0.03em] text-[#F5F5F5] sm:text-4xl lg:text-[3rem] lg:leading-[1.06]">
+        <BlurFade inView={false} duration={0.32} className="max-w-3xl">
+          <h1 className="text-page-title text-foreground">
             {title}
             {subtitle ? (
               <>
                 {" "}
-                <span className="text-[#858585]">{subtitle}</span>
+                <span className="text-ink-muted">{subtitle}</span>
               </>
             ) : null}
           </h1>
           {description && (
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#9E9E9E]">
+            <p className="mt-4 max-w-xl text-body text-muted-foreground">
               {description}
             </p>
           )}
           {meta && (
-            <p className="mt-3 font-mono text-xs tracking-[0.02em] text-[#757575]">{meta}</p>
+            <p className="mt-3 text-xs font-medium text-ink-tertiary">{meta}</p>
           )}
         </BlurFade>
         {action && <div className="shrink-0">{action}</div>}

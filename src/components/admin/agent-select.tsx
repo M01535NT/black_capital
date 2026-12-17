@@ -70,56 +70,66 @@ export function AgentSelect({ value, onChange, disabled }: AgentSelectProps) {
 
     return (
         <div ref={ref} className="relative">
-            <button
-                type="button"
+            <div
+                role="button"
+                tabIndex={disabled ? -1 : 0}
+                aria-expanded={open}
+                aria-disabled={disabled}
                 onClick={() => !disabled && setOpen(!open)}
-                disabled={disabled}
+                onKeyDown={(e) => {
+                    if (disabled) return;
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setOpen((prev) => !prev);
+                    }
+                }}
                 className={cn(
-                    "flex min-h-10 w-full items-center gap-1.5 border border-[#2B3139] bg-background/70 px-3 py-2 text-sm ring-offset-background",
-                    "focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40 focus:border-[var(--color-accent)]/50",
-                    "disabled:cursor-not-allowed disabled:opacity-50",
-                    open && "border-[var(--color-accent)]/50 ring-2 ring-[var(--color-accent)]/20"
+                    "flex min-h-10 w-full cursor-pointer items-center gap-1.5 rounded-xl border border-border-strong bg-surface px-3 py-2 text-sm transition-colors",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:border-primary/50",
+                    disabled && "cursor-not-allowed opacity-50",
+                    open && "border-primary/50 ring-2 ring-primary/20"
                 )}
             >
-                <div className="flex-1 flex flex-wrap gap-1">
+                <div className="flex flex-1 flex-wrap gap-1.5">
                     {selectedAgents.length === 0 ? (
-                        <span className="text-white/50">Seleccionar agente(s)...</span>
+                        <span className="text-muted-foreground">Seleccionar agente(s)...</span>
                     ) : (
                         selectedAgents.map(a => (
                             <span
                                 key={a.id}
-                                className="inline-flex items-center gap-1 border border-[var(--color-accent)]/20 bg-[#1E2329] px-2 py-0.5 text-xs font-medium gold-ink"
+                                className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary"
                             >
                                 {a.full_name.split(" ")[0]}
                                 <button
                                     type="button"
+                                    aria-label={`Quitar a ${a.full_name}`}
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         toggleAgent(a.id);
                                     }}
-                                    className="hover:text-[var(--color-gold-dark)]"
+                                    className="rounded-full p-0.5 text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                                 >
-                                    <X className="w-3 h-3" />
+                                    <X className="h-3 w-3" />
                                 </button>
                             </span>
                         ))
                     )}
                 </div>
-                <ChevronDown className={cn("h-4 w-4 shrink-0 text-white/50 transition-transform", open && "rotate-180")} />
-            </button>
+                <ChevronDown className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} />
+            </div>
 
             {open && (
-                <div className="absolute z-50 mt-1 w-full min-w-[280px] overflow-hidden border border-[#2B3139] bg-[#0B0E11] shadow-2xl shadow-black/40">
+                <div className="absolute z-50 mt-1.5 w-full min-w-[280px] overflow-hidden rounded-2xl border border-border-strong bg-card shadow-2xl shadow-black/50">
                     {loading ? (
-                        <div className="p-4 text-center text-sm text-white/50">Cargando agentes...</div>
+                        <div className="p-4 text-center text-sm text-muted-foreground">Cargando agentes...</div>
                     ) : error ? (
-                        <div className="p-4 text-center text-sm text-red-400">{error}</div>
+                        <div className="p-4 text-center text-sm text-destructive">{error}</div>
                     ) : agents.length === 0 ? (
-                        <div className="p-4 text-center text-sm text-white/50">
-                            No hay agentes activos. <Link href="/admin/agents/new" className="gold-ink underline">Registra uno</Link>
+                        <div className="p-4 text-center text-sm text-muted-foreground">
+                            No hay agentes activos. <Link href="/admin/agents/new" className="text-primary underline underline-offset-4">Registra uno</Link>
                         </div>
                     ) : (
-                        <div className="max-h-60 divide-y divide-[#2B3139] overflow-y-auto">
+                        <div className="max-h-60 divide-y divide-border overflow-y-auto">
                             {agents.map((agent) => {
                                 const isSelected = value.includes(agent.id);
                                 return (
@@ -128,29 +138,29 @@ export function AgentSelect({ value, onChange, disabled }: AgentSelectProps) {
                                         type="button"
                                         onClick={() => toggleAgent(agent.id)}
                                         className={cn(
-                                            "w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm transition-colors",
+                                            "flex w-full items-center gap-3 px-3.5 py-2.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40",
                                             isSelected
-                                                ? "bg-[var(--color-accent)]/10 text-white"
-                                                : "text-white/80 hover:bg-[#1E2329]"
+                                                ? "bg-primary/10 text-foreground"
+                                                : "text-ink-body hover:bg-surface hover:text-foreground"
                                         )}
                                     >
                                         <div
                                             className={cn(
-                                                "flex h-8 w-8 shrink-0 items-center justify-center border text-xs font-bold",
+                                                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
                                                 isSelected
-                                                    ? "gold-gradient text-black border-[var(--color-accent)]"
-                                                    : "border-[#2B3139] bg-[#1E2329] text-white/50"
+                                                    ? "border-primary bg-primary text-primary-foreground"
+                                                    : "border-border-strong bg-surface text-muted-foreground"
                                             )}
                                         >
                                             {agent.full_name.charAt(0).toUpperCase()}
                                         </div>
-                                        <div className="flex-1 min-w-0">
-                                            <div className="font-medium truncate">{agent.full_name}</div>
+                                        <div className="min-w-0 flex-1">
+                                            <div className="truncate font-medium">{agent.full_name}</div>
                                             {agent.email && (
-                                                <div className="truncate text-xs text-white/50">{agent.email}</div>
+                                                <div className="truncate text-xs text-muted-foreground">{agent.email}</div>
                                             )}
                                         </div>
-                                        {isSelected && <Check className="w-4 h-4 text-[var(--color-accent)] shrink-0" />}
+                                        {isSelected && <Check className="h-4 w-4 shrink-0 text-primary" />}
                                     </button>
                                 );
                             })}

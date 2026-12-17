@@ -45,7 +45,7 @@ export function ToolsSection() {
             <Link
               href={category.href}
               aria-label={`Ver ${category.title}`}
-              className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#212121] bg-[#141414] transition-colors duration-200 hover:border-[#2A2A2A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B]"
+              className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-200 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               <CinematicImage
                 src={category.image}
@@ -58,18 +58,18 @@ export function ToolsSection() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909]/92 via-[#090909]/25 to-transparent"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/92 via-background/25 to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-7 sm:p-8">
                 <div>
-                  <h3 className="text-2xl font-medium tracking-[-0.02em] text-[#F5F5F5] transition-colors duration-200 group-hover:text-white sm:text-3xl">
+                  <h3 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
                     {category.title}
                   </h3>
-                  <p className="mt-1.5 text-sm text-[#9E9E9E]">{category.summary}</p>
+                  <p className="mt-1.5 text-body-sm text-ink-body">{category.summary}</p>
                 </div>
                 <span
                   aria-hidden="true"
-                  className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#090909]/70 text-[#F5F5F5] backdrop-blur-sm transition-[border-color,background-color,color,transform] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-white group-hover:bg-white group-hover:text-[#090909]"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border-strong bg-background/75 text-foreground backdrop-blur-sm transition-[border-color,background-color,color,transform] duration-180 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-foreground group-hover:bg-foreground group-hover:text-on-primary"
                 >
                   <ArrowUpRight className="size-4" />
                 </span>

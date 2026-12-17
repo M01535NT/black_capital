@@ -65,13 +65,13 @@ function FormSection({
 }) {
     return (
         <section className={`${adminCardClass} p-5 sm:p-6`}>
-            <div className="mb-5 flex min-w-0 items-start gap-3 border-b border-[#2B3139] pb-5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
+            <div className="mb-5 flex min-w-0 items-start gap-3 border-b border-border pb-5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
                     <Icon className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                    <h2 className="text-[11px] font-bold uppercase tracking-[0.04em] text-white/70">{title}</h2>
-                    {description && <p className="mt-2 text-sm leading-6 text-white/50">{description}</p>}
+                    <h2 className="text-base font-medium text-foreground">{title}</h2>
+                    {description && <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{description}</p>}
                 </div>
             </div>
             {children}
@@ -454,9 +454,9 @@ export function PropertyForm({
                         name="title"
                         render={({ field }) => (
                             <FormItem className="col-span-1 md:col-span-2">
-                                <FormLabel>Título de la Propiedad</FormLabel>
+                                <FormLabel>Título de la propiedad</FormLabel>
                                 <FormControl>
-                                    <Input className="border-[#2B3139] bg-background/70 text-white" placeholder="Ej. Casa en Zona Río" {...field} />
+                                    <Input placeholder="Ej. Casa en Zona Río" {...field} />
                                 </FormControl>
                                 <FormDescription>
                                     La URL pública se generará automáticamente desde este título.
@@ -524,7 +524,7 @@ export function PropertyForm({
                         name="business_type"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Tipo de Negocio</FormLabel>
+                                <FormLabel>Tipo de negocio</FormLabel>
                                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                                     <FormControl>
                                         <SelectTrigger>
@@ -575,7 +575,6 @@ export function PropertyForm({
                                 <FormLabel>Precio</FormLabel>
                                 <FormControl>
                                     <Input
-                                        className="border-[#2B3139] bg-background/70 text-white"
                                         type="text"
                                         inputMode="numeric"
                                         placeholder="Ej. 5000000"
@@ -622,7 +621,6 @@ export function PropertyForm({
                                 <FormLabel>Terreno (m²)</FormLabel>
                                 <FormControl>
                                     <Input
-                                        className="border-[#2B3139] bg-background/70 text-white"
                                         type="text"
                                         inputMode="numeric"
                                         placeholder="Ej. 250"
@@ -648,7 +646,6 @@ export function PropertyForm({
                                 <FormLabel>Construcción (m²)</FormLabel>
                                 <FormControl>
                                     <Input
-                                        className="border-[#2B3139] bg-background/70 text-white"
                                         type="text"
                                         inputMode="numeric"
                                         placeholder="Ej. 180"
@@ -680,7 +677,7 @@ export function PropertyForm({
                         <FormItem>
                             <FormLabel>Descripción</FormLabel>
                             <FormControl>
-                                <Textarea placeholder="Descripción detallada de la propiedad..." className="h-32 border-[#2B3139] bg-background/70 text-white" {...field} />
+                                <Textarea placeholder="Descripción detallada de la propiedad..." className="h-32" {...field} />
                             </FormControl>
                             <FormMessage />
                         </FormItem>
@@ -701,7 +698,7 @@ export function PropertyForm({
                             <FormItem>
                                 <FormLabel>Dirección</FormLabel>
                                 <FormControl>
-                                    <Input className="border-[#2B3139] bg-background/70 text-white" placeholder="Ej. Zona Río, Tijuana" value={field.value ?? ""} onChange={field.onChange} />
+                                    <Input placeholder="Ej. Zona Río, Tijuana" value={field.value ?? ""} onChange={field.onChange} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -709,15 +706,15 @@ export function PropertyForm({
                     />
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                     <FormField
                         control={form.control}
                         name="video_url"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Video Promocional (Link Youtube/Vimeo)</FormLabel>
+                                <FormLabel>Video promocional (YouTube / Vimeo)</FormLabel>
                                 <FormControl>
-                                    <Input className="border-[#2B3139] bg-background/70 text-white" placeholder="https://youtube.com/..." value={field.value ?? ""} onChange={field.onChange} />
+                                    <Input placeholder="https://youtube.com/..." value={field.value ?? ""} onChange={field.onChange} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -728,9 +725,9 @@ export function PropertyForm({
                         name="tour_url"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Virtual Tour 360 (Kuula / Matterport)</FormLabel>
+                                <FormLabel>Tour virtual 360 (Kuula / Matterport)</FormLabel>
                                 <FormControl>
-                                    <Input className="border-[#2B3139] bg-background/70 text-white" placeholder="https://kuula.co/..." value={field.value ?? ""} onChange={field.onChange} />
+                                    <Input placeholder="https://kuula.co/..." value={field.value ?? ""} onChange={field.onChange} />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
@@ -739,7 +736,7 @@ export function PropertyForm({
                 </div>
                 </FormSection>
 
-                {/* ── Agent Assignment (Multi-select from registered agents) ── */}
+                {/* Agent Assignment (Multi-select from registered agents) */}
                 <FormSection
                     icon={UserRoundCheck}
                     title="Asignación de asesores"
@@ -805,7 +802,7 @@ export function PropertyForm({
                                     <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                                 </FormControl>
                                 <div className="space-y-1 leading-none">
-                                    <FormLabel>Cesión de Derechos</FormLabel>
+                                    <FormLabel>Cesión de derechos</FormLabel>
                                 </div>
                             </FormItem>
                         )}
@@ -813,7 +810,7 @@ export function PropertyForm({
                 </div>
                 </FormSection>
 
-                {/* ── Imágenes ── */}
+                {/* Imágenes */}
                 <FormSection
                     icon={ImageIcon}
                     title="Imágenes"
@@ -821,23 +818,29 @@ export function PropertyForm({
                 >
                 <div className="flex flex-col gap-4">
                     <FormLabel>Imágenes (JPG, PNG, WEBP)</FormLabel>
-                    <Input type="file" multiple accept="image/*" onChange={handleImageChange} className="cursor-pointer border-[#2B3139] bg-background/70 text-white file:mr-4 file:border-none file:bg-[var(--color-accent)] file:px-4 file:py-1 file:text-black hover:file:brightness-105" />
+                    <Input
+                        type="file"
+                        multiple
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        className="cursor-pointer file:mr-4 file:rounded-full file:border-none file:bg-primary file:px-4 file:py-1 file:text-xs file:font-medium file:text-primary-foreground hover:file:bg-primary-hover"
+                    />
                     <FormDescription>Se comprimirán automáticamente a WebP antes de subir.</FormDescription>
                     {imageFiles.length > 0 && (
                         <div className="grid gap-2 sm:grid-cols-2">
                             {imageFiles.map((file, i) => (
-                                <div key={`${file.name}-${i}`} className="flex min-w-0 items-center gap-3 border border-[#2B3139] bg-[#1E2329] p-3">
-                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--color-accent)]/10 text-[var(--color-accent)]">
+                                <div key={`${file.name}-${i}`} className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-surface p-3">
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                         <ImageIcon className="h-4 w-4" />
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                        <p className="truncate text-sm text-white">{file.name}</p>
-                                        <p className="text-xs text-white/40">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                                        <p className="truncate text-sm text-foreground">{file.name}</p>
+                                        <p className="text-xs text-muted-foreground tabular-nums">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
                                     </div>
                                     <button
                                         type="button"
                                         onClick={() => removeImageFile(i)}
-                                        className="flex h-8 w-8 shrink-0 items-center justify-center text-white/45 hover:text-red-400"
+                                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                                         aria-label={`Quitar ${file.name}`}
                                     >
                                         <X className="h-4 w-4" />
@@ -849,20 +852,20 @@ export function PropertyForm({
                 </div>
                 </FormSection>
 
-                {/* ── Documentos PDF (múltiples) ── */}
+                {/* Documentos PDF (múltiples) */}
                 <FormSection
                     icon={FileText}
                     title="Documentos"
                     description="Agrega PDFs visibles en la ficha pública, pero protegidos antes de abrirlos."
                 >
                 <div className="flex flex-col gap-4">
-                    <FormLabel>Documentos (PDF) — Ficha técnica, escrituras, avalúos, etc.</FormLabel>
+                    <FormLabel>Documentos (PDF): ficha técnica, escrituras, avalúos</FormLabel>
                     <Input
                         type="file"
                         multiple
                         accept="application/pdf"
                         onChange={handlePdfChange}
-                        className="cursor-pointer border-[#2B3139] bg-background/70 text-white file:mr-4 file:border-none file:bg-white file:px-4 file:py-1 file:text-black hover:file:brightness-95"
+                        className="cursor-pointer file:mr-4 file:rounded-full file:border-none file:bg-foreground file:px-4 file:py-1 file:text-xs file:font-medium file:text-background hover:file:bg-foreground/90"
                     />
                     <FormDescription>
                         Los nombres serán visibles para el prospecto. El archivo se entrega solo después de NDA, aviso y validación por WhatsApp.
@@ -870,24 +873,25 @@ export function PropertyForm({
 
                     {/* PDF entries list with editable labels */}
                     {pdfEntries.length > 0 && (
-                        <div className="space-y-2 mt-3">
+                        <div className="mt-3 space-y-2">
                             {pdfEntries.map((entry, i) => (
-                                <div key={i} className="grid gap-2 border border-[#2B3139] bg-[#1E2329] p-3 sm:grid-cols-[minmax(0,1fr)_180px_32px] sm:items-center">
-                                    <span className="min-w-0 flex-1 truncate text-xs text-white/50">
+                                <div key={i} className="grid gap-2 rounded-xl border border-border bg-surface p-3 sm:grid-cols-[minmax(0,1fr)_180px_32px] sm:items-center">
+                                    <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
                                         {entry.file.name}
                                     </span>
                                     <Input
                                         value={entry.label}
                                         onChange={e => updatePdfLabel(i, e.target.value)}
-                                        placeholder="Ej. Ficha Técnica"
-                                        className="h-8 w-full border-[#2B3139] bg-background/70 text-xs text-white"
+                                        placeholder="Ej. Ficha técnica"
+                                        className="h-8 w-full text-xs"
                                     />
                                     <button
                                         type="button"
+                                        aria-label={`Quitar ${entry.file.name}`}
                                         onClick={() => removePdfEntry(i)}
-                                        className="flex min-h-[32px] min-w-[32px] items-center justify-center p-1 text-white/45 hover:text-red-400"
+                                        className="flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full p-1 text-muted-foreground transition-colors hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                                     >
-                                        <X className="w-4 h-4" />
+                                        <X className="h-4 w-4" />
                                     </button>
                                 </div>
                             ))}
@@ -896,7 +900,7 @@ export function PropertyForm({
                 </div>
                 </FormSection>
 
-                {/* ── Preguntas frecuentes: checklist + edición del catálogo global ── */}
+                {/* Preguntas frecuentes: checklist + edición del catálogo global */}
                 <FormSection
                     icon={HelpCircle}
                     title="Preguntas frecuentes"
@@ -904,18 +908,18 @@ export function PropertyForm({
                 >
                     <div className="space-y-3">
                         <div className="flex items-center justify-between gap-3">
-                            <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-white/50">
+                            <span className="text-xs font-medium text-muted-foreground">
                                 Seleccionadas
                             </span>
                             <span
-                                className={`font-display text-sm font-bold tabular-nums ${
+                                className={`text-sm font-semibold tabular-nums ${
                                     faqIds.length > 0 && faqIds.length < FAQ_MIN
-                                        ? "text-red-400"
-                                        : "text-[var(--color-accent)]"
+                                        ? "text-destructive"
+                                        : "text-primary"
                                 }`}
                             >
                                 {faqIds.length} / {FAQ_MAX}
-                                <span className="ml-2 font-normal text-white/40">
+                                <span className="ml-2 font-normal text-ink-tertiary">
                                     (mínimo {FAQ_MIN})
                                 </span>
                             </span>
@@ -932,9 +936,9 @@ export function PropertyForm({
                                     return (
                                         <li
                                             key={item.id}
-                                            className="space-y-3 border border-[var(--color-accent)]/40 bg-[var(--color-accent)]/[0.05] p-3.5"
+                                            className="space-y-3 rounded-xl border border-primary/40 bg-primary/5 p-3.5"
                                         >
-                                            <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--color-accent)]">
+                                            <p className="text-xs font-medium text-primary">
                                                 Editando · aplica a todas las propiedades
                                             </p>
                                             <Input
@@ -942,7 +946,6 @@ export function PropertyForm({
                                                 onChange={(e) => setFaqDraft((d) => ({ ...d, q: e.target.value }))}
                                                 placeholder="Pregunta"
                                                 aria-label="Pregunta"
-                                                className="border-[#2B3139] bg-background/70 text-white"
                                             />
                                             <Textarea
                                                 value={faqDraft.a}
@@ -950,14 +953,12 @@ export function PropertyForm({
                                                 placeholder="Respuesta"
                                                 aria-label="Respuesta"
                                                 rows={3}
-                                                className="border-[#2B3139] bg-background/70 text-white"
                                             />
                                             <div className="flex flex-wrap gap-2">
                                                 <Button
                                                     type="button"
                                                     onClick={saveEditFaq}
                                                     disabled={savingCatalog}
-                                                    className="brushed-gold rounded-lg font-bold"
                                                 >
                                                     {savingCatalog ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Check className="mr-2 h-4 w-4" />}
                                                     Guardar
@@ -967,7 +968,6 @@ export function PropertyForm({
                                                     variant="outline"
                                                     onClick={cancelEditFaq}
                                                     disabled={savingCatalog}
-                                                    className="rounded-full border-[#2B3139] bg-[#1E2329] text-white"
                                                 >
                                                     Cancelar
                                                 </Button>
@@ -976,7 +976,7 @@ export function PropertyForm({
                                                     variant="outline"
                                                     onClick={() => deleteCatalogItem(item.id)}
                                                     disabled={savingCatalog}
-                                                    className="rounded-full border-red-400/30 bg-red-500/[0.06] text-red-400 hover:bg-red-500/10"
+                                                    className="border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20"
                                                 >
                                                     <Trash2 className="mr-2 h-4 w-4" />
                                                     Eliminar
@@ -989,12 +989,12 @@ export function PropertyForm({
                                 return (
                                     <li
                                         key={item.id}
-                                        className={`flex items-start gap-3 border p-3.5 transition-colors ${
+                                        className={`flex items-start gap-3 rounded-xl border p-3.5 transition-colors ${
                                             checked
-                                                ? "border-[var(--color-accent)]/40 bg-[var(--color-accent)]/[0.06]"
+                                                ? "border-primary/40 bg-primary/5"
                                                 : disabled
-                                                  ? "border-[#2B3139] bg-[#1E2329] opacity-45"
-                                                  : "border-[#2B3139] bg-[#1E2329]"
+                                                  ? "border-border bg-surface opacity-45"
+                                                  : "border-border bg-surface"
                                         }`}
                                     >
                                         <Checkbox
@@ -1006,10 +1006,10 @@ export function PropertyForm({
                                             id={`faq-${item.id}`}
                                         />
                                         <label htmlFor={`faq-${item.id}`} className="min-w-0 flex-1 cursor-pointer">
-                                            <span className="block text-sm font-semibold text-white">
+                                            <span className="block text-sm font-medium text-foreground">
                                                 {item.q}
                                             </span>
-                                            <span className="mt-1 block text-[13px] leading-relaxed text-white/50">
+                                            <span className="mt-1 block text-[13px] leading-relaxed text-muted-foreground">
                                                 {item.a}
                                             </span>
                                         </label>
@@ -1017,7 +1017,7 @@ export function PropertyForm({
                                             type="button"
                                             onClick={() => startEditFaq(item)}
                                             aria-label={`Editar: ${item.q}`}
-                                            className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#2B3139] text-white/50 transition-colors hover:border-[var(--color-accent)]/40 hover:text-[var(--color-accent)]"
+                                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border-strong bg-card text-muted-foreground transition-colors hover:border-border-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                                         >
                                             <Pencil className="h-3.5 w-3.5" />
                                         </button>
@@ -1031,7 +1031,7 @@ export function PropertyForm({
                             variant="outline"
                             onClick={addCatalogItem}
                             disabled={savingCatalog || editingFaqId !== null}
-                            className="w-full rounded-full border-[#2B3139] bg-[#1E2329] text-white sm:w-auto"
+                            className="w-full sm:w-auto"
                         >
                             <Plus className="mr-2 h-4 w-4" />
                             Agregar pregunta al catálogo
@@ -1039,13 +1039,13 @@ export function PropertyForm({
                     </div>
                 </FormSection>
 
-                <div className={`${adminCardClass} sticky bottom-3 z-10 flex flex-col gap-4 p-3 shadow-2xl shadow-black/30 sm:flex-row`}>
-                    <Button type="button" variant="outline" onClick={() => router.push('/admin/properties')} className="order-last w-full rounded-full border-[#2B3139] bg-[#1E2329] text-white sm:order-first sm:w-auto">
+                <div className={`${adminCardClass} sticky bottom-3 z-10 flex flex-col gap-4 p-3 shadow-2xl shadow-black/40 sm:flex-row`}>
+                    <Button type="button" variant="outline" onClick={() => router.push('/admin/properties')} className="order-last w-full sm:order-first sm:w-auto">
                         Cancelar
                     </Button>
-                    <Button type="submit" disabled={isSubmitting} className="brushed-gold w-full flex-1 rounded-lg font-bold sm:w-auto">
+                    <Button type="submit" disabled={isSubmitting} className="w-full flex-1 sm:w-auto">
                         {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <UploadCloud className="mr-2 h-4 w-4" />}
-                        {isSubmitting ? "Guardando y subiendo archivos..." : "Guardar Propiedad"}
+                        {isSubmitting ? "Guardando y subiendo archivos..." : "Guardar propiedad"}
                     </Button>
                 </div>
             </form>

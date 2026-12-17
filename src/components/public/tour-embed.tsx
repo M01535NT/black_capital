@@ -29,9 +29,9 @@ export function TourEmbed({ urls, bare = false }: TourEmbedProps) {
         <section className="space-y-5">
             {!bare && (
                 <div className="flex items-center gap-3">
-                    <span className="h-px w-10 bg-[var(--color-accent)]/60" aria-hidden="true" />
-                    <h2 className="property-tag-type text-white/48">
-                        Recorrido Virtual 360°
+                    <span className="h-px w-8 bg-primary/60" aria-hidden="true" />
+                    <h2 className="text-sm font-medium text-muted-foreground">
+                        Recorrido virtual 360°
                     </h2>
                 </div>
             )}
@@ -39,7 +39,7 @@ export function TourEmbed({ urls, bare = false }: TourEmbedProps) {
                 {validUrls.map((embedUrl, i) => (
                     <div
                         key={i}
-                        className="aspect-video w-full overflow-hidden border border-[#212121] bg-[#141414]"
+                        className="aspect-video w-full overflow-hidden rounded-2xl border border-border bg-card"
                     >
                         <iframe
                             src={embedUrl}

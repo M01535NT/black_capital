@@ -59,16 +59,16 @@ export default async function AgentDetailPage({
     return (
         <div className="mx-auto w-full max-w-5xl space-y-6">
             {/* Back + Actions */}
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                    <Link href="/admin/agents">
-                        <Button variant="outline" size="icon" className="h-8 w-8 border-[#2B3139] bg-[#1E2329] text-white/70 hover:text-[var(--color-accent)]">
+                    <Link href="/admin/agents" aria-label="Volver al equipo">
+                        <Button variant="outline" size="icon" className="h-9 w-9 rounded-full">
                             <ChevronLeft className="h-4 w-4" />
                         </Button>
                     </Link>
                     <div>
-                        <h2 className="text-display-3 font-display text-3xl font-semibold uppercase tracking-display text-white">{agent.full_name}</h2>
-                        <p className="text-white/50">
+                        <h1 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">{agent.full_name}</h1>
+                        <p className="text-sm text-muted-foreground">
                             Registrado {new Date(agent.created_at).toLocaleDateString("es-MX", { month: "long", year: "numeric" })}
                         </p>
                     </div>
@@ -79,33 +79,33 @@ export default async function AgentDetailPage({
                         <AgentDeleteButton agentId={id} agentName={agent.full_name} />
                     )}
                     <Link href={`/admin/agents/${id}/edit`}>
-                        <Button variant="outline" className="gap-2 border-[#2B3139] bg-[#1E2329] text-white hover:text-[var(--color-accent)]">
-                            <Edit className="w-4 h-4" /> Editar Datos
+                        <Button variant="outline" className="gap-2">
+                            <Edit className="h-4 w-4" /> Editar datos
                         </Button>
                     </Link>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 {/* Agent Profile Card */}
                 <div className="lg:col-span-1">
                     <div className={`${adminCardClass} space-y-5 p-6`}>
                         {/* Avatar */}
                         <div className="flex flex-col items-center text-center">
-                            <div className="w-24 h-24 rounded-full bg-[var(--color-accent)]/10 flex items-center justify-center text-[var(--color-accent)] text-3xl font-bold border-2 border-[var(--color-accent)]/20 overflow-hidden mb-4">
+                            <div className="mb-4 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-2 border-primary/25 bg-primary/10 text-3xl font-semibold text-primary">
                                 {agent.photo_url ? (
                                     <Image
                                         src={agent.photo_url}
                                         alt={agent.full_name}
                                         width={96}
                                         height={96}
-                                        className="w-full h-full object-cover"
+                                        className="h-full w-full object-cover"
                                     />
                                 ) : (
                                     agent.full_name.charAt(0).toUpperCase()
                                 )}
                             </div>
-                            <h3 className="text-xl font-bold text-white">{agent.full_name}</h3>
+                            <h2 className="text-xl font-medium text-foreground">{agent.full_name}</h2>
                             <Badge
                                 variant="outline"
                                 className={`${agent.is_active ? adminBadgeAccentClass : adminBadgeMutedClass} mt-2`}
@@ -115,27 +115,27 @@ export default async function AgentDetailPage({
                         </div>
 
                         {/* Contact */}
-                        <div className="space-y-3 border-t border-[#2B3139] pt-3">
+                        <div className="space-y-3 border-t border-border pt-3">
                             {agent.email && (
                                 <a href={`mailto:${agent.email}`}
-                                    className="flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-[var(--color-accent)]"
+                                    className="flex items-center gap-3 text-sm text-ink-body transition-colors hover:text-primary"
                                 >
-                                    <Mail className="w-4 h-4 text-[var(--color-accent)]" />
+                                    <Mail className="h-4 w-4 text-primary" />
                                     {agent.email}
                                 </a>
                             )}
                             {agent.phone && (
                                 <a href={`https://wa.me/${agent.phone.replace(/[^0-9]/g, "")}`}
                                     target="_blank" rel="noopener noreferrer"
-                                    className="flex items-center gap-3 text-sm text-white/70 transition-colors hover:text-[var(--color-accent)]"
+                                    className="flex items-center gap-3 text-sm text-ink-body transition-colors hover:text-primary"
                                 >
-                                    <Phone className="w-4 h-4 text-[var(--color-accent)]" />
+                                    <Phone className="h-4 w-4 text-primary" />
                                     {agent.phone}
                                 </a>
                             )}
                             {agent.license_number && (
-                                <div className="flex items-center gap-3 text-sm text-white/70">
-                                    <Shield className="w-4 h-4 text-[var(--color-accent)]" />
+                                <div className="flex items-center gap-3 text-sm text-ink-body">
+                                    <Shield className="h-4 w-4 text-primary" />
                                     Cédula: {agent.license_number}
                                 </div>
                             )}
@@ -143,29 +143,29 @@ export default async function AgentDetailPage({
 
                         {/* Bio */}
                         {agent.bio && (
-                            <div className="border-t border-[#2B3139] pt-3">
-                                <p className="text-sm leading-relaxed text-white/60">{agent.bio}</p>
+                            <div className="border-t border-border pt-3">
+                                <p className="text-sm leading-relaxed text-muted-foreground">{agent.bio}</p>
                             </div>
                         )}
                     </div>
                 </div>
 
                 {/* Assigned Properties */}
-                <div className="lg:col-span-2 space-y-4">
-                    <div className="flex items-center justify-between">
-                        <h3 className="flex items-center gap-2 text-lg font-bold text-white">
-                            <Building2 className="w-5 h-5 text-[var(--color-accent)]" />
-                            Inventario Asignado ({properties.length})
-                        </h3>
+                <div className="space-y-4 lg:col-span-2">
+                    <div className="flex items-center justify-between gap-4">
+                        <h2 className="flex items-center gap-2 text-lg font-medium text-foreground">
+                            <Building2 className="h-5 w-5 text-primary" />
+                            Inventario asignado ({properties.length})
+                        </h2>
                         <AssignPropertiesButton agentId={id} assignedIds={propertyIds} />
                     </div>
 
                     {properties.length === 0 ? (
                         <div className={`${adminCardClass} p-8 text-center`}>
-                            <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-[var(--color-accent)]/5 flex items-center justify-center">
-                                <Building2 className="w-6 h-6 text-[var(--color-accent)]/50" />
+                            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                                <Building2 className="h-6 w-6 text-primary" />
                             </div>
-                            <p className="mb-4 text-sm text-white/50">
+                            <p className="mb-4 text-sm text-muted-foreground">
                                 Este agente no tiene propiedades asignadas aún.
                             </p>
                             <AssignPropertiesButton agentId={id} assignedIds={propertyIds} />
@@ -177,44 +177,44 @@ export default async function AgentDetailPage({
                                     key={prop.id}
                                     href={`/inventario/${prop.slug || prop.id}`}
                                     target="_blank"
-                                    className="group flex items-center gap-4 border border-[#2B3139] bg-[#1E2329] p-4 transition-colors hover:border-[var(--color-accent)]/25"
+                                    className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-border-hover hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                                 >
                                     {/* Thumbnail */}
-                                    <div className="h-16 w-16 shrink-0 overflow-hidden border border-[#2B3139] bg-[#1E2329]">
+                                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border bg-surface">
                                         {prop.cover_image ? (
                                             <Image
                                                 src={prop.cover_image}
                                                 alt={prop.title || "Propiedad"}
                                                 width={64}
                                                 height={64}
-                                                className="w-full h-full object-cover"
+                                                className="h-full w-full object-cover"
                                             />
                                         ) : (
-                                            <div className="flex h-full w-full items-center justify-center text-white/20">
-                                                <Building2 className="w-5 h-5" />
+                                            <div className="flex h-full w-full items-center justify-center text-ink-tertiary">
+                                                <Building2 className="h-5 w-5" />
                                             </div>
                                         )}
                                     </div>
 
                                     {/* Info */}
-                                    <div className="flex-1 min-w-0">
-                                        <p className="truncate font-bold text-white transition-colors group-hover:text-[var(--color-accent)]">
+                                    <div className="min-w-0 flex-1">
+                                        <p className="truncate font-medium text-foreground transition-colors group-hover:text-primary">
                                             {prop.title}
                                         </p>
-                                        <div className="mt-1 flex items-center gap-2 text-xs text-white/50">
-                                            <Badge variant="outline" className="h-auto border-[#2B3139] bg-[#1E2329] px-1.5 py-0 text-caption text-white/60">
+                                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                                            <Badge variant="outline" className="h-auto border-border-strong bg-surface px-2 py-0.5 text-xs text-ink-body">
                                                 {prop.business_type}
                                             </Badge>
-                                            <Badge variant="outline" className="h-auto border-[#2B3139] bg-[#1E2329] px-1.5 py-0 text-caption text-white/60">
+                                            <Badge variant="outline" className="h-auto border-border-strong bg-surface px-2 py-0.5 text-xs text-ink-body">
                                                 {prop.property_use}
                                             </Badge>
-                                            <span className="text-[var(--color-accent)] font-numerics font-bold">
+                                            <span className="font-semibold tabular-nums text-primary">
                                                 {formatPrice(prop.price, prop.currency)}
                                             </span>
                                         </div>
                                     </div>
 
-                                    <ExternalLink className="w-4 h-4 shrink-0 text-white/50 transition-colors group-hover:text-[var(--color-accent)]" />
+                                    <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
                                 </Link>
                             ))}
                         </div>

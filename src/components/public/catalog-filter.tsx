@@ -4,9 +4,10 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, usePathname } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { PropertyCard, type PropertyCardData } from "@/components/property/PropertyCard";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { CatalogToolbar, type View } from "./catalog/CatalogToolbar";
 import { filterProperties } from "./catalog/filter-properties";
 import { QuickFilters } from "./catalog/QuickFilters";
@@ -29,7 +30,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function CatalogFilter({ properties }: { properties: PropertyCardData[] }) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const filters = useMemo(() => parseFilters(searchParams), [searchParams]);
   const [view, setView] = useState<View>("grid");
@@ -39,8 +40,7 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
 
   const filtersKey = serializeFilters(filters);
 
-  // Reinicia la paginación al cambiar los filtros (ajuste de estado en render,
-  // patrón sancionado por React; evita un effect con setState en cascada).
+  // Reinicia la paginación al cambiar los filtros
   const [pagedKey, setPagedKey] = useState(filtersKey);
   if (pagedKey !== filtersKey) {
     setPagedKey(filtersKey);
@@ -92,7 +92,7 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
       <div className="mx-auto max-w-[84rem] px-6 pb-16 pt-6 sm:px-10 lg:px-16">
         <QuickFilters filters={filters} onUpdate={update} />
         {!filters.moneda && (filters.precioMin || filters.precioMax || filters.orden.startsWith("price_")) && (
-          <p role="status" className="mb-6 text-body-sm gold-ink">
+          <p role="status" className="mb-6 text-body-sm text-primary">
             Elige MXN o USD para aplicar el rango u ordenar por precio.
           </p>
         )}
@@ -106,26 +106,26 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
           <motion.div
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="rounded-3xl border border-[#212121] bg-[#111111] px-6 py-16 text-center"
+            className="rounded-3xl border border-border bg-surface-subtle px-6 py-16 text-center"
           >
-            <div className="gold-gradient mx-auto mb-5 flex size-16 items-center justify-center rounded-full text-[#090909]">
-              <Search className="size-6" aria-hidden="true" />
+            <div className="mx-auto mb-5 flex size-14 items-center justify-center rounded-full border border-border-strong bg-surface text-primary">
+              <Search className="size-5" aria-hidden="true" />
             </div>
-            <h2 className="mb-3 text-display-4 text-[#F5F5F5]">No encontramos coincidencias</h2>
-            <p className="mx-auto mb-8 max-w-md text-body text-[#9E9E9E]">
+            <h2 className="mb-3 text-display-3 text-foreground">No encontramos coincidencias</h2>
+            <p className="mx-auto mb-8 max-w-md text-body-sm text-muted-foreground">
               Ajusta los filtros o comparte tu búsqueda con un asesor para preparar opciones similares.
             </p>
             <div className="flex flex-col justify-center gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={clearAll}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#2A2A2A] bg-[#181818] px-6 property-tag-type text-[#E5E5E5] transition-colors duration-200 ease-out hover:border-[#3A3A3A] hover:text-white"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface px-6 text-sm font-medium text-foreground transition-[border-color,background-color,transform] duration-180 ease-out hover:border-border-hover hover:bg-surface-elevated active:scale-[0.97]"
               >
                 Limpiar filtros
               </button>
               <Link
                 href={`/contacto?interes=inventario${filters.q ? `&busqueda=${encodeURIComponent(filters.q)}` : ""}`}
-                className="brushed-gold premium-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 active:scale-[0.98]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-on-primary transition-[background-color,transform] duration-180 ease-out hover:bg-primary-hover active:scale-[0.97]"
               >
                 Hablar con asesor
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -144,9 +144,9 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
               {visible.map((property, i) => (
                 <motion.div
                   key={property.id}
-                  initial={reduce ? false : { opacity: 0, y: 16 }}
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: (i % PAGE_SIZE) * 0.04, ease: EASE }}
+                  transition={{ duration: 0.3, delay: (i % PAGE_SIZE) * 0.03, ease: EASE }}
                 >
                   {view === "grid" ? (
                     <PropertyCard property={property} disableMotion priority={i < 3} />
@@ -162,10 +162,10 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
                 <button
                   type="button"
                   onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
-                  className="group inline-flex min-h-12 items-center gap-3 rounded-full border border-[#212121] bg-[#141414] px-8 property-tag-type text-[#E5E5E5] transition-colors duration-200 ease-out hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white active:scale-[0.98]"
+                  className="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-border-strong bg-card px-7 text-sm font-medium text-foreground transition-[border-color,background-color,transform] duration-180 ease-out hover:border-border-hover hover:bg-surface active:scale-[0.97]"
                 >
                   Cargar más
-                  <span className="font-mono text-[#757575] group-hover:text-[#9E9E9E]">
+                  <span className="tabular-nums text-ink-tertiary group-hover:text-muted-foreground">
                     ({remaining})
                   </span>
                 </button>
@@ -183,7 +183,7 @@ export function CatalogFilter({ properties }: { properties: PropertyCardData[] }
             event.preventDefault();
             filterButtonRef.current?.focus();
           }}
-          className="w-[88%] border-l border-[#212121] bg-[#090909] sm:max-w-md"
+          className="w-[88%] border-l border-border bg-background sm:max-w-md"
         >
           <FilterPanel
             filters={filters}

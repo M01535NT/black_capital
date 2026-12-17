@@ -19,7 +19,7 @@ export function AdminTooltip({ label, children }: { label: string; children: Rea
       {child}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 whitespace-nowrap border border-[#2B3139] bg-[#0B0E11] px-2.5 py-1.5 text-[11px] font-semibold text-white/70 opacity-0 shadow-2xl transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-border-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-medium text-foreground opacity-0 shadow-xl transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
       >
         {label}
       </span>

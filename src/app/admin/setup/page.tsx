@@ -74,37 +74,62 @@ export default function AdminSetupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background p-4">
       {hasAdmin ? (
-        <div className="w-full max-w-md space-y-4 border border-[#2B3139] bg-[#1E2329] p-6 text-center">
-          <p className="text-sm text-white/60">Esta pantalla solo sirve para crear el primer administrador.</p>
-          <p className="text-xs text-white/45">Si tu acceso es para agente o asesor, pide invitación desde un admin activo.</p>
-          <p className="text-xs text-white/45">La invitación generará acceso al panel y te permitirá registrarte con tu contraseña.</p>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <Link href="/admin/login?from=%2Fadmin%2Fusers" className="inline-flex min-h-10 items-center justify-center rounded-full bg-[var(--color-accent)] px-5 text-sm font-bold text-black">
+        <div className="w-full max-w-md space-y-4 rounded-2xl border border-border bg-card p-6 text-center sm:p-7">
+          <p className="text-sm text-foreground">
+            Esta pantalla solo sirve para crear el primer administrador.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Si tu acceso es para agente o asesor, pide invitación desde un admin activo.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            La invitación generará acceso al panel y te permitirá registrarte con tu contraseña.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <Link
+              href="/admin/login?from=%2Fadmin%2Fusers"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover"
+            >
               Ir al login
             </Link>
           </div>
         </div>
       ) : hasAdmin === null ? (
-        <div className="border border-[#2B3139] bg-[#1E2329] p-6 text-center text-white/55">Verificando configuración del panel…</div>
+        <div className="rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
+          Verificando configuración del panel...
+        </div>
       ) : (
-        <form onSubmit={handleSubmit} className="w-full max-w-md space-y-4 border border-[#2B3139] bg-[#1E2329] p-6">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/10">
-          <ShieldCheck className="h-5 w-5 text-[var(--color-accent)]" />
-        </div>
-        <div className="text-center">
-          <h1 className="font-display text-xl font-bold uppercase tracking-[0.04em] text-white">Invitación de administrador</h1>
-          <p className="mt-2 text-sm text-white/50">Usa este formulario solo si aún no existe ningún administrador.</p>
-        </div>
-        <Input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Nombre completo" className="border-[#2B3139] bg-background/70 text-white" />
-        <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="correo@empresa.com" className="border-[#2B3139] bg-background/70 text-white" />
-        <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña inicial" className="border-[#2B3139] bg-background/70 text-white" />
-        <Input type="password" value={setupToken} onChange={(e) => setSetupToken(e.target.value)} placeholder="Token de setup" className="border-[#2B3139] bg-background/70 text-white" />
-        {error && <p className="bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>}
-        <Button disabled={loading || !fullName || !email || password.length < 8 || !setupToken} className="brushed-gold w-full rounded-lg font-bold">
-          {loading ? "Creando..." : "Crear administrador inicial"}
-        </Button>
+        <form
+          onSubmit={handleSubmit}
+          className="w-full max-w-md space-y-4 rounded-2xl border border-border bg-card p-6 sm:p-7"
+        >
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border-strong bg-surface text-primary">
+            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div className="text-center">
+            <h1 className="text-xl font-medium tracking-[-0.02em] text-foreground">
+              Invitación de administrador
+            </h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Usa este formulario solo si aún no existe ningún administrador.
+            </p>
+          </div>
+          <Input value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Nombre completo" aria-label="Nombre completo" className="bg-background" />
+          <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="correo@empresa.com" aria-label="Correo electrónico" className="bg-background" />
+          <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Contraseña inicial" aria-label="Contraseña inicial" className="bg-background" />
+          <Input type="password" value={setupToken} onChange={(e) => setSetupToken(e.target.value)} placeholder="Token de setup" aria-label="Token de setup" className="bg-background" />
+          {error && (
+            <p role="alert" className="rounded-xl border border-error/30 bg-error/10 px-3.5 py-2.5 text-sm text-foreground">
+              {error}
+            </p>
+          )}
+          <Button
+            disabled={loading || !fullName || !email || password.length < 8 || !setupToken}
+            className="min-h-11 w-full"
+          >
+            {loading ? "Creando..." : "Crear administrador inicial"}
+          </Button>
         </form>
       )}
     </div>

@@ -31,21 +31,20 @@ export function FavoriteButton({
   if (variant === "pill") {
     return (
       <button
+        type="button"
         onClick={handleClick}
         className={cn(
-          "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 property-tag-type transition-colors",
+          "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
           active
-            ? "border-[var(--color-accent)]/35 bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
-            : "border-[#212121] bg-[#141414] text-[#9E9E9E] hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white",
+            ? "border-primary/40 bg-primary/10 text-primary"
+            : "border-border bg-card text-muted-foreground hover:border-border-strong hover:bg-surface hover:text-foreground",
           !hydrated && "opacity-0",
-          className
+          className,
         )}
         aria-label={active ? "Quitar de favoritos" : "Agregar a favoritos"}
         aria-pressed={active}
       >
-        <Heart
-          className={cn("w-4 h-4", active && "fill-current")}
-        />
+        <Heart className={cn("h-4 w-4", active && "fill-current")} aria-hidden="true" />
         {active ? "Guardado" : "Guardar"}
       </button>
     );
@@ -53,23 +52,18 @@ export function FavoriteButton({
 
   return (
     <button
+      type="button"
       onClick={handleClick}
       className={cn(
-        "flex items-center justify-center w-10 h-10 rounded-full transition-all",
-        "bg-[#090909]/75 backdrop-blur-md border border-[#212121]",
-        "hover:bg-[#181818] hover:border-[#2A2A2A]",
-        active
-          ? "text-red-400"
-          : "text-white/80",
+        "flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/80 backdrop-blur-md transition-[background-color,border-color,color,transform] duration-150 ease-out hover:border-border-strong hover:bg-surface active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        active ? "text-error" : "text-foreground",
         !hydrated && "opacity-0",
-        className
+        className,
       )}
       aria-label={active ? "Quitar de favoritos" : "Agregar a favoritos"}
       aria-pressed={active}
     >
-      <Heart
-        className={cn("w-5 h-5 transition-colors", active && "fill-current")}
-      />
+      <Heart className={cn("h-4 w-4 transition-colors", active && "fill-current")} aria-hidden="true" />
     </button>
   );
 }

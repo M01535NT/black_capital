@@ -127,10 +127,10 @@ export function DataTable<TData extends object>({
     return (
         <div>
             {/* Search + Filters Bar */}
-            <div className="flex flex-wrap items-center gap-3 border-b border-[#2B3139] p-4">
+            <div className="flex flex-wrap items-center gap-3 border-b border-border p-4">
                 {/* Search */}
-                <div className="relative flex-1 min-w-[200px] max-w-sm">
-                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50" />
+                <div className="relative min-w-[200px] max-w-sm flex-1">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
                         placeholder={searchPlaceholder}
                         value={globalSearch}
@@ -138,14 +138,16 @@ export function DataTable<TData extends object>({
                             setGlobalSearch(e.target.value);
                             setPagination(prev => ({ ...prev, pageIndex: 0 }));
                         }}
-                        className="h-10 border-[#2B3139] bg-background/70 pl-9 text-sm text-white placeholder:text-white/35 focus-visible:border-[var(--color-accent)] focus-visible:ring-0"
+                        className="h-10 pl-9 pr-8 text-sm"
                     />
                     {globalSearch && (
                         <button
+                            type="button"
+                            aria-label="Limpiar búsqueda"
                             onClick={() => setGlobalSearch("")}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-white/45 hover:text-white"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                         >
-                            <X className="w-3.5 h-3.5" />
+                            <X className="h-3.5 w-3.5" />
                         </button>
                     )}
                 </div>
@@ -172,15 +174,17 @@ export function DataTable<TData extends object>({
                 {/* Clear filters */}
                 {hasActiveFilters && (
                     <button
+                        type="button"
                         onClick={clearFilters}
-                        className="gold-ink ml-auto text-caption transition-colors hover:text-white"
+                        className="ml-auto text-xs font-medium text-primary transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                     >
                         Limpiar filtros
                     </button>
                 )}
                 <button
+                    type="button"
                     onClick={exportCsv}
-                    className="inline-flex items-center gap-2 text-caption text-white/45 transition-colors hover:text-white"
+                    className="inline-flex h-9 items-center gap-2 rounded-full border border-border-strong bg-surface px-3.5 text-xs font-medium text-ink-body transition-colors hover:border-border-hover hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 >
                     <Download className="h-3.5 w-3.5" />
                     Exportar
@@ -192,9 +196,9 @@ export function DataTable<TData extends object>({
                 <Table>
                     <TableHeader>
                         {table.getHeaderGroups().map((headerGroup) => (
-                            <TableRow key={headerGroup.id} className="border-[#2B3139] hover:bg-transparent">
+                            <TableRow key={headerGroup.id} className="border-border hover:bg-transparent">
                             {headerGroup.headers.map((header) => (
-                                <TableHead key={header.id} className="text-caption text-white/42">
+                                <TableHead key={header.id} className="text-xs font-medium text-muted-foreground">
                                     {header.isPlaceholder
                                         ? null
                                         : flexRender(header.column.columnDef.header, header.getContext())}
@@ -209,7 +213,7 @@ export function DataTable<TData extends object>({
                                 <TableRow
                                     key={row.id}
                                     data-state={row.getIsSelected() && "selected"}
-                                    className="border-[#2B3139] hover:bg-[#1E2329]"
+                                    className="border-border hover:bg-surface/60"
                                 >
                                     {row.getVisibleCells().map((cell) => (
                                         <TableCell key={cell.id}>
@@ -221,7 +225,7 @@ export function DataTable<TData extends object>({
                         ) : (
                             <TableRow>
                                 <TableCell colSpan={columns.length} className="h-32 text-center">
-                                    <div className="text-body-sm text-white/50">
+                                    <div className="text-sm text-muted-foreground">
                                         {hasActiveFilters
                                             ? "Sin resultados para los filtros actuales."
                                             : "No hay datos disponibles."}
@@ -234,8 +238,8 @@ export function DataTable<TData extends object>({
             </div>
 
             {/* Footer: Count + Pagination */}
-            <div className="flex items-center justify-between border-t border-[#2B3139] px-4 py-3">
-                <span className="text-xs text-white/45">
+            <div className="flex items-center justify-between border-t border-border px-4 py-3">
+                <span className="text-xs text-muted-foreground tabular-nums">
                     {filteredData.length} registro{filteredData.length !== 1 ? "s" : ""}
                     {filteredData.length !== data.length && (
                         <> de {data.length} totales</>
@@ -247,19 +251,19 @@ export function DataTable<TData extends object>({
                         size="sm"
                         onClick={() => table.previousPage()}
                         disabled={!table.getCanPreviousPage()}
-                        className="h-8 border-[#2B3139] bg-[#1E2329] px-3 text-caption text-white/65"
+                        className="h-8 px-3 text-xs"
                     >
                         Anterior
                     </Button>
-                    <span className="px-1 text-body-sm text-white/45">
-                        {table.getState().pagination.pageIndex + 1} / {table.getPageCount()}
+                    <span className="px-1 text-xs text-muted-foreground tabular-nums">
+                        {table.getState().pagination.pageIndex + 1} / {Math.max(table.getPageCount(), 1)}
                     </span>
                     <Button
                         variant="outline"
                         size="sm"
                         onClick={() => table.nextPage()}
                         disabled={!table.getCanNextPage()}
-                        className="h-8 border-[#2B3139] bg-[#1E2329] px-3 text-caption text-white/65"
+                        className="h-8 px-3 text-xs"
                     >
                         Siguiente
                     </Button>
@@ -268,8 +272,6 @@ export function DataTable<TData extends object>({
         </div>
     );
 }
-
-// ── Filter Dropdown subcomponent ──────────────────────────────────
 
 function FilterDropdown({
     filter,
@@ -287,41 +289,44 @@ function FilterDropdown({
     return (
         <div className="relative">
             <button
+                type="button"
                 onClick={onToggle}
                 className={cn(
-                    "flex items-center gap-1.5 border px-3 py-2 text-caption transition-all",
+                    "flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                     current
-                        ? "gold-gradient border-[var(--color-accent)]/35 text-black"
-                        : "border-[#2B3139] bg-[#1E2329] text-white/55 hover:border-[#2B3139] hover:text-white"
+                        ? "border-primary/35 bg-primary text-primary-foreground"
+                        : "border-border-strong bg-surface text-ink-body hover:border-border-hover hover:bg-surface-elevated hover:text-foreground"
                 )}
             >
                 {filter.label}
-                {current && <span className="ml-1">· {current}</span>}
-                <ChevronDown className="w-3 h-3 ml-0.5" />
+                {current && <span className="ml-0.5">· {current}</span>}
+                <ChevronDown className="ml-0.5 h-3 w-3" />
             </button>
             {isOpen && (
                 <>
                     <div className="fixed inset-0 z-10" onClick={onToggle} />
-                    <div className="absolute left-0 top-full z-20 mt-1 min-w-[170px] overflow-hidden border border-[#2B3139] bg-[#0B0E11] py-1 shadow-2xl shadow-black/40">
+                    <div className="absolute left-0 top-full z-20 mt-1.5 min-w-[170px] overflow-hidden rounded-xl border border-border-strong bg-card p-1 shadow-2xl shadow-black/50">
                         <button
+                            type="button"
                             onClick={() => onSelect(null)}
                             className={cn(
-                                "w-full text-left px-3 py-2 text-xs transition-colors",
-                                !current ? "font-medium gold-ink" : "text-white/60 hover:text-white"
+                                "w-full rounded-lg px-3 py-2 text-left text-xs transition-colors",
+                                !current ? "font-medium text-primary" : "text-muted-foreground hover:bg-surface hover:text-foreground"
                             )}
                         >
                             Tod{filter.label.toLowerCase().endsWith("s") ? "os" : "as"}
                         </button>
-                        <div className="border-t border-[#2B3139]" />
+                        <div className="my-1 border-t border-border" />
                         {filter.options.map((opt) => (
                             <button
+                                type="button"
                                 key={opt}
                                 onClick={() => onSelect(opt)}
                                 className={cn(
-                                    "w-full text-left px-3 py-2 text-xs transition-colors",
+                                    "w-full rounded-lg px-3 py-2 text-left text-xs transition-colors",
                                     current === opt
-                                        ? "bg-[#1E2329] font-medium gold-ink"
-                                        : "text-white/70 hover:bg-[#1E2329]"
+                                        ? "bg-surface font-medium text-primary"
+                                        : "text-ink-body hover:bg-surface hover:text-foreground"
                                 )}
                             >
                                 {opt}

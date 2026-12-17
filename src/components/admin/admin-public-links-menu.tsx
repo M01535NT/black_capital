@@ -47,7 +47,7 @@ export function AdminPublicLinksMenu() {
           aria-haspopup="menu"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((current) => !current)}
-          className="flex h-10 cursor-pointer items-center gap-2 border border-[#2B3139] bg-[#1E2329] px-4 text-[11px] font-bold uppercase tracking-[0.04em] text-white/55 transition-colors hover:border-[#2B3139] hover:bg-[#1E2329] hover:text-white focus:border-[#2B3139] focus:bg-[#1E2329] focus:text-white focus:outline-none"
+          className="flex h-10 cursor-pointer items-center gap-2 rounded-full border border-border-strong bg-surface px-4 text-xs font-medium text-ink-body transition-colors hover:border-border-hover hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           Ir al sitio
           <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
@@ -57,7 +57,7 @@ export function AdminPublicLinksMenu() {
       {isOpen ? (
         <div
           role="menu"
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-64 border border-[#2B3139] bg-[#0B0E11] text-white shadow-2xl shadow-black/60"
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-60 overflow-hidden rounded-2xl border border-border-strong bg-card p-1 text-foreground shadow-2xl shadow-black/60"
         >
           {PUBLIC_SITE_ITEMS.map((item) => (
             <Link
@@ -65,10 +65,10 @@ export function AdminPublicLinksMenu() {
               href={item.href}
               role="menuitem"
               onClick={() => setIsOpen(false)}
-              className="flex w-full items-center justify-between border-b border-[#2B3139] px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white/58 transition-colors last:border-b-0 hover:bg-[#1E2329] hover:text-white focus:bg-[#1E2329] focus:text-white focus:outline-none"
+              className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-body transition-colors hover:bg-surface hover:text-foreground focus-visible:bg-surface focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               {item.title}
-              <ExternalLink className="h-3.5 w-3.5 text-white/35" />
+              <ExternalLink className="h-3.5 w-3.5 text-ink-tertiary" />
             </Link>
           ))}
         </div>

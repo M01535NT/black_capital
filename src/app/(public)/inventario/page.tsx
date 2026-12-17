@@ -71,21 +71,21 @@ const PLACEHOLDER_PROPERTIES: PropertyCardData[] = [
 function InventorySkeleton() {
   return (
     <div className="mx-auto max-w-[84rem] px-6 pb-16 pt-6 sm:px-10 lg:px-16">
-      <div className="mb-8 h-12 w-full animate-pulse rounded-full border border-[#212121] bg-[#141414]" />
+      <div className="mb-8 h-12 w-full animate-pulse rounded-full border border-border bg-card" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
         {[...Array(6)].map((_, i) => (
           <div
             key={i}
-            className="animate-pulse overflow-hidden rounded-2xl border border-[#212121] bg-[#141414]"
+            className="animate-pulse overflow-hidden rounded-2xl border border-border bg-card"
           >
-            <div className="aspect-[16/10] bg-[#090909]" />
+            <div className="aspect-[16/10] bg-background" />
             <div className="space-y-3 p-5">
-              <div className="h-3 w-1/3 rounded-sm bg-[#212121]" />
-              <div className="h-5 w-3/4 rounded-sm bg-[#212121]" />
-              <div className="h-3 w-1/2 rounded-sm bg-[#212121]" />
-              <div className="flex justify-between border-t border-[#212121] pt-4">
-                <div className="h-5 w-24 rounded-sm bg-[#212121]" />
-                <div className="h-4 w-16 rounded-sm bg-[#212121]" />
+              <div className="h-3 w-1/3 rounded-sm bg-surface-elevated" />
+              <div className="h-5 w-3/4 rounded-sm bg-surface-elevated" />
+              <div className="h-3 w-1/2 rounded-sm bg-surface-elevated" />
+              <div className="flex justify-between border-t border-border pt-4">
+                <div className="h-5 w-24 rounded-sm bg-surface-elevated" />
+                <div className="h-4 w-16 rounded-sm bg-surface-elevated" />
               </div>
             </div>
           </div>
@@ -116,7 +116,7 @@ async function InventoryContent() {
 
 export default function InventoryPage() {
   return (
-    <div className="flex w-full flex-1 flex-col bg-[#090909]">
+    <div className="flex w-full flex-1 flex-col bg-background">
       <PageHeader
         title="Propiedades disponibles"
         subtitle="en Baja California."

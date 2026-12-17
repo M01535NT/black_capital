@@ -35,10 +35,10 @@ export function formatShortPrice(price: number, currency: string, businessType?:
 }
 
 /**
- * Square meters: "1,250 m²" or "—" for null/undefined.
+ * Square meters: "1,250 m²" or "-" for null/undefined.
  */
 export function formatArea(m2: number | null | undefined, kind: "T" | "C" | "" = ""): string {
-    if (m2 == null) return "—";
+    if (m2 == null) return "-";
     const suffix = kind ? ` m² ${kind}` : " m²";
     return `${m2.toLocaleString("es-MX")}${suffix}`;
 }

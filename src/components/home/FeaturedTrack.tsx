@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PropertyCard, type PropertyCardData } from "@/components/property/PropertyCard";
 import { ensureGsapRegistered, GSAP_EASE, MOTION_MEDIA } from "@/lib/gsap-register";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 export function FeaturedTrack({ properties }: { properties: PropertyCardData[] }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const track = useRef<HTMLDivElement>(null);
   const trackId = useId();
 
@@ -24,17 +24,17 @@ export function FeaturedTrack({ properties }: { properties: PropertyCardData[] }
 
         gsap.fromTo(
           cards,
-          { opacity: 0, y: 20 },
+          { opacity: 0, y: 14 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.6,
-            stagger: 0.08,
+            duration: 0.45,
+            stagger: 0.05,
             ease: GSAP_EASE.editorial,
             clearProps: "transform",
             scrollTrigger: {
               trigger: track.current,
-              start: "top 85%",
+              start: "top 92%",
               once: true,
             },
           },
@@ -67,7 +67,7 @@ export function FeaturedTrack({ properties }: { properties: PropertyCardData[] }
           aria-label="Propiedades anteriores"
           aria-controls={trackId}
           onClick={() => move(-1)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-[#9E9E9E] transition-colors duration-200 ease-out hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-[border-color,background-color,color,transform] duration-180 ease-out hover:border-border-hover hover:bg-surface hover:text-foreground active:scale-95"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -76,7 +76,7 @@ export function FeaturedTrack({ properties }: { properties: PropertyCardData[] }
           aria-label="Siguientes propiedades"
           aria-controls={trackId}
           onClick={() => move(1)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#212121] bg-[#141414] text-[#9E9E9E] transition-colors duration-200 ease-out hover:border-[#2A2A2A] hover:bg-[#181818] hover:text-white active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-[border-color,background-color,color,transform] duration-180 ease-out hover:border-border-hover hover:bg-surface hover:text-foreground active:scale-95"
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -87,7 +87,7 @@ export function FeaturedTrack({ properties }: { properties: PropertyCardData[] }
         role="region"
         aria-label="Propiedades destacadas"
         tabIndex={0}
-        className="scrollbar-none flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-2 [scroll-padding-inline:1.5rem] sm:px-10 sm:[scroll-padding-inline:2.5rem] lg:px-16 lg:[scroll-padding-inline:4rem] focus-visible:outline-2 focus-visible:outline-[#F0B90B]"
+        className="scrollbar-none flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-2 [scroll-padding-inline:1.5rem] focus-visible:outline-2 focus-visible:outline-primary sm:px-10 sm:[scroll-padding-inline:2.5rem] lg:px-16 lg:[scroll-padding-inline:4rem]"
       >
         {properties.map((property, i) => (
           <div

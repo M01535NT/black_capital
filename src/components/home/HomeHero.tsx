@@ -70,7 +70,7 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
     <section
       ref={heroRef}
       data-section="cinematic-hero"
-      className="relative isolate flex min-h-[42rem] flex-col overflow-hidden bg-background lg:min-h-[92svh]"
+      className="relative isolate flex min-h-[42rem] flex-col overflow-hidden bg-background lg:min-h-[92dvh]"
     >
       <CinematicImage
         src={imageUrl || "/home-hero-bg.webp"}
@@ -93,15 +93,15 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
           onError={() => setFailedVideo(videoUrl)}
         />
       )}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/38 to-[#090909]/96" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-background/40 to-background/95" />
 
       <div
         ref={contentRef}
-        className="mx-auto flex w-full max-w-[68rem] flex-1 flex-col items-center justify-center px-5 pb-12 pt-28 text-center will-change-transform sm:px-10 sm:pb-16 sm:pt-32"
+        className="mx-auto flex w-full max-w-[68rem] flex-1 flex-col items-center justify-center px-5 pb-12 pt-28 text-center sm:px-10 sm:pb-16 sm:pt-32"
       >
         <h1
           aria-label="Tu propiedad, vendida como debe ser."
-          className="text-balance w-full text-[clamp(2.5rem,6vw,5.25rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F5F5F5]"
+          className="text-display-1 w-full text-foreground"
         >
           <span className="block">
             <TextAnimate variant="mask-rise" delay={0.04} stagger={0.05} duration={0.56}>
@@ -117,7 +117,7 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
               delay={0.21}
               stagger={0.045}
               duration={0.58}
-              wordClassName="text-[#F0B90B]"
+              wordClassName="text-primary"
             >
               como debe ser.
             </TextAnimate>
@@ -126,11 +126,11 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
 
         <BlurFade
           inView={false}
-          delay={0.34}
-          duration={0.44}
+          delay={0.28}
+          duration={0.38}
           className="mt-6 flex flex-col items-center sm:mt-8"
         >
-          <p className="max-w-lg text-base font-normal leading-relaxed text-[#E5E5E5]/85 sm:text-lg">
+          <p className="max-w-lg text-body-lg text-ink-body">
             Valuación comercial, revisión documental y trato directo en Baja California.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
@@ -143,11 +143,11 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
             </ShimmerButton>
             <Link
               href="/inventario"
-              className="group inline-flex min-h-[50px] items-center gap-2.5 rounded-full border border-white/15 bg-[#111111]/85 px-6 text-[15px] font-medium text-[#F5F5F5] backdrop-blur-md transition-[border-color,background-color,color,transform] duration-200 ease-out hover:border-white/30 hover:bg-[#181818] hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B]"
+              className="group inline-flex min-h-[50px] items-center gap-2.5 whitespace-nowrap rounded-full border border-border-strong bg-surface-subtle/85 px-6 text-[15px] font-medium text-foreground backdrop-blur-md transition-[border-color,background-color,transform] duration-180 ease-out hover:border-border-hover hover:bg-surface active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
               Explorar inventario
               <ArrowRight
-                className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transition-none"
+                className="size-4 transition-transform duration-180 ease-out group-hover:translate-x-1 motion-reduce:transition-none"
                 aria-hidden="true"
               />
             </Link>
@@ -156,54 +156,54 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
       </div>
 
       {/* Accesos rápidos al catálogo + Marquee continuo obligatorio de corredores */}
-      <div className="border-t border-[#212121] bg-[#090909]/92 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-[96rem] flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8 lg:px-10">
+      <div className="border-t border-border bg-background/92 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-[96rem] flex-wrap items-center justify-between gap-2 px-5 py-2 sm:px-8 lg:px-10">
           <nav
             aria-label="Tipos de propiedad"
-            className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-[#9E9E9E]"
+            className="flex flex-wrap items-center gap-1 text-sm font-medium text-muted-foreground"
           >
             <Link
               href="/inventario?uso=Residencial"
-              className="inline-flex min-h-9 items-center rounded-full px-3.5 transition-colors duration-200 hover:bg-[#181818] hover:text-white"
+              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
             >
               Residencial
             </Link>
             <Link
               href="/inventario?uso=Comercial"
-              className="inline-flex min-h-9 items-center rounded-full px-3.5 transition-colors duration-200 hover:bg-[#181818] hover:text-white"
+              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
             >
               Comercial
             </Link>
             <Link
               href="/inventario?uso=Industrial"
-              className="inline-flex min-h-9 items-center rounded-full px-3.5 transition-colors duration-200 hover:bg-[#181818] hover:text-white"
+              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
             >
               Industrial
             </Link>
           </nav>
-          <div className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-[#9E9E9E]">
+          <div className="flex flex-wrap items-center gap-1 text-sm font-medium text-muted-foreground">
             <Link
               href="/inventario?tipo=Venta"
-              className="inline-flex min-h-9 items-center rounded-full px-3.5 transition-colors duration-200 hover:bg-[#181818] hover:text-white"
+              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
             >
               En venta
             </Link>
             <Link
               href="/inventario?tipo=Renta"
-              className="inline-flex min-h-9 items-center rounded-full px-3.5 transition-colors duration-200 hover:bg-[#181818] hover:text-white"
+              className="inline-flex min-h-11 items-center rounded-full px-3.5 transition-colors duration-150 hover:bg-surface hover:text-foreground"
             >
               En renta
             </Link>
           </div>
         </div>
 
-        <div className="border-t border-[#212121]/80 py-2.5">
+        <div className="border-t border-border/80 py-1.5">
           <Marquee
             dataHeroMarquee
             role="region"
             ariaLabel="Corredores inmobiliarios y proceso en Baja California"
             duration="38s"
-            gap="2rem"
+            gap="1.75rem"
             repeat={3}
             pauseOnHover
             pauseOnFocusWithin
@@ -214,18 +214,18 @@ export function HomeHero({ imageUrl = "", videoUrl = "" }: { imageUrl?: string; 
                 isClone ? (
                   <span
                     key={`${item.label}-clone`}
-                    className="inline-flex shrink-0 items-center gap-2.5 font-mono text-xs font-medium tracking-[0.02em] text-[#757575]"
+                    className="inline-flex min-h-10 shrink-0 items-center gap-3 text-xs font-medium text-ink-tertiary"
                   >
-                    <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#F0B90B]" />
+                    <span aria-hidden="true" className="h-3 w-px bg-border-strong" />
                     {item.label}
                   </span>
                 ) : (
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="inline-flex min-h-8 shrink-0 items-center gap-2.5 font-mono text-xs font-medium tracking-[0.02em] text-[#9E9E9E] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0B90B]"
+                    className="inline-flex min-h-11 shrink-0 items-center gap-3 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
-                    <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#F0B90B]" />
+                    <span aria-hidden="true" className="h-3 w-px bg-primary/50" />
                     {item.label}
                   </Link>
                 ),

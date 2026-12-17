@@ -6,6 +6,7 @@ import { createLinearScale, monotoneAreaPath, monotoneLinePath } from "@/lib/cha
 interface IsaiSensitivityChartProps {
   value: number;
   currentRate: number;
+  embedded?: boolean;
 }
 
 const mxn = new Intl.NumberFormat("es-MX", {
@@ -21,7 +22,11 @@ function formatCompactMxn(value: number) {
 }
 
 /** Gráfica SVG de sensibilidad del ISAI estimado entre 1.5% y 4.5% con punto activo destacado. */
-export function IsaiSensitivityChart({ value, currentRate }: IsaiSensitivityChartProps) {
+export function IsaiSensitivityChart({
+  value,
+  currentRate,
+  embedded = false,
+}: IsaiSensitivityChartProps) {
   const [hoveredRate, setHoveredRate] = useState<number | null>(null);
 
   const points = useMemo(() => {
@@ -54,26 +59,29 @@ export function IsaiSensitivityChart({ value, currentRate }: IsaiSensitivityChar
   const activeTax = Math.max(0, value) * ((Number.isFinite(activeRate) ? activeRate : 0) / 100);
 
   return (
-    <div data-d3-chart="isai-sensitivity" className="border-t border-[#212121] p-5 sm:p-6">
+    <div
+      data-d3-chart="isai-sensitivity"
+      className={embedded ? "border-t border-border py-6" : "border-t border-border p-5 sm:p-6"}
+    >
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-xs">
-        <span className="property-tag-type text-[#9E9E9E]">Sensibilidad por tasa (1.5% – 4.5%)</span>
-        <span className="font-mono tabular-nums text-[#F5F5F5]">
-          Tasa <strong className="text-[#F0B90B]">{(Number.isFinite(activeRate) ? activeRate : 0).toFixed(1)}%</strong>:{" "}
-          <strong>{mxn.format(activeTax)}</strong>
+        <span className="font-medium text-muted-foreground">Sensibilidad por tasa (1.5% - 4.5%)</span>
+        <span className="font-sans tabular-nums text-foreground">
+          Tasa <strong className="font-semibold text-primary">{(Number.isFinite(activeRate) ? activeRate : 0).toFixed(1)}%</strong>:{" "}
+          <strong className="font-semibold">{mxn.format(activeTax)}</strong>
         </span>
       </div>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label="Curva de sensibilidad del impuesto ISAI según tasa aplicable"
+        aria-label="Curva de sensibilidad del impuesto ISAI por porcentaje"
         className="h-auto w-full overflow-visible select-none"
         onMouseLeave={() => setHoveredRate(null)}
       >
         <g transform={`translate(${pad.left},${pad.top})`}>
           {yScale.ticks(3).map((tick) => (
             <g key={tick} transform={`translate(0,${yScale(tick)})`}>
-              <line x1={0} x2={innerW} stroke="#262626" strokeDasharray="2 3" />
-              <text x={-8} dy="0.32em" textAnchor="end" className="fill-[#757575] font-mono text-[10px] tabular-nums">
+              <line x1={0} x2={innerW} stroke="var(--color-border)" strokeDasharray="2 3" />
+              <text x={-8} dy="0.32em" textAnchor="end" className="fill-ink-tertiary font-sans text-[10px] tabular-nums">
                 {formatCompactMxn(tick)}
               </text>
             </g>
@@ -84,19 +92,19 @@ export function IsaiSensitivityChart({ value, currentRate }: IsaiSensitivityChar
               x={xScale(pt.rate)}
               y={innerH + 17}
               textAnchor="middle"
-              className="fill-[#757575] font-mono text-[10px] tabular-nums"
+              className="fill-ink-tertiary font-sans text-[10px] tabular-nums"
             >
               {pt.rate.toFixed(1)}%
             </text>
           ))}
-          <path d={areaPath} fill="#F0B90B" fillOpacity={0.12} />
-          <path d={linePath} fill="none" stroke="#F0B90B" strokeWidth={2} />
+          <path d={areaPath} fill="var(--color-primary)" fillOpacity={0.12} />
+          <path d={linePath} fill="none" stroke="var(--color-primary)" strokeWidth={2} />
           <circle
             cx={xScale(clampedRate)}
             cy={yScale(Math.min(maxTax, Math.max(0, value) * (clampedRate / 100)))}
             r={4.5}
-            fill="#F0B90B"
-            stroke="#090909"
+            fill="var(--color-primary)"
+            stroke="var(--color-background)"
             strokeWidth={1.75}
           />
           {points.map((pt) => {

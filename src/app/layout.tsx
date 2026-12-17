@@ -105,7 +105,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className="font-sans antialiased min-h-screen flex flex-col bg-[#090909] text-[#F5F5F5]"
+        className="font-sans antialiased min-h-dvh flex flex-col bg-background text-foreground"
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <ThemeGuard />

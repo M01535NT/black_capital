@@ -40,30 +40,30 @@ export function AccountPreferencesForm({ profileId }: { profileId: string }) {
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block space-y-2">
-          <span className="inline-flex items-center gap-2 text-body-sm font-medium text-white/70">
-            <LayoutDashboard className="h-4 w-4 text-[var(--color-accent)]" />
+          <span className="inline-flex items-center gap-2 text-sm font-medium text-ink-body">
+            <LayoutDashboard className="h-4 w-4 text-primary" />
             Página inicial
           </span>
           <select
             value={preferences.startPage}
             onChange={(event) => setPreferences((current) => ({ ...current, startPage: event.target.value }))}
-            className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-body-sm text-white"
+            className="h-10 w-full rounded-xl border border-border-strong bg-surface px-3 text-sm text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
           >
-            <option className="bg-[#0B0E11] text-white" value="/admin">Dashboard</option>
-            <option className="bg-[#0B0E11] text-white" value="/admin/leads">Leads</option>
-            <option className="bg-[#0B0E11] text-white" value="/admin/properties">Inventario</option>
+            <option className="bg-card text-foreground" value="/admin">Dashboard</option>
+            <option className="bg-card text-foreground" value="/admin/leads">Leads</option>
+            <option className="bg-card text-foreground" value="/admin/properties">Inventario</option>
           </select>
         </label>
 
         <label className="block space-y-2">
-          <span className="text-body-sm font-medium text-white/70">Vista preferida de leads</span>
+          <span className="text-sm font-medium text-ink-body">Vista preferida de leads</span>
           <select
             value={preferences.leadsView}
             onChange={(event) => setPreferences((current) => ({ ...current, leadsView: event.target.value }))}
-            className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-body-sm text-white"
+            className="h-10 w-full rounded-xl border border-border-strong bg-surface px-3 text-sm text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
           >
-            <option className="bg-[#0B0E11] text-white" value="pipeline">Pipeline</option>
-            <option className="bg-[#0B0E11] text-white" value="table">Tabla</option>
+            <option className="bg-card text-foreground" value="pipeline">Pipeline</option>
+            <option className="bg-card text-foreground" value="table">Tabla</option>
           </select>
         </label>
       </div>
@@ -85,8 +85,8 @@ export function AccountPreferencesForm({ profileId }: { profileId: string }) {
 
       {message && <p className={adminNoticeClass}>{message}</p>}
 
-      <div className="flex justify-end border-t border-[#2B3139] pt-5">
-        <Button type="button" onClick={save} className="brushed-gold rounded-lg px-6 font-bold">
+      <div className="flex justify-end border-t border-border pt-5">
+        <Button type="button" onClick={save} className="px-6">
           <Save className="mr-2 h-4 w-4" />
           Guardar preferencias
         </Button>
@@ -110,13 +110,13 @@ function PreferenceToggle({
     <button
       type="button"
       onClick={() => onChange(!enabled)}
-      className="flex items-center justify-between border border-[#2B3139] bg-[#1E2329] px-4 py-3 text-left transition-colors hover:border-[var(--color-accent)]/25"
+      className="flex items-center justify-between rounded-xl border border-border bg-surface px-4 py-3 text-left transition-colors hover:border-border-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
     >
-      <span className="flex items-center gap-3 text-body-sm text-white/70">
-        <span className="text-[var(--color-accent)]">{icon}</span>
+      <span className="flex items-center gap-3 text-sm text-ink-body">
+        <span className="text-primary">{icon}</span>
         {label}
       </span>
-      <span className={enabled ? "text-caption text-[var(--color-accent)]" : "text-caption text-white/35"}>
+      <span className={enabled ? "text-xs font-medium text-primary" : "text-xs font-medium text-ink-tertiary"}>
         {enabled ? "Activo" : "Inactivo"}
       </span>
     </button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -26,29 +26,58 @@ function subscribeToHash(listener: () => void) {
 function MortgageTool() {
   const [price, setPrice] = useState("1700000");
   const [currency, setCurrency] = useState("MXN");
+  const priceInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const domValue = priceInputRef.current?.value;
+    if (domValue !== undefined && domValue !== "1700000") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- preserve user input typed before hydration
+      setPrice(domValue);
+    }
+  }, []);
+
   return (
-    <article id="hipoteca" className="scroll-mt-28 overflow-hidden rounded-2xl border border-[#212121] bg-[#141414]">
-      <header className="border-b border-[#212121] p-5 sm:p-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#F0B90B]">Financiamiento</p>
-        <h3 className="mt-2 text-display-3 text-[#F5F5F5]">Hipoteca</h3>
-        <p className="mt-2 text-body-sm text-[#9E9E9E]">Estima tu mensualidad con el precio, enganche, plazo y tasa de tu escenario.</p>
+    <article id="hipoteca" className="scroll-mt-28">
+      <header className="border-b border-border pb-6">
+        <h3 className="text-xl font-medium tracking-[-0.02em] text-foreground sm:text-2xl">Hipoteca</h3>
+        <p className="mt-1.5 text-body-sm text-muted-foreground">
+          Estima tu mensualidad con el precio, enganche, plazo y tasa de tu escenario.
+        </p>
       </header>
-      <div className="space-y-6 p-5 sm:p-6">
+      <div className="space-y-6 pt-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_8rem]">
-          <label className="block">
-            <span className="property-tag-type text-[#9E9E9E]">Precio del inmueble</span>
-            <input type="number" min="0" inputMode="decimal" value={price} onChange={(event) => setPrice(event.target.value)} className="mt-2 h-11 w-full min-w-0 rounded-xl border border-[#212121] bg-[#090909] px-3.5 text-body text-[#F5F5F5] outline-none transition-colors focus:border-[var(--color-accent)]" />
+          <label className="block space-y-2">
+            <span className="block text-xs font-medium text-muted-foreground">Precio del inmueble</span>
+            <input
+              ref={priceInputRef}
+              type="number"
+              min="0"
+              inputMode="decimal"
+              value={price}
+              onChange={(event) => setPrice(event.target.value)}
+              className="h-11 w-full min-w-0 rounded-xl border border-border bg-background px-3.5 text-base tabular-nums text-foreground transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
+            />
           </label>
-          <label className="block">
-            <span className="property-tag-type text-[#9E9E9E]">Moneda</span>
-            <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-[#212121] bg-[#090909] px-3.5 text-body text-[#F5F5F5] outline-none transition-colors focus:border-[var(--color-accent)]">
+          <label className="block space-y-2">
+            <span className="block text-xs font-medium text-muted-foreground">Moneda</span>
+            <select
+              value={currency}
+              onChange={(event) => setCurrency(event.target.value)}
+              className="h-11 w-full rounded-xl border border-border bg-background px-3.5 text-base text-foreground transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
+            >
               <option value="MXN">MXN</option>
               <option value="USD">USD</option>
             </select>
           </label>
         </div>
-        <MortgageCalculator price={Math.max(0, Number(price) || 0)} currency={currency} />
-        <p className="text-body-sm leading-relaxed text-[#757575]">Supuestos: tasa fija, pagos mensuales y amortización durante el plazo seleccionado. Los valores iniciales son un ejemplo, no una oferta de crédito. La moneda indica la unidad de tus importes; no convierte precios.</p>
+        <MortgageCalculator
+          price={Math.max(0, Number(price) || 0)}
+          currency={currency}
+          embedded
+        />
+        <p className="text-xs leading-relaxed text-ink-tertiary">
+          Supuestos: tasa fija, pagos mensuales y amortización durante el plazo seleccionado. Los valores iniciales son un ejemplo, no una oferta de crédito. La moneda indica la unidad de tus importes; no convierte precios.
+        </p>
       </div>
     </article>
   );
@@ -61,10 +90,13 @@ export function ToolSelector() {
   const selected = calculators.find((calculator) => calculator.id === requested) ?? calculators[0];
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-4 overflow-hidden rounded-3xl border border-[#212121] bg-[#111111] lg:grid-cols-[18.5rem_minmax(0,1fr)] lg:gap-0">
-      <aside className="border-b border-[#212121] bg-[#0E0E0E] lg:border-b-0 lg:border-r">
-        <nav aria-label="Elegir calculadora" className="grid grid-cols-2 gap-1.5 p-2.5 lg:sticky lg:top-28 lg:grid-cols-1 lg:p-3">
-          {calculators.map((calculator, index) => {
+    <div className="grid min-w-0 grid-cols-1 rounded-3xl border border-border bg-surface-subtle lg:grid-cols-[18.5rem_minmax(0,1fr)]">
+      <aside className="rounded-t-3xl border-b border-border bg-card/60 lg:rounded-l-3xl lg:rounded-tr-none lg:border-b-0 lg:border-r">
+        <nav
+          aria-label="Elegir calculadora"
+          className="grid grid-cols-2 gap-1.5 p-3 lg:sticky lg:top-24 lg:grid-cols-1 lg:p-4"
+        >
+          {calculators.map((calculator) => {
             const isActive = selected.id === calculator.id;
             return (
               <Link
@@ -72,30 +104,47 @@ export function ToolSelector() {
                 href={`?calculadora=${calculator.id}`}
                 scroll={false}
                 aria-current={isActive ? "page" : undefined}
-                className={`group min-w-0 rounded-2xl p-4 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--color-accent)] focus-visible:outline-offset-[-2px] lg:p-4 ${
+                className={`group min-w-0 rounded-2xl border p-3.5 transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary lg:p-4 ${
                   isActive
-                    ? "border border-[#2A2A2A] bg-[#181818] text-white"
-                    : "border border-transparent bg-transparent text-[#9E9E9E] hover:bg-[#141414] hover:text-white"
+                    ? "border-border-strong bg-surface text-foreground"
+                    : "border-transparent bg-transparent text-muted-foreground hover:bg-card hover:text-foreground"
                 }`}
               >
-                <span className={`hidden font-mono text-[11px] lg:block ${isActive ? "text-[#F0B90B]" : "text-[#757575]"}`} aria-hidden="true">0{index + 1}</span>
-                <span className="block text-body font-medium lg:mt-2">{calculator.title}</span>
-                <span className="mt-1.5 hidden text-body-sm text-[#757575] lg:block" aria-hidden="true">{calculator.description}</span>
+                <span className="block text-sm font-medium">{calculator.title}</span>
+                <span
+                  className="mt-1 hidden text-xs leading-relaxed text-ink-tertiary lg:block"
+                  aria-hidden="true"
+                >
+                  {calculator.description}
+                </span>
               </Link>
             );
           })}
         </nav>
       </aside>
       <div className="min-w-0">
-        <div className="p-4 sm:p-6 lg:p-8">
-          <div hidden={selected.id !== "hipoteca"}><MortgageTool /></div>
-          <div hidden={selected.id !== "roi"}><RoiCalculator /></div>
-          <div hidden={selected.id !== "flipping"}><FlippingSimulator /></div>
-          <div hidden={selected.id !== "isai"}><IsaiCalculator /></div>
+        <div className="p-5 sm:p-7 lg:p-8">
+          <div hidden={selected.id !== "hipoteca"}>
+            <MortgageTool />
+          </div>
+          <div hidden={selected.id !== "roi"}>
+            <RoiCalculator embedded />
+          </div>
+          <div hidden={selected.id !== "flipping"}>
+            <FlippingSimulator embedded />
+          </div>
+          <div hidden={selected.id !== "isai"}>
+            <IsaiCalculator embedded />
+          </div>
         </div>
-        <footer className="flex flex-col items-start justify-between gap-4 border-t border-[#212121] bg-[#0E0E0E] px-5 py-5 sm:flex-row sm:items-center sm:px-8">
-          <p className="text-body-sm text-[#9E9E9E]">Resultados orientativos. Confirma cifras finales con asesoría fiscal, legal e inmobiliaria.</p>
-          <Link href={`/contacto?objetivo=asesoria&interes=herramientas&calculadora=${selected.id}`} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#F0B90B] px-5 text-sm font-medium text-[#090909] transition-colors hover:bg-[#FCD535]">
+        <footer className="flex flex-col items-start justify-between gap-4 rounded-b-3xl border-t border-border bg-card/60 px-5 py-5 sm:flex-row sm:items-center sm:px-8 lg:rounded-bl-none">
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Resultados orientativos. Confirma cifras finales con asesoría fiscal, legal e inmobiliaria.
+          </p>
+          <Link
+            href={`/contacto?objetivo=asesoria&interes=herramientas&calculadora=${selected.id}`}
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 text-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-primary-hover active:scale-[0.97]"
+          >
             Pedir orientación <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </footer>

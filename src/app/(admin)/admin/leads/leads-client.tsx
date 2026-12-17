@@ -40,11 +40,11 @@ interface LeadsPageClientProps {
 }
 
 const STATUS_OPTIONS = [
-    { value: "new", label: "Nuevo", color: adminBadgeAccentClass, dot: "bg-[var(--color-accent)]" },
-    { value: "contacted", label: "Contactado", color: adminBadgeClass, dot: "bg-white/60" },
-    { value: "qualified", label: "Calificado", color: adminBadgeClass, dot: "bg-white/60" },
-    { value: "lost", label: "Perdido", color: adminBadgeMutedClass, dot: "bg-white/28" },
-    { value: "won", label: "Ganado", color: adminBadgeAccentClass, dot: "bg-[var(--color-accent)]" },
+    { value: "new", label: "Nuevo", color: adminBadgeAccentClass, dot: "bg-primary" },
+    { value: "contacted", label: "Contactado", color: adminBadgeClass, dot: "bg-foreground/60" },
+    { value: "qualified", label: "Calificado", color: adminBadgeClass, dot: "bg-foreground/60" },
+    { value: "lost", label: "Perdido", color: adminBadgeMutedClass, dot: "bg-border-hover" },
+    { value: "won", label: "Ganado", color: adminBadgeAccentClass, dot: "bg-success" },
 ];
 
 const sourceLabels: Record<string, string> = {
@@ -78,36 +78,38 @@ function StatusCell({ lead, onChange }: { lead: Lead; onChange: (id: string, sta
     return (
         <div className="relative">
             <button
+                type="button"
                 onClick={() => setOpen(!open)}
                 className={cn(
-                    "flex items-center gap-1.5 border px-2 py-1 text-body-sm font-medium transition-all",
+                    "flex items-center gap-1.5 border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                     current.color
                 )}
             >
                 {current.label}
-                <ChevronDown className="w-3 h-3" />
+                <ChevronDown className="h-3 w-3" />
             </button>
             {open && (
                 <>
                     <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-                    <div className="absolute left-0 top-full z-20 mt-1 min-w-[150px] overflow-hidden border border-[#2B3139] bg-[#0B0E11] py-1 shadow-2xl">
+                    <div className="absolute left-0 top-full z-20 mt-1.5 min-w-[160px] overflow-hidden rounded-xl border border-border-strong bg-card p-1 shadow-2xl">
                         {STATUS_OPTIONS.map((opt) => (
                             <button
+                                type="button"
                                 key={opt.value}
                                 onClick={() => {
                                     onChange(lead.id, opt.value);
                                     setOpen(false);
                                 }}
                                 className={cn(
-                                    "w-full text-left px-3 py-2 text-body-sm transition-colors flex items-center gap-2",
+                                    "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors",
                                     opt.value === lead.status
-                                        ? "bg-[var(--color-accent)]/10 font-medium text-[var(--color-accent)]"
-                                        : "text-white/70 hover:bg-[#1E2329]"
+                                        ? "bg-primary/10 font-medium text-primary"
+                                        : "text-ink-body hover:bg-surface hover:text-foreground"
                                 )}
                             >
-                                <span className={cn("h-2 w-2", opt.dot)} />
+                                <span className={cn("h-2 w-2 rounded-full", opt.dot)} />
                                 {opt.label}
-                                {opt.value === lead.status && <Check className="w-3 h-3 ml-auto" />}
+                                {opt.value === lead.status && <Check className="ml-auto h-3 w-3" />}
                             </button>
                         ))}
                     </div>
@@ -124,51 +126,54 @@ function AgentCell({ lead, agents, onChange }: { lead: Lead; agents: Agent[]; on
     return (
         <div className="relative">
             <button
+                type="button"
                 onClick={() => setOpen(!open)}
                 className={cn(
-                    "flex items-center gap-1.5 border px-2 py-1 text-body-sm font-medium transition-all",
+                    "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                     assigned
-                        ? "bg-[var(--color-accent)]/10 text-[var(--color-accent)] border-[var(--color-accent)]/20"
-                        : "bg-[#1E2329] text-white/50 border-[#2B3139]"
+                        ? "border-primary/25 bg-primary/10 text-primary"
+                        : "border-border-strong bg-surface text-muted-foreground"
                 )}
             >
                 {assigned ? assigned.full_name.split(" ")[0] : "Sin asignar"}
-                <ChevronDown className="w-3 h-3" />
+                <ChevronDown className="h-3 w-3" />
             </button>
             {open && (
                 <>
                     <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-                    <div className="absolute left-0 top-full z-20 mt-1 min-w-[170px] overflow-hidden border border-[#2B3139] bg-[#0B0E11] py-1 shadow-2xl">
+                    <div className="absolute left-0 top-full z-20 mt-1.5 min-w-[180px] overflow-hidden rounded-xl border border-border-strong bg-card p-1 shadow-2xl">
                         <button
+                            type="button"
                             onClick={() => {
                                 onChange(lead.id, null);
                                 setOpen(false);
                             }}
                             className={cn(
-                                "w-full text-left px-3 py-2 text-body-sm transition-colors",
-                                !assigned ? "font-medium text-[var(--color-accent)]" : "text-white/70 hover:bg-[#1E2329]"
+                                "w-full rounded-lg px-3 py-2 text-left text-xs transition-colors",
+                                !assigned ? "font-medium text-primary" : "text-ink-body hover:bg-surface hover:text-foreground"
                             )}
                         >
                             Sin asignar
                         </button>
-                        <div className="border-t border-[#2B3139]" />
+                        <div className="my-1 border-t border-border" />
                         {agents.map((agent) => (
                             <button
+                                type="button"
                                 key={agent.id}
                                 onClick={() => {
                                     onChange(lead.id, agent.id);
                                     setOpen(false);
                                 }}
                                 className={cn(
-                                    "w-full text-left px-3 py-2 text-body-sm transition-colors flex items-center gap-2",
+                                    "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs transition-colors",
                                     agent.id === lead.assigned_agent_id
-                                        ? "bg-[var(--color-accent)]/10 font-medium text-[var(--color-accent)]"
-                                        : "text-white/70 hover:bg-[#1E2329]"
+                                        ? "bg-primary/10 font-medium text-primary"
+                                        : "text-ink-body hover:bg-surface hover:text-foreground"
                                 )}
                             >
-                                <span className="h-2 w-2 bg-[var(--color-accent)]" />
+                                <span className="h-2 w-2 rounded-full bg-primary" />
                                 {agent.full_name}
-                                {agent.id === lead.assigned_agent_id && <Check className="w-3 h-3 ml-auto" />}
+                                {agent.id === lead.assigned_agent_id && <Check className="ml-auto h-3 w-3" />}
                             </button>
                         ))}
                     </div>
@@ -329,7 +334,7 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
             accessorKey: "full_name",
             header: "Nombre",
             cell: ({ row }) => (
-                <Link href={`/admin/leads/${row.original.id}`} className="text-body-sm font-medium text-white hover:text-[var(--color-accent)] transition-colors">
+                <Link href={`/admin/leads/${row.original.id}`} className="text-sm font-medium text-foreground transition-colors hover:text-primary">
                     {row.getValue("full_name")}
                 </Link>
             ),
@@ -337,19 +342,19 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
         {
             accessorKey: "email",
             header: "Correo",
-            cell: ({ row }) => <span className="text-body-sm text-white/62">{row.getValue("email")}</span>,
+            cell: ({ row }) => <span className="text-sm text-ink-body">{row.getValue("email")}</span>,
         },
         {
             accessorKey: "phone",
             header: "Teléfono",
-            cell: ({ row }) => <span className="text-body-sm text-white/62">{row.getValue("phone")}</span>,
+            cell: ({ row }) => <span className="text-sm text-ink-body">{row.getValue("phone")}</span>,
         },
         {
             accessorKey: "source",
             header: "Origen",
             cell: ({ row }) => {
                 const source = row.getValue("source") as string;
-                return <div className="capitalize text-body-sm">{sourceLabels[source] || source}</div>;
+                return <div className="text-sm capitalize text-ink-body">{sourceLabels[source] || source}</div>;
             },
         },
         {
@@ -367,10 +372,10 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
             header: "Atención",
             cell: ({ row }) => {
                 const attention = getLeadAttention(row.original);
-                if (attention.isOverdue) return <span className="text-body-sm text-red-400">Tarea vencida</span>;
-                if (attention.dueToday) return <span className="text-body-sm text-[var(--color-accent)]">Vence hoy</span>;
-                if (attention.stale) return <span className="text-body-sm text-white/55">Sin seguimiento {attention.daysWithoutFollowUp}d</span>;
-                return <span className="text-body-sm text-white/30">Al día</span>;
+                if (attention.isOverdue) return <span className="text-xs font-medium text-destructive">Tarea vencida</span>;
+                if (attention.dueToday) return <span className="text-xs font-medium text-primary">Vence hoy</span>;
+                if (attention.stale) return <span className="text-xs text-muted-foreground">Sin seguimiento {attention.daysWithoutFollowUp}d</span>;
+                return <span className="text-xs text-ink-tertiary">Al día</span>;
             },
         },
         {
@@ -384,7 +389,7 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                     month: "short",
                     year: "numeric"
                 }).format(date);
-                return <div className="text-right text-body-sm text-white/45">{formatted}</div>;
+                return <div className="text-right text-sm tabular-nums text-muted-foreground">{formatted}</div>;
             },
         },
         {
@@ -397,7 +402,7 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                         setDeleteTargetIds([row.original.id]);
                         setDeleteError("");
                     }}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-red-500/20 bg-red-500/10 text-red-300 transition hover:bg-red-500/20"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-destructive/30 bg-destructive/10 text-destructive transition-colors hover:bg-destructive/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                     aria-label={`Eliminar ${row.original.full_name}`}
                 >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -471,11 +476,14 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                     description="Administra contactos, estado de seguimiento y asignación de asesores."
                 />
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex border border-[#2B3139] bg-[#1E2329] p-1">
+                    <div className="flex rounded-full border border-border bg-card p-1">
                         <button
                             type="button"
                             onClick={() => setViewMode("kanban")}
-                            className={cn("flex items-center gap-2 px-3 py-2 text-body-sm font-semibold text-white/65", viewMode === "kanban" ? "bg-[var(--color-accent)] text-black" : "text-white/55 hover:text-white")}
+                            className={cn(
+                                "flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                                viewMode === "kanban" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                            )}
                         >
                             <Columns3 className="h-4 w-4" />
                             Pipeline
@@ -483,13 +491,16 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                         <button
                             type="button"
                             onClick={() => setViewMode("table")}
-                            className={cn("flex items-center gap-2 px-3 py-2 text-body-sm font-semibold text-white/65", viewMode === "table" ? "bg-[var(--color-accent)] text-black" : "text-white/55 hover:text-white")}
+                            className={cn(
+                                "flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                                viewMode === "table" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                            )}
                         >
                             <Table2 className="h-4 w-4" />
                             Tabla
                         </button>
                     </div>
-                    <Button onClick={() => setOpen(true)} className="brushed-gold shrink-0 rounded-lg px-6 text-body-sm font-semibold">
+                    <Button onClick={() => setOpen(true)} className="shrink-0 px-6">
                         <PlusCircle className="mr-2 h-4 w-4" />
                         Registrar lead
                     </Button>
@@ -526,7 +537,7 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                             description="Registra tu primer lead para empezar a gestionar el embudo comercial."
                         />
                         {supabaseError && (
-                            <div className="border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-400">
+                            <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
                                 Error de conexión: {supabaseError}
                             </div>
                         )}
@@ -579,17 +590,22 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
             {/* Modal */}
             {open && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-                    <div className="w-full max-w-md border border-[#2B3139] bg-[#0B0E11] shadow-2xl">
-                        <div className="flex items-center justify-between border-b border-[#2B3139] p-4">
-                            <h3 className="text-caption">Registrar lead</h3>
-                            <button onClick={() => setOpen(false)} className="p-1 text-white/50 hover:text-white">
-                                <X className="w-5 h-5" />
+                    <div className="w-full max-w-md overflow-hidden rounded-2xl border border-border-strong bg-card shadow-2xl">
+                        <div className="flex items-center justify-between border-b border-border p-4">
+                            <h3 className="text-base font-medium text-foreground">Registrar lead</h3>
+                            <button
+                                type="button"
+                                aria-label="Cerrar diálogo"
+                                onClick={() => setOpen(false)}
+                                className="rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                            >
+                                <X className="h-5 w-5" />
                             </button>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="p-4 space-y-4">
+                        <form onSubmit={handleSubmit} className="space-y-4 p-4">
                             <div>
-                                <label className="mb-1 block text-body-sm font-medium text-white/70">Nombre completo *</label>
+                                <label className="mb-1.5 block text-sm font-medium text-ink-body">Nombre completo *</label>
                                 <Input
                                     placeholder="Ej. Juan Pérez"
                                     value={form.full_name}
@@ -597,7 +613,7 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                                 />
                             </div>
                             <div>
-                                <label className="mb-1 block text-body-sm font-medium text-white/70">Correo electrónico *</label>
+                                <label className="mb-1.5 block text-sm font-medium text-ink-body">Correo electrónico *</label>
                                 <Input
                                     type="email"
                                     placeholder="correo@ejemplo.com"
@@ -606,7 +622,7 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                                 />
                             </div>
                             <div>
-                                <label className="mb-1 block text-body-sm font-medium text-white/70">Teléfono *</label>
+                                <label className="mb-1.5 block text-sm font-medium text-ink-body">Teléfono *</label>
                                 <Input
                                     placeholder="+52 555 123 4567"
                                     value={form.phone}
@@ -614,51 +630,51 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                                 />
                             </div>
                             <div>
-                                <label className="mb-1 block text-body-sm font-medium text-white/70">Origen</label>
+                                <label className="mb-1.5 block text-sm font-medium text-ink-body">Origen</label>
                                 <select
                                     value={form.source}
                                     onChange={e => setForm(prev => ({ ...prev, source: e.target.value }))}
-                                    className="flex h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 py-2 text-body-sm text-white ring-offset-background focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40"
+                                    className="flex h-10 w-full rounded-xl border border-border-strong bg-surface px-3 py-2 text-sm text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                                 >
-                                    <option className="bg-[#0B0E11] text-white" value="organic">Orgánico</option>
-                                    <option className="bg-[#0B0E11] text-white" value="campaign">Campaña</option>
-                                    <option className="bg-[#0B0E11] text-white" value="referral">Referido</option>
-                                    <option className="bg-[#0B0E11] text-white" value="other">Otro</option>
-                                    <option className="bg-[#0B0E11] text-white" value="landing_luxury">Landing Luxury</option>
-                                    <option className="bg-[#0B0E11] text-white" value="landing_business">Landing Business</option>
-                                    <option className="bg-[#0B0E11] text-white" value="landing_industrial">Landing Industrial</option>
+                                    <option className="bg-card text-foreground" value="organic">Orgánico</option>
+                                    <option className="bg-card text-foreground" value="campaign">Campaña</option>
+                                    <option className="bg-card text-foreground" value="referral">Referido</option>
+                                    <option className="bg-card text-foreground" value="other">Otro</option>
+                                    <option className="bg-card text-foreground" value="landing_luxury">Landing Luxury</option>
+                                    <option className="bg-card text-foreground" value="landing_business">Landing Business</option>
+                                    <option className="bg-card text-foreground" value="landing_industrial">Landing Industrial</option>
                                 </select>
                             </div>
                             <div>
-                                <label className="mb-1 block text-body-sm font-medium text-white/70">Estado</label>
+                                <label className="mb-1.5 block text-sm font-medium text-ink-body">Estado</label>
                                 <select
                                     value={form.status}
                                     onChange={e => setForm(prev => ({ ...prev, status: e.target.value }))}
-                                    className="flex h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 py-2 text-body-sm text-white ring-offset-background focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40"
+                                    className="flex h-10 w-full rounded-xl border border-border-strong bg-surface px-3 py-2 text-sm text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                                 >
-                                    <option className="bg-[#0B0E11] text-white" value="new">Nuevo</option>
-                                    <option className="bg-[#0B0E11] text-white" value="contacted">Contactado</option>
-                                    <option className="bg-[#0B0E11] text-white" value="qualified">Calificado</option>
-                                    <option className="bg-[#0B0E11] text-white" value="won">Ganado</option>
-                                    <option className="bg-[#0B0E11] text-white" value="lost">Perdido</option>
+                                    <option className="bg-card text-foreground" value="new">Nuevo</option>
+                                    <option className="bg-card text-foreground" value="contacted">Contactado</option>
+                                    <option className="bg-card text-foreground" value="qualified">Calificado</option>
+                                    <option className="bg-card text-foreground" value="won">Ganado</option>
+                                    <option className="bg-card text-foreground" value="lost">Perdido</option>
                                 </select>
                             </div>
                             <div>
-                                <label className="mb-1 block text-body-sm font-medium text-white/70">Asesor asignado</label>
+                                <label className="mb-1.5 block text-sm font-medium text-ink-body">Asesor asignado</label>
                                 <select
                                     value={form.assigned_agent_id || ""}
                                     onChange={e => setForm(prev => ({ ...prev, assigned_agent_id: e.target.value || undefined }))}
-                                    className="flex h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 py-2 text-body-sm text-white ring-offset-background focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/40"
+                                    className="flex h-10 w-full rounded-xl border border-border-strong bg-surface px-3 py-2 text-sm text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                                 >
-                                    <option className="bg-[#0B0E11] text-white" value="">Sin asignar</option>
+                                    <option className="bg-card text-foreground" value="">Sin asignar</option>
                                     {agents.map(agent => (
-                                        <option className="bg-[#0B0E11] text-white" key={agent.id} value={agent.id}>{agent.full_name}</option>
+                                        <option className="bg-card text-foreground" key={agent.id} value={agent.id}>{agent.full_name}</option>
                                     ))}
-                                    {agents.length === 0 && <option className="bg-[#0B0E11] text-white" disabled>No hay agentes activos</option>}
+                                    {agents.length === 0 && <option className="bg-card text-foreground" disabled>No hay agentes activos</option>}
                                 </select>
                             </div>
                             <div>
-                                <label className="mb-1 block text-body-sm font-medium text-white/70">Notas</label>
+                                <label className="mb-1.5 block text-sm font-medium text-ink-body">Notas</label>
                                 <Textarea
                                     placeholder="Comentarios adicionales..."
                                     value={form.notes}
@@ -668,15 +684,15 @@ export function LeadsPageClient({ leads, agents, isAdmin, supabaseError }: Leads
                             </div>
 
                             {error && (
-                                <p className="text-body-sm text-red-500">{error}</p>
+                                <p className="text-sm text-destructive">{error}</p>
                             )}
 
                             <div className="flex gap-2 pt-2">
-                                <Button type="button" variant="outline" onClick={() => setOpen(false)} className="flex-1 border-[#2B3139] bg-[#1E2329] text-white">
+                                <Button type="button" variant="outline" onClick={() => setOpen(false)} className="flex-1">
                                     Cancelar
                                 </Button>
-                                <Button type="submit" disabled={submitting} className="brushed-gold flex-1 font-bold">
-                                    {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Guardar Lead"}
+                                <Button type="submit" disabled={submitting} className="flex-1">
+                                    {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Guardar lead"}
                                 </Button>
                             </div>
                         </form>
@@ -741,8 +757,8 @@ function BulkLeadActions({
     if (count === 0) return null;
 
     return (
-        <div className="flex flex-wrap items-center gap-3 border-b border-[#2B3139] bg-[var(--color-accent)]/5 p-4">
-            <span className="text-caption text-[var(--color-accent)]">
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-primary/25 bg-primary/5 p-4">
+            <span className="text-xs font-medium text-primary tabular-nums">
                 {count} seleccionado{count !== 1 ? "s" : ""}
             </span>
             <select
@@ -751,12 +767,12 @@ function BulkLeadActions({
                     if (event.target.value) onStatusChange(event.target.value);
                     event.currentTarget.value = "";
                 }}
-                className="h-9 border border-[#2B3139] bg-[#0B0E11] px-3 text-body-sm text-white"
+                className="h-9 rounded-full border border-border-strong bg-surface px-3 text-xs text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                 defaultValue=""
-                >
-                <option className="bg-[#0B0E11] text-white" value="">Cambiar estado</option>
+            >
+                <option className="bg-card text-foreground" value="">Cambiar estado</option>
                 {STATUS_OPTIONS.map((option) => (
-                    <option className="bg-[#0B0E11] text-white" key={option.value} value={option.value}>{option.label}</option>
+                    <option className="bg-card text-foreground" key={option.value} value={option.value}>{option.label}</option>
                 ))}
             </select>
             {isAdmin && (
@@ -767,26 +783,26 @@ function BulkLeadActions({
                         onAgentChange(event.target.value === "__none" ? null : event.target.value);
                         event.currentTarget.value = "";
                     }}
-                    className="h-9 border border-[#2B3139] bg-[#0B0E11] px-3 text-body-sm text-white"
+                    className="h-9 rounded-full border border-border-strong bg-surface px-3 text-xs text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                     defaultValue=""
                 >
-                    <option className="bg-[#0B0E11] text-white" value="">Reasignar agente</option>
-                    <option className="bg-[#0B0E11] text-white" value="__none">Sin asignar</option>
+                    <option className="bg-card text-foreground" value="">Reasignar agente</option>
+                    <option className="bg-card text-foreground" value="__none">Sin asignar</option>
                     {agents.map((agent) => (
-                        <option className="bg-[#0B0E11] text-white" key={agent.id} value={agent.id}>{agent.full_name}</option>
+                        <option className="bg-card text-foreground" key={agent.id} value={agent.id}>{agent.full_name}</option>
                     ))}
                 </select>
             )}
-            <button type="button" onClick={onClear} className="text-xs text-white/45 hover:text-white">
-                Limpiar seleccion
+            <button type="button" onClick={onClear} className="text-xs text-muted-foreground transition-colors hover:text-foreground">
+                Limpiar selección
             </button>
             {count === 1 && (
-                <Button type="button" variant="outline" size="sm" onClick={onEdit} disabled={saving} className="border-[#2B3139] bg-[#1E2329] text-white">
+                <Button type="button" variant="outline" size="sm" onClick={onEdit} disabled={saving}>
                     Editar
                 </Button>
             )}
             {isAdmin && (
-                <Button type="button" variant="outline" size="sm" onClick={onDelete} disabled={saving} className="ml-auto border-red-500/20 bg-red-500/10 text-red-300 hover:bg-red-500/20">
+                <Button type="button" variant="outline" size="sm" onClick={onDelete} disabled={saving} className="ml-auto border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20">
                     <Trash2 className="mr-2 h-3.5 w-3.5" />
                     Eliminar bloque
                 </Button>
@@ -845,64 +861,81 @@ function LeadEditDialog({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-lg border border-[#2B3139] bg-[#0B0E11] shadow-2xl">
-                <div className="flex items-center justify-between border-b border-[#2B3139] p-4">
-                    <h3 className="text-caption">Editar lead</h3>
-                    <button onClick={onCancel} className="p-1 text-white/50 hover:text-white">
-                        <X className="w-5 h-5" />
+            <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-border-strong bg-card shadow-2xl">
+                <div className="flex items-center justify-between border-b border-border p-4">
+                    <h3 className="text-base font-medium text-foreground">Editar lead</h3>
+                    <button
+                        type="button"
+                        aria-label="Cerrar diálogo"
+                        onClick={onCancel}
+                        className="rounded-full p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    >
+                        <X className="h-5 w-5" />
                     </button>
                 </div>
                 <form onSubmit={submit} className="space-y-4 p-4">
                     <div className="grid gap-4 sm:grid-cols-2">
                         <label className="space-y-1.5 sm:col-span-2">
-                            <span className="text-sm font-medium text-white/70">Nombre completo</span>
+                            <span className="text-sm font-medium text-ink-body">Nombre completo</span>
                             <Input value={form.full_name} onChange={(event) => setForm((prev) => ({ ...prev, full_name: event.target.value }))} />
                         </label>
                         <label className="space-y-1.5">
-                            <span className="text-sm font-medium text-white/70">Correo</span>
+                            <span className="text-sm font-medium text-ink-body">Correo</span>
                             <Input type="email" value={form.email} onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))} />
                         </label>
                         <label className="space-y-1.5">
-                            <span className="text-sm font-medium text-white/70">Teléfono</span>
+                            <span className="text-sm font-medium text-ink-body">Teléfono</span>
                             <Input value={form.phone} onChange={(event) => setForm((prev) => ({ ...prev, phone: event.target.value }))} />
                         </label>
                         <label className="space-y-1.5">
-                            <span className="text-sm font-medium text-white/70">Estado</span>
-                            <select value={form.status} onChange={(event) => setForm((prev) => ({ ...prev, status: event.target.value }))} className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-sm text-white">
-                                {STATUS_OPTIONS.map((option) => <option className="bg-[#0B0E11] text-white" key={option.value} value={option.value}>{option.label}</option>)}
+                            <span className="text-sm font-medium text-ink-body">Estado</span>
+                            <select
+                                value={form.status}
+                                onChange={(event) => setForm((prev) => ({ ...prev, status: event.target.value }))}
+                                className="h-10 w-full rounded-xl border border-border-strong bg-surface px-3 text-sm text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                            >
+                                {STATUS_OPTIONS.map((option) => <option className="bg-card text-foreground" key={option.value} value={option.value}>{option.label}</option>)}
                             </select>
                         </label>
                         <label className="space-y-1.5">
-                            <span className="text-sm font-medium text-white/70">Origen</span>
-                            <select value={form.source} onChange={(event) => setForm((prev) => ({ ...prev, source: event.target.value }))} className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-sm text-white">
-                                {Object.entries(sourceLabels).map(([value, label]) => <option className="bg-[#0B0E11] text-white" key={value} value={value}>{label}</option>)}
+                            <span className="text-sm font-medium text-ink-body">Origen</span>
+                            <select
+                                value={form.source}
+                                onChange={(event) => setForm((prev) => ({ ...prev, source: event.target.value }))}
+                                className="h-10 w-full rounded-xl border border-border-strong bg-surface px-3 text-sm text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                            >
+                                {Object.entries(sourceLabels).map(([value, label]) => <option className="bg-card text-foreground" key={value} value={value}>{label}</option>)}
                             </select>
                         </label>
                         <label className="space-y-1.5 sm:col-span-2">
-                            <span className="text-sm font-medium text-white/70">Agente asignado</span>
-                            <select value={form.assigned_agent_id} onChange={(event) => setForm((prev) => ({ ...prev, assigned_agent_id: event.target.value }))} className="h-10 w-full border border-[#2B3139] bg-[#0B0E11] px-3 text-sm text-white">
-                                <option className="bg-[#0B0E11] text-white" value="">Sin asignar</option>
-                                {agents.map((agent) => <option className="bg-[#0B0E11] text-white" key={agent.id} value={agent.id}>{agent.full_name}</option>)}
-                                {agents.length === 0 && <option className="bg-[#0B0E11] text-white" disabled>No hay agentes activos</option>}
+                            <span className="text-sm font-medium text-ink-body">Agente asignado</span>
+                            <select
+                                value={form.assigned_agent_id}
+                                onChange={(event) => setForm((prev) => ({ ...prev, assigned_agent_id: event.target.value }))}
+                                className="h-10 w-full rounded-xl border border-border-strong bg-surface px-3 text-sm text-foreground transition-colors focus-visible:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                            >
+                                <option className="bg-card text-foreground" value="">Sin asignar</option>
+                                {agents.map((agent) => <option className="bg-card text-foreground" key={agent.id} value={agent.id}>{agent.full_name}</option>)}
+                                {agents.length === 0 && <option className="bg-card text-foreground" disabled>No hay agentes activos</option>}
                             </select>
                         </label>
                         <label className="space-y-1.5 sm:col-span-2">
-                            <span className="text-sm font-medium text-white/70">Nueva nota</span>
+                            <span className="text-sm font-medium text-ink-body">Nueva nota</span>
                             <Textarea value={form.notes} onChange={(event) => setForm((prev) => ({ ...prev, notes: event.target.value }))} placeholder="Agregar nota de seguimiento..." className="h-20" />
                         </label>
                     </div>
-                    {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-                    <div className="flex flex-wrap gap-2 border-t border-[#2B3139] pt-4">
+                    {error && <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
+                    <div className="flex flex-wrap gap-2 border-t border-border pt-4">
                         {isAdmin && (
-                            <Button type="button" variant="outline" onClick={onDelete} disabled={saving} className="border-red-500/20 bg-red-500/10 text-red-300 hover:bg-red-500/20">
+                            <Button type="button" variant="outline" onClick={onDelete} disabled={saving} className="border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20">
                                 <Trash2 className="mr-2 h-4 w-4" />
                                 Eliminar
                             </Button>
                         )}
-                        <Button type="button" variant="outline" onClick={onCancel} disabled={saving} className="ml-auto border-[#2B3139] bg-[#1E2329] text-white">
+                        <Button type="button" variant="outline" onClick={onCancel} disabled={saving} className="ml-auto">
                             Cancelar
                         </Button>
-                        <Button type="submit" disabled={saving} className="brushed-gold font-bold">
+                        <Button type="submit" disabled={saving}>
                             {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                             Guardar cambios
                         </Button>
@@ -932,37 +965,36 @@ function ConfirmDeleteLeadsDialog({
 }) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-            <div className="w-full max-w-md border border-red-500/20 bg-[#0B0E11] shadow-2xl">
-                <div className="border-b border-[#2B3139] p-5">
+            <div className="w-full max-w-md overflow-hidden rounded-2xl border border-destructive/30 bg-card shadow-2xl">
+                <div className="border-b border-border p-5">
                     <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center border border-red-500/20 bg-red-500/10 text-red-300">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-destructive/30 bg-destructive/10 text-destructive">
                             <ShieldAlert className="h-5 w-5" />
                         </span>
                         <div>
-                            <h3 className="text-base font-semibold text-white">Confirmar eliminacion</h3>
-                            <p className="mt-1 text-sm text-white/50">
-                                Se eliminar{count === 1 ? "a" : "an"} {count} lead{count !== 1 ? "s" : ""}. Esta accion no se puede deshacer.
+                            <h3 className="text-base font-medium text-foreground">Confirmar eliminación</h3>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                                Se eliminar{count === 1 ? "á" : "án"} {count} lead{count !== 1 ? "s" : ""}. Esta acción no se puede deshacer.
                             </p>
                         </div>
                     </div>
                 </div>
                 <div className="space-y-4 p-5">
                     <label className="block space-y-2">
-                        <span className="text-sm font-medium text-white/70">Contraseña de administrador</span>
+                        <span className="text-sm font-medium text-ink-body">Contraseña de administrador</span>
                         <Input
                             type="password"
                             value={password}
                             onChange={(event) => onPasswordChange(event.target.value)}
                             placeholder="Confirma tu contraseña"
-                            className="border-[#2B3139] bg-background/70 text-white"
                         />
                     </label>
-                    {error && <p className="border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
+                    {error && <p className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
                     <div className="flex gap-2">
-                        <Button type="button" variant="outline" onClick={onCancel} disabled={deleting} className="flex-1 border-[#2B3139] bg-[#1E2329] text-white">
+                        <Button type="button" variant="outline" onClick={onCancel} disabled={deleting} className="flex-1">
                             Cancelar
                         </Button>
-                        <Button type="button" onClick={onConfirm} disabled={deleting || !password} className="flex-1 bg-red-500 text-white hover:bg-red-600">
+                        <Button type="button" variant="destructive" onClick={onConfirm} disabled={deleting || !password} className="flex-1">
                             {deleting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Trash2 className="mr-2 h-4 w-4" />}
                             Eliminar
                         </Button>
@@ -986,16 +1018,16 @@ function AttentionSummary({
 }) {
     return (
         <div className={cn(
-            "flex items-center justify-between border p-4",
-            tone === "red" && "border-red-500/20 bg-red-500/10 text-red-400",
-            tone === "gold" && "border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 text-[var(--color-accent)]",
-            tone === "muted" && "border-[#2B3139] bg-[#1E2329] text-white/55",
+            "flex items-center justify-between rounded-2xl border p-4",
+            tone === "red" && "border-destructive/30 bg-destructive/10 text-destructive",
+            tone === "gold" && "border-primary/25 bg-primary/10 text-primary",
+            tone === "muted" && "border-border bg-card text-muted-foreground",
         )}>
             <div className="flex items-center gap-3">
                 <Icon className="h-4 w-4" />
-            <span className="text-caption">{label}</span>
+                <span className="text-xs font-medium">{label}</span>
             </div>
-            <span className="text-2xl text-white">{value}</span>
+            <span className="text-2xl font-semibold tabular-nums text-foreground">{value}</span>
         </div>
     );
 }
@@ -1022,10 +1054,10 @@ function LeadKanban({
                     <a
                         key={status.value}
                         href={`#lead-column-${status.value}`}
-                        className="shrink-0 border border-[#2B3139] bg-[#1E2329] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white/62"
+                        className="shrink-0 rounded-full border border-border-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-body"
                     >
                         {status.label}
-                        <span className="ml-2 text-[var(--color-accent)] text-caption">{items.length}</span>
+                        <span className="ml-2 font-semibold tabular-nums text-primary">{items.length}</span>
                     </a>
                 );
             })}
@@ -1035,20 +1067,20 @@ function LeadKanban({
                 const items = leads.filter((lead) => lead.status === status.value);
                 return (
                     <section id={`lead-column-${status.value}`} key={status.value} className={`${adminCardClass} min-h-[360px] overflow-hidden [scroll-snap-align:start]`}>
-                        <div className="flex items-center justify-between border-b border-[#2B3139] px-4 py-3">
+                        <div className="flex items-center justify-between border-b border-border px-4 py-3">
                             <div className="flex items-center gap-2">
-                                <span className={cn("h-2.5 w-2.5", status.dot)} />
-                                <h2 className="text-caption text-white/70">{status.label}</h2>
+                                <span className={cn("h-2.5 w-2.5 rounded-full", status.dot)} />
+                                <h2 className="text-xs font-medium text-foreground">{status.label}</h2>
                             </div>
-                            <span className="text-xs text-white/45">{items.length}</span>
+                            <span className="text-xs tabular-nums text-muted-foreground">{items.length}</span>
                         </div>
                         <div className="space-y-3 p-3">
                             {items.map((lead) => {
                                 const assigned = agents.find((agent) => agent.id === lead.assigned_agent_id);
                                 return (
-                                    <article key={lead.id} onClick={() => onEdit(lead)} className="cursor-pointer border border-[#2B3139] bg-[#1E2329] p-3 transition-colors hover:border-[var(--color-accent)]/30">
+                                    <article key={lead.id} onClick={() => onEdit(lead)} className="cursor-pointer rounded-xl border border-border bg-surface p-3 transition-colors hover:border-border-hover">
                                         <div className="flex items-start justify-between gap-2">
-                                            <button type="button" className="block text-left font-semibold text-white hover:text-[var(--color-accent)]">
+                                            <button type="button" className="block text-left text-sm font-medium text-foreground transition-colors hover:text-primary">
                                                 {lead.full_name}
                                             </button>
                                             <input
@@ -1056,19 +1088,19 @@ function LeadKanban({
                                                 checked={selectedIds.includes(lead.id)}
                                                 onClick={(event) => event.stopPropagation()}
                                                 onChange={() => onToggleSelected(lead.id)}
-                                                className="h-4 w-4 shrink-0 accent-[var(--color-accent)]"
+                                                className="h-4 w-4 shrink-0 accent-primary"
                                                 aria-label={`Seleccionar ${lead.full_name}`}
                                             />
                                         </div>
-                                        <p className="mt-1 truncate text-body-sm text-white/45">{lead.email}</p>
+                                        <p className="mt-1 truncate text-xs text-muted-foreground">{lead.email}</p>
                                         <LeadAttentionBadges lead={lead} />
                                         <div className="mt-3 flex items-center justify-between gap-2">
-                                        <span className="truncate text-body-sm text-white/45">{assigned?.full_name || "Sin asignar"}</span>
+                                            <span className="truncate text-xs text-ink-tertiary">{assigned?.full_name || "Sin asignar"}</span>
                                         </div>
                                     </article>
                                 );
                             })}
-                            {items.length === 0 && <p className="py-8 text-center text-body-sm text-white/35">Sin leads.</p>}
+                            {items.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">Sin leads.</p>}
                         </div>
                     </section>
                 );
@@ -1081,15 +1113,15 @@ function LeadKanban({
 function LeadAttentionBadges({ lead }: { lead: Lead }) {
     const attention = getLeadAttention(lead);
     const badges: Array<{ label: string; className: string }> = [];
-    if (attention.isOverdue) badges.push({ label: "Vencido", className: "border-red-500/20 bg-red-500/10 text-red-400" });
-    if (attention.dueToday) badges.push({ label: "Hoy", className: "border-[var(--color-accent)]/20 bg-[var(--color-accent)]/10 text-[var(--color-accent)]" });
-    if (!lead.assigned_agent_id) badges.push({ label: "Sin asignar", className: "border-[#2B3139] bg-[#1E2329] text-white/55" });
-    if (attention.stale) badges.push({ label: `${attention.daysWithoutFollowUp}d sin seguimiento`, className: "border-[#2B3139] bg-[#1E2329] text-white/55" });
+    if (attention.isOverdue) badges.push({ label: "Vencido", className: "border-destructive/30 bg-destructive/10 text-destructive" });
+    if (attention.dueToday) badges.push({ label: "Hoy", className: "border-primary/25 bg-primary/10 text-primary" });
+    if (!lead.assigned_agent_id) badges.push({ label: "Sin asignar", className: "border-border-strong bg-card text-muted-foreground" });
+    if (attention.stale) badges.push({ label: `${attention.daysWithoutFollowUp}d sin seguimiento`, className: "border-border-strong bg-card text-muted-foreground" });
     if (badges.length === 0) return null;
     return (
         <div className="mt-3 flex flex-wrap gap-1.5">
             {badges.map((badge) => (
-                <span key={badge.label} className={cn("border px-2 py-0.5 text-caption", badge.className)}>
+                <span key={badge.label} className={cn("rounded-full border px-2 py-0.5 text-xs font-medium", badge.className)}>
                     {badge.label}
                 </span>
             ))}
