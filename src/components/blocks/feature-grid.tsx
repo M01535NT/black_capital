@@ -1,9 +1,8 @@
 import { cn } from "@/lib/utils";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { MagicCard } from "@/components/magicui/magic-card";
 
 export interface FeatureGridItem {
-  step: string;
+  step?: string;
   title: string;
   description: string;
 }
@@ -16,7 +15,7 @@ interface FeatureGridProps {
   className?: string;
 }
 
-/** Bloque de pilares/pasos estilo Tailwind Plus con MagicCard reactiva y entrada escalonada BlurFade. */
+/** Columnas editoriales abiertas separadas por línea superior, sin cajitas repetitivas. */
 export function FeatureGrid({
   items,
   columns = 3,
@@ -26,22 +25,26 @@ export function FeatureGrid({
 }: FeatureGridProps) {
   const Heading = headingAs;
   const gridClass = cn(
-    "grid gap-4 sm:gap-5",
+    "grid gap-8 lg:gap-12",
     columns === 2 ? "sm:grid-cols-2" : "md:grid-cols-3",
     className,
   );
 
-  const renderCard = (item: FeatureGridItem, index: number) => (
-    <BlurFade delay={index * 0.07} className="h-full">
-      <MagicCard className="h-full">
-        <div className="flex h-full flex-col p-5 sm:p-6">
-          <span className="text-xs font-bold tabular-nums text-[#F0B90B]">{item.step}</span>
-          <Heading className="mt-2.5 text-lg font-semibold text-[#EAECEF]">
-            {item.title}
-          </Heading>
-          <p className="mt-2 text-sm leading-relaxed text-[#848E9C]">{item.description}</p>
-        </div>
-      </MagicCard>
+  const renderItem = (item: FeatureGridItem, index: number) => (
+    <BlurFade delay={index * 0.06} className="border-t border-[#2B3139] pt-6">
+      <div className="flex items-baseline gap-3">
+        {ordered && item.step && (
+          <span className="text-sm font-medium tabular-nums text-[#F0B90B]">
+            {item.step}
+          </span>
+        )}
+        <Heading className="text-xl font-semibold tracking-tight text-[#EAECEF]">
+          {item.title}
+        </Heading>
+      </div>
+      <p className="mt-2.5 max-w-sm text-base leading-relaxed text-[#848E9C]">
+        {item.description}
+      </p>
     </BlurFade>
   );
 
@@ -49,8 +52,8 @@ export function FeatureGrid({
     return (
       <ol className={gridClass}>
         {items.map((item, index) => (
-          <li key={item.step} className="min-w-0">
-            {renderCard(item, index)}
+          <li key={item.title} className="min-w-0">
+            {renderItem(item, index)}
           </li>
         ))}
       </ol>
@@ -60,8 +63,8 @@ export function FeatureGrid({
   return (
     <div className={gridClass}>
       {items.map((item, index) => (
-        <article key={item.step} className="min-w-0">
-          {renderCard(item, index)}
+        <article key={item.title} className="min-w-0">
+          {renderItem(item, index)}
         </article>
       ))}
     </div>

@@ -19,7 +19,7 @@ export default async function PublicLayout({
             </a>
             {readOnly && <div role="status" className="fixed bottom-3 right-3 z-[60] max-w-xs border border-[#2B3139] bg-black/90 p-3 text-sm text-white">Vista previa de revisión. Los envíos y el acceso administrativo están desactivados.</div>}
             <ScrollProgress />
-            <div className="flex flex-col min-h-screen">
+            <div className="flex flex-col min-h-dvh">
                 <Header />
                 <main id="main-content" className="flex-1 flex flex-col" tabIndex={-1}>
                     {/* La transición de ruta vive en app/template.tsx (RouteTransition); aquí iba una segunda animación duplicada */}

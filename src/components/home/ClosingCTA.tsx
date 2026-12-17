@@ -9,13 +9,12 @@ export function ClosingCTA() {
 
   return (
     <CtaBanner
-      eyebrow="Siguiente paso"
-      title="¿Listo para vender, rentar o evaluar tu propiedad?"
-      description="Agenda una conversación directa con nuestro equipo en Tijuana para revisar alcance, precio de salida o disponibilidad."
+      title="¿Vendes, rentas o buscas propiedad?"
+      description="Habla directo con nuestro equipo en Tijuana."
       primaryHref="/propietarios#solicitud"
       primaryLabel="Solicitar valoración"
       secondaryHref={whatsappHref}
-      secondaryLabel="Escribir por WhatsApp"
+      secondaryLabel="WhatsApp"
     />
   );
 }

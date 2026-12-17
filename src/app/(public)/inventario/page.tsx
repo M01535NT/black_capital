@@ -118,9 +118,8 @@ export default function InventoryPage() {
   return (
     <div className="flex w-full flex-1 flex-col bg-background">
       <PageHeader
-        eyebrow="Catálogo · Baja California"
         title="Propiedades disponibles"
-        description="Residencias, locales, oficinas y naves industriales en venta o renta."
+        description="Residencial, comercial e industrial en Baja California."
       />
 
       <div id="catalogo" className="w-full">

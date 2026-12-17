@@ -19,9 +19,7 @@ export default async function TermsPage() {
   return (
     <div className="w-full flex-1 bg-background">
       <PageHeader
-        eyebrow="Documento legal"
         title="Términos y Condiciones"
-        description="Reglas de uso del sitio Black Capital y alcance de la información inmobiliaria publicada."
         meta="Última actualización: junio 2026"
       />
 

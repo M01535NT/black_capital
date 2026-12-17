@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { PropertyCardData } from "@/components/property/PropertyCard";
-import { AnimatedShinyText } from "@/components/magicui/animated-shiny-text";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { FeaturedTrack } from "./FeaturedTrack";
 
@@ -89,30 +88,22 @@ export async function FeaturedInventory() {
   if (list.length === 0) list = FALLBACK;
 
   return (
-    <section id="seleccion" className="scroll-mt-24 overflow-hidden py-16 lg:py-24">
+    <section id="seleccion" className="scroll-mt-24 overflow-hidden py-20 lg:py-28">
       <div className="mx-auto max-w-[100rem] px-6 sm:px-10 lg:px-16">
-        <BlurFade className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.04em]">
-              <AnimatedShinyText>Inventario destacado</AnimatedShinyText>
-            </p>
-            <h2 className="text-display-2 mb-0 text-[#EAECEF]">Espacios con visión.</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#848E9C] sm:text-base">
-              Explora nuestra selección actual de propiedades verificadas.
-            </p>
-          </div>
-          <div className="flex items-center gap-6">
-            <Link
-              href="/inventario"
-              className="group inline-flex min-h-10 items-center gap-2 property-tag-type text-[#F0B90B] transition-colors hover:text-[#FCD535]"
-            >
-              <span className="relative pb-1">
-                Ver todo el inventario
-                <span className="absolute bottom-0 left-0 h-px w-full bg-current opacity-45 transition-opacity duration-300 group-hover:opacity-100" />
-              </span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </div>
+        <BlurFade className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-display-2 text-balance mb-0 text-[#EAECEF]">
+            Propiedades destacadas
+          </h2>
+          <Link
+            href="/inventario"
+            className="group inline-flex min-h-10 items-center gap-2 text-sm font-medium text-[#F0B90B] transition-colors duration-200 hover:text-[#FCD535]"
+          >
+            <span>Ver todo el inventario</span>
+            <ArrowRight
+              className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
         </BlurFade>
       </div>
 

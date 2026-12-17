@@ -12,11 +12,10 @@ export const metadata: Metadata = {
 
 export default function HerramientasPage() {
   return (
-    <div className="flex min-h-screen w-full flex-1 flex-col bg-[#0B0E11] text-white">
+    <div className="flex min-h-dvh w-full flex-1 flex-col bg-[#0B0E11] text-white">
       <PageHeader
-        eyebrow="Black Tools"
-        title="Calcula antes de decidir."
-        description="Elige una calculadora, ajusta tus datos y revisa los supuestos de cada estimación."
+        title="Herramientas inmobiliarias"
+        description="Calcula hipoteca, rendimiento, remodelación e ISAI con tus datos."
       />
       <section className="mx-auto w-full max-w-[90rem] px-6 py-10 sm:px-10 lg:px-16 lg:py-12">
         <Suspense fallback={<p className="text-body text-white/58">Cargando calculadoras…</p>}>

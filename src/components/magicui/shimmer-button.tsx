@@ -36,10 +36,10 @@ export function ShimmerButton(props: ShimmerButtonProps) {
   const isGold = variant === "gold";
 
   const shellClass = cn(
-    "group relative inline-flex min-h-[50px] items-center justify-center gap-2 overflow-hidden rounded-lg px-6 text-[15px] font-semibold transition-all duration-200 active:scale-[0.98]",
+    "group relative inline-flex min-h-[50px] items-center justify-center gap-2 overflow-hidden rounded-lg px-6 text-[15px] font-semibold transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.97]",
     "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0B90B]",
     isGold
-      ? "bg-[#F0B90B] text-[#1E2329] shadow-[0_0_24px_rgba(240,185,11,0.16)] hover:bg-[#FCD535] hover:shadow-[0_0_32px_rgba(240,185,11,0.28)]"
+      ? "bg-[#F0B90B] text-[#1E2329] hover:bg-[#FCD535]"
       : "border border-[#2B3139] bg-[#1E2329] text-[#EAECEF] hover:border-[#F0B90B]/60 hover:text-[#F0B90B]",
     className,
   );

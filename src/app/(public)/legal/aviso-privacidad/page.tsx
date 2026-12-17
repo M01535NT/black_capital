@@ -18,9 +18,7 @@ export default async function PrivacidadPage() {
   return (
     <div className="w-full flex-1 bg-background">
       <PageHeader
-        eyebrow="Documento legal"
         title="Aviso de Privacidad"
-        description="Qué datos solicitamos, cómo los resguardamos y cómo ejercer tus derechos ARCO."
         meta="Última actualización: junio 2026"
       />
 

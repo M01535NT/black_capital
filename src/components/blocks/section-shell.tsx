@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { AnimatedShinyText } from "@/components/magicui/animated-shiny-text";
 import { BlurFade } from "@/components/magicui/blur-fade";
 
 interface SectionShellProps {
@@ -8,7 +7,6 @@ interface SectionShellProps {
   dataSection?: string;
   ariaLabel?: string;
   ariaLabelledBy?: string;
-  eyebrow?: string;
   title?: ReactNode;
   titleId?: string;
   description?: string;
@@ -22,13 +20,12 @@ interface SectionShellProps {
   wide?: boolean;
 }
 
-/** Bloque estructural estilo Tailwind Plus: contenedor uniforme, encabezado editorial y entrada BlurFade. */
+/** Contenedor de sección con ritmo editorial amplio y sin cejas repetitivas. */
 export function SectionShell({
   id,
   dataSection,
   ariaLabel,
   ariaLabelledBy,
-  eyebrow,
   title,
   titleId,
   description,
@@ -50,7 +47,7 @@ export function SectionShell({
       className={cn(
         "relative scroll-mt-24 bg-[#0B0E11]",
         borderTop && "border-t border-[#2B3139]",
-        spacing === "default" ? "py-16 lg:py-24" : "py-12 lg:py-16",
+        spacing === "default" ? "py-20 lg:py-28" : "py-14 lg:py-20",
         className,
       )}
     >
@@ -61,26 +58,21 @@ export function SectionShell({
           containerClassName,
         )}
       >
-        {(eyebrow || title || description || action) && (
+        {(title || description || action) && (
           <BlurFade
             className={cn(
-              "mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between",
+              "mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between",
               headerClassName,
             )}
           >
             <div className="max-w-2xl">
-              {eyebrow && (
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.04em]">
-                  <AnimatedShinyText>{eyebrow}</AnimatedShinyText>
-                </p>
-              )}
               {title && (
-                <h2 id={titleId} className="text-display-2 mb-0 text-[#EAECEF]">
+                <h2 id={titleId} className="text-display-2 text-balance mb-0 text-[#EAECEF]">
                   {title}
                 </h2>
               )}
               {description && (
-                <p className="mt-3 text-sm leading-relaxed text-[#848E9C] sm:text-base">
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-[#848E9C]">
                   {description}
                 </p>
               )}
