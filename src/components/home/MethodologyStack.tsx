@@ -132,39 +132,37 @@ export function MethodologyStack({ metrics }: { metrics: HomeMetrics }) {
               pauseOnHover
               pauseOnFocusWithin
               scrollVelocityBoost
-              renderTrack={(isClone) =>
-                VOICES.map((voice) => {
-                  const content = (
-                    <>
-                      <p className="text-base leading-relaxed text-[#EAECEF]/90">
-                        &ldquo;{voice.quote}&rdquo;
-                      </p>
-                      <footer className="mt-5 flex items-center justify-between border-t border-[#2B3139] pt-4 text-sm text-[#848E9C]">
-                        <span className="font-medium text-[#EAECEF]">{voice.attribution}</span>
-                        <span className="text-xs font-medium text-[#F0B90B]">{voice.role}</span>
-                      </footer>
-                    </>
-                  );
-
-                  const cardClass =
-                    "flex w-[17.5rem] shrink-0 flex-col justify-between rounded-xl border border-[#2B3139] bg-[#14181E] p-6 sm:w-[24rem] lg:w-[28rem] motion-reduce:w-full motion-reduce:max-w-sm";
-
-                  return isClone ? (
-                    <div
-                      key={`${voice.attribution}-clone`}
-                      role="presentation"
-                      className={cardClass}
-                    >
-                      {content}
-                    </div>
-                  ) : (
-                    <blockquote key={voice.attribution} className={cardClass}>
-                      {content}
-                    </blockquote>
-                  );
-                })
-              }
-            />
+              cloneChildren={VOICES.map((voice) => (
+                <div
+                  key={`${voice.attribution}-clone`}
+                  role="presentation"
+                  className="flex w-[17.5rem] shrink-0 flex-col justify-between rounded-xl border border-[#2B3139] bg-[#14181E] p-6 sm:w-[24rem] lg:w-[28rem] motion-reduce:w-full motion-reduce:max-w-sm"
+                >
+                  <p className="text-base leading-relaxed text-[#EAECEF]/90">
+                    &ldquo;{voice.quote}&rdquo;
+                  </p>
+                  <div className="mt-5 flex items-center justify-between border-t border-[#2B3139] pt-4 text-sm text-[#848E9C]">
+                    <span className="font-medium text-[#EAECEF]">{voice.attribution}</span>
+                    <span className="text-xs font-medium text-[#F0B90B]">{voice.role}</span>
+                  </div>
+                </div>
+              ))}
+            >
+              {VOICES.map((voice) => (
+                <blockquote
+                  key={voice.attribution}
+                  className="flex w-[17.5rem] shrink-0 flex-col justify-between rounded-xl border border-[#2B3139] bg-[#14181E] p-6 sm:w-[24rem] lg:w-[28rem] motion-reduce:w-full motion-reduce:max-w-sm"
+                >
+                  <p className="text-base leading-relaxed text-[#EAECEF]/90">
+                    &ldquo;{voice.quote}&rdquo;
+                  </p>
+                  <footer className="mt-5 flex items-center justify-between border-t border-[#2B3139] pt-4 text-sm text-[#848E9C]">
+                    <span className="font-medium text-[#EAECEF]">{voice.attribution}</span>
+                    <span className="text-xs font-medium text-[#F0B90B]">{voice.role}</span>
+                  </footer>
+                </blockquote>
+              ))}
+            </Marquee>
           </div>
         </div>
       </div>

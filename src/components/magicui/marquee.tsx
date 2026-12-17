@@ -11,6 +11,8 @@ interface MarqueeProps {
   pauseOnFocusWithin?: boolean;
   scrollVelocityBoost?: boolean;
   children?: ReactNode;
+  /** Contenido alternativo serializable para las copias clonadas (seguro desde Server Components). */
+  cloneChildren?: ReactNode;
   renderTrack?: (isClone: boolean) => ReactNode;
   vertical?: boolean;
   repeat?: number;
@@ -36,6 +38,7 @@ export function Marquee({
   pauseOnFocusWithin = true,
   scrollVelocityBoost = false,
   children,
+  cloneChildren,
   renderTrack,
   vertical = false,
   repeat = 3,
@@ -123,6 +126,12 @@ export function Marquee({
     >
       {Array.from({ length: repeat }, (_, index) => {
         const isClone = index > 0;
+        const trackContent = renderTrack
+          ? renderTrack(isClone)
+          : isClone && cloneChildren !== undefined
+            ? cloneChildren
+            : children;
+
         return (
           <div
             key={index}
@@ -141,7 +150,7 @@ export function Marquee({
                 : "motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center",
             )}
           >
-            {renderTrack ? renderTrack(isClone) : children}
+            {trackContent}
           </div>
         );
       })}

@@ -57,7 +57,7 @@ export function createBandScale(
   const step = n > 0 ? total / (n + padding) : 0;
   const bandwidth = Math.max(0, step * (1 - padding));
   const offset = r0 + (step - bandwidth) / 2;
-  const indexMap = new Map(domain.map((key, idx) => [key, idx]));
+  const indexMap = new Map<string, number>(domain.map((key, idx) => [key, idx] as const));
 
   const scale = (key: string): number => {
     const idx = indexMap.get(key);

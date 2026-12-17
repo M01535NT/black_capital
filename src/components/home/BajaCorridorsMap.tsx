@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionShell } from "@/components/blocks/section-shell";
-import type { CorridorCounts } from "@/lib/home-metrics";
 import { createLinearScale } from "@/lib/chart-math";
 import { ensureGsapRegistered, GSAP_EASE, MOTION_MEDIA } from "@/lib/gsap-register";
+
+type CorridorCounts = Record<string, number>;
 
 interface CorridorNode {
   id: string;
@@ -124,7 +125,7 @@ export function BajaCorridorsMap({ counts }: { counts: CorridorCounts }) {
   const yScale = createLinearScale([0, 100], [34, height - 34]);
 
   const byId = new Map(
-    CORRIDORS.map((c) => [c.id, { ...c, sx: xScale(c.x), sy: yScale(c.y) }]),
+    CORRIDORS.map((c) => [c.id, { ...c, sx: xScale(c.x), sy: yScale(c.y) }] as const),
   );
 
   const active = CORRIDORS.find((c) => c.id === selectedId) ?? CORRIDORS[0];

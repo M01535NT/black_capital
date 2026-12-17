@@ -86,7 +86,7 @@ export function NumberTicker({
     }
 
     if (reduce) {
-      motionValue.jump(value);
+      motionValue.set(value);
       if (ref.current) ref.current.textContent = formatNumberValue(value, formatOpts);
       return;
     }

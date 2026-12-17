@@ -28,23 +28,33 @@ export function ScrollProgressRail({
       MOTION_MEDIA.allowMotion,
       () => {
         if (!trackRef.current || !fillRef.current) return;
-        const axis = orientation === "horizontal" ? "scaleX" : "scaleY";
+        const fromVars = orientation === "horizontal" ? { scaleX: 0.06 } : { scaleY: 0.06 };
+        const toVars =
+          orientation === "horizontal"
+            ? {
+                scaleX: 1,
+                ease: GSAP_EASE.linear,
+                scrollTrigger: {
+                  trigger: trackRef.current.parentElement ?? trackRef.current,
+                  start: "top 78%",
+                  end: "bottom 58%",
+                  scrub: 0.65,
+                  invalidateOnRefresh: true,
+                },
+              }
+            : {
+                scaleY: 1,
+                ease: GSAP_EASE.linear,
+                scrollTrigger: {
+                  trigger: trackRef.current.parentElement ?? trackRef.current,
+                  start: "top 78%",
+                  end: "bottom 58%",
+                  scrub: 0.65,
+                  invalidateOnRefresh: true,
+                },
+              };
 
-        gsap.fromTo(
-          fillRef.current,
-          { [axis]: 0.06 },
-          {
-            [axis]: 1,
-            ease: GSAP_EASE.linear,
-            scrollTrigger: {
-              trigger: trackRef.current.parentElement ?? trackRef.current,
-              start: "top 78%",
-              end: "bottom 58%",
-              scrub: 0.65,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
+        gsap.fromTo(fillRef.current, fromVars, toVars);
       },
       trackRef,
     );
